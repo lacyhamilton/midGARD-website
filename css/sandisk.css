@@ -485,7 +485,7 @@ a.chip:active { transform: translateY(1px); }
 .two-col p { margin: 0; color: var(--text-2); }
 
 /* architecture diagram */
-.arch { margin: 8px 0 0; }
+.arch { margin: 24px 0 0; }
 .arch-boss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 14px 20px; border-radius: var(--radius); background: var(--ink); color: #cfc8c9; }
 .arch-boss b { font: 700 1.05rem var(--display); color: var(--paper); }
 .arch-boss b span { color: var(--coral); }

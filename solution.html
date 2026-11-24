@@ -1,352 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="MidGARD Envisioned Solution — Team Odin (NAU)." />
-        <meta name="author" content="" />
-        <title>Solution | MidGARD</title>
-        <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-        <!-- Font Awesome icons (free version)-->
-        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css" rel="stylesheet" />
-        <style>
-            .content-section {
-                padding: 6rem 0 4rem;
-            }
-            .content-section h2 {
-                margin-bottom: 1.5rem;
-            }
-            .content-section h3 {
-                margin-top: 2.5rem;
-                margin-bottom: 1rem;
-            }
-            .content-section p {
-                font-size: 1.05rem;
-                line-height: 1.8;
-                color: #555;
-            }
-            .content-section .lead-text {
-                font-size: 1.15rem;
-                color: #444;
-            }
-            .pipeline-table th {
-                background-color: #212529;
-                color: #fff;
-                font-family: 'Montserrat', sans-serif;
-                text-transform: uppercase;
-                font-size: 0.85rem;
-                letter-spacing: 0.05em;
-            }
-            .pipeline-table td {
-                vertical-align: top;
-                font-size: 1rem;
-                color: #555;
-            }
-            .pipeline-table .stage-num {
-                font-weight: 700;
-                font-size: 1.2rem;
-                color: #fed136;
-                text-align: center;
-            }
-            .pipeline-table .stage-name {
-                font-weight: 700;
-                color: #212529;
-                white-space: nowrap;
-            }
-            .design-card {
-                background: #fff;
-                border-radius: 0.5rem;
-                padding: 1.5rem;
-                margin-bottom: 1.5rem;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-                border-top: 3px solid #fed136;
-            }
-            .design-card h5 {
-                font-family: 'Montserrat', sans-serif;
-                font-weight: 700;
-                font-size: 1rem;
-                color: #212529;
-                margin-bottom: 0.6rem;
-            }
-            .design-card p {
-                margin-bottom: 0;
-            }
-            .open-q {
-                position: relative;
-                padding-left: 1.75rem;
-                margin-bottom: 0.9rem;
-                font-size: 1.05rem;
-                color: #555;
-                line-height: 1.7;
-            }
-            .open-q::before {
-                content: "\f059";
-                font-family: "Font Awesome 6 Free";
-                font-weight: 900;
-                position: absolute;
-                left: 0;
-                color: #fed136;
-            }
-            .req-card {
-                background: #fff;
-                border-left: 4px solid #fed136;
-                border-radius: 0.35rem;
-                padding: 1.25rem 1.5rem;
-                margin-bottom: 1.25rem;
-                box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-            }
-            .req-card h5 {
-                font-family: 'Montserrat', sans-serif;
-                font-weight: 700;
-                text-transform: uppercase;
-                font-size: 0.95rem;
-                color: #212529;
-                margin-bottom: 0.5rem;
-            }
-            .req-card p {
-                margin-bottom: 0;
-                font-size: 1rem;
-            }
-        </style>
-    </head>
-    <body id="page-top">
-        <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-            <div class="container">
-                <a class="navbar-brand" href="index.html"><img src="assets/img/logos/ODIN-TEAM-LOGO.png" alt="Team Odin logo" style="height: 45px;" /></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                    Menu
-                    <i class="fas fa-bars ms-1"></i>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarResponsive">
-                    <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
-                        <li class="nav-item"><a class="nav-link" href="description.html">Description</a></li>
-                        <li class="nav-item"><a class="nav-link" href="requirements.html">Requirements</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="solution.html">Solution</a></li>
-                        <li class="nav-item"><a class="nav-link" href="documents.html">Documents</a></li>
-                    </ul>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solution | MidGARD, Team Odin</title>
+    <meta name="description" content="How MidGARD works inside: its eight modules, the design decisions behind them, the technologies we chose and why, and how we tested it.">
+    <meta name="author" content="Team Odin: Lacy Hamilton, Andrew Gajewski, Skyler Guard, Myles Hill">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="css/sandisk.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="header">
+        <div class="wrap">
+            <a class="brand" href="index.html"><img src="assets/img/logos/ODIN-TEAM-LOGO.png" alt="" width="34" height="34">MidGARD</a>
+            <nav aria-label="Main">
+                <ul class="nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="project.html">Project</a></li>
+                    <li><a href="solution.html" aria-current="page">Solution</a></li>
+                    <li><a href="demo.html">Demo</a></li>
+                    <li><a href="timeline.html">Timeline</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-hero">
+            <div class="wrap">
+                <p class="eyebrow">Solution</p>
+                <h1>How MidGARD works</h1>
+                <p class="lead">The big picture, each of MidGARD's eight parts, the decisions that shaped it, the technologies we chose and why, and how we tested it. New to the subject? The <a href="project.html#terms-h" style="color:var(--coral)">Project page</a> starts with a short list of key terms.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="big-h">
+            <div class="wrap">
+                <p class="eyebrow">The big picture</p>
+                <h2 id="big-h">One controller, one pipeline</h2>
+                <div class="prose">
+                    <p>MidGARD is a <strong>command-line tool</strong>: a program an engineer runs by typing a single command, rather than an app with windows and buttons. We chose that form on purpose. It matches how the tools around it already work (TLC itself is a command-line tool), and a command can be run automatically by build and test systems, with no person clicking through screens.</p>
+                    <p>Inside, MidGARD works like an assembly line with a foreman. The foreman, Module 1, reads the engineer's instructions and hands the work down the line one station at a time. Each station does one job and passes its result to the next. The whole line ships as <strong>one program</strong>; the only other thing an engineer needs installed is Java, because TLC runs on Java.</p>
                 </div>
-            </div>
-        </nav>
 
-        <!-- Header -->
-        <header class="masthead" style="padding: 10rem 0 4rem;">
-            <div class="container">
-                <div class="masthead-subheading">MidGARD</div>
-                <div class="masthead-heading text-uppercase">Envisioned Solution</div>
-            </div>
-        </header>
-
-        <!-- Content -->
-        <section class="content-section" id="solution">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-10">
-
-                        <p class="lead-text">
-                            MidGARD is a Rust command-line tool suite that transforms TLA+ formal specifications into 
-                            actionable regression test plans. The process is model-driven: the TLA+ specification guides 
-                            the pipeline from model checking and graph generation through test sequence output. This 
-                            bridges the gap between formal modeling and practical test engineering by automating the 
-                            creation of test sequences from formally specified and model-checked system behavior.
-                        </p>
-
-                        <p>
-                            The tool addresses a core challenge at Sandisk: even when a generated state graph is finite, 
-                            cycles and branching behavior can produce an extremely large number of possible execution paths. 
-                            These paths are too numerous for engineers to enumerate or evaluate manually. MidGARD replaces intuition-driven test planning with algorithmic analysis, producing a finite, high-confidence set of test sequences that cover the state space comprehensively.
-                        </p>
-
-                        <!-- System Architecture -->
-                        <h3 class="section-heading text-uppercase">System Architecture</h3>
-
-                        <p>The system is organized as a four-stage pipeline, where each stage is a distinct module that can also be invoked independently. The stages are designed to flow sequentially from specification to deployable test plan:</p>
-
-                        <div class="table-responsive mt-3 mb-4">
-                            <table class="table table-bordered pipeline-table">
-                                <thead>
-                                    <tr>
-                                        <th style="width: 5%; text-align: center;">#</th>
-                                        <th style="width: 18%;">Stage</th>
-                                        <th>Description</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="stage-num">1</td>
-                                        <td class="stage-name">Model Checking</td>
-                                        <td>Accepts a TLA+ specification and invokes the TLC model checker as a subprocess. If the specification is successfully model checked, TLC generates a Graphviz DOT file representing the explored state-transition graph. For specifications with large state spaces, VIEW and ALIAS abstractions can be applied to reduce complexity before DOT generation.</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="stage-num">2</td>
-                                        <td class="stage-name">Graph Preprocessing</td>
-                                        <td>Parses the raw DOT file into an in-memory directed graph structure (likely using the petgraph crate). Cleans the graph by removing self-referencing edges (artifacts of TLA+ stuttering invariance), optionally collapsing equivalent states, and stripping unreachable nodes. The result is a lean, analysis-ready digraph.</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="stage-num">3</td>
-                                        <td class="stage-name">Analysis &amp; Generation</td>
-                                        <td>The core algorithmic engine. Applies directed-graph analysis techniques&mdash;including strongly connected component decomposition (Tarjan&rsquo;s), path enumeration, loop detection, and coverage algorithms&mdash;to generate test sequences. Supports full-coverage mode (all nodes and edges) and n-test mode (maximally distinct routes). All generation is seeded for reproducibility.</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="stage-num">4</td>
-                                        <td class="stage-name">Ordering &amp; Output</td>
-                                        <td>Reorders the generated test sequences by a user-chosen criterion (e.g., random, coverage-weighted, edge-diversity) so that any prefix of the list is a useful subset. Outputs a structured, machine-readable list of test sequences for deployment into Sandisk&rsquo;s regression workflows.</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <!-- Key Design Decisions -->
-                        <h3 class="section-heading text-uppercase">Key Design Decisions</h3>
-
-                        <div class="design-card">
-                            <h5><i class="fas fa-seedling text-primary me-2"></i>Seed-Based Reproducibility</h5>
-                            <p>Every run of the test generation engine accepts a seed value that deterministically controls all algorithmic decisions (path selection, tie-breaking, randomization). A given seed always produces the same output for the same graph. Users can also supply a &ldquo;seed set&rdquo;&mdash;a collection of seeds chosen to produce maximally distinct test suites&mdash;enabling teams to partition their regression efforts across complementary test plans.</p>
-                        </div>
-
-                        <div class="design-card">
-                            <h5><i class="fas fa-code-branch text-primary me-2"></i>Distinctness Heuristics</h5>
-                            <p>Defining what makes two test sequences &ldquo;distinct&rdquo; is a central open question. Our initial approach treats distinctness as a function of edge-set overlap: two routes are more distinct when they share fewer edges. We will also explore node-coverage diversity, loop-participation metrics, and other graph-theoretic distance measures as the project matures.</p>
-                        </div>
-
-                        <div class="design-card">
-                            <h5><i class="fas fa-cubes text-primary me-2"></i>Modular, Extensible Architecture</h5>
-                            <p>Each pipeline stage is a standalone Rust module with a well-defined interface. This allows Sandisk to swap in alternative algorithms (e.g., a different coverage strategy), add new preprocessing steps, or integrate additional output formats without modifying the rest of the pipeline.</p>
-                        </div>
-
-                        <!-- Technologies -->
-                        <br>
-                        <br>
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-lg-10">
-
-                                    <h2 class="section-heading text-uppercase mb-4">Technologies</h2>
-
-                                    <p class="lead-text mb-4">
-                                        MidGARD is built using a focused set of tools chosen for their reliability, performance, 
-                                        and support for formal modeling and graph‑based analysis. Each technology plays a specific 
-                                        role in enabling automated test generation from TLA+ specifications.
-                                    </p>
-
-                                    <!-- TLA+ -->
-                                    <div class="req-card">
-                                        <h5><i class="fas fa-code-branch text-primary me-2"></i>TLA+ Formal Specification Language</h5>
-                                        <p>
-                                            We use TLA+ to formally describe system behavior in a mathematically precise way, ensuring 
-                                            that all generated tests originate from verified system logic. The VSCode TLA+ extension 
-                                            supports authoring, validating, and maintaining these specifications throughout development.
-                                        </p>
-                                    </div>
-
-                                    <!-- Rust -->
-                                    <div class="req-card">
-                                        <h5><i class="fas fa-gears text-primary me-2"></i>Rust Programming Language</h5>
-                                        <p>
-                                            Rust powers the MidGARD toolchain, giving us memory‑safe performance for graph processing 
-                                            and deterministic test generation. Cargo and the <em>petgraph</em> crate allow us to build 
-                                            a modular, efficient pipeline capable of handling large state spaces.
-                                        </p>
-                                    </div>
-
-                                    <!-- TLC -->
-                                    <div class="req-card">
-                                        <h5><i class="fas fa-check-circle text-primary me-2"></i>TLC Model Checker (OpenJDK ≥ 11.0.6)</h5>
-                                        <p>
-                                            TLC explores all valid behaviors of a TLA+ specification and produces the raw state graph 
-                                            that MidGARD analyzes. We run TLC using OpenJDK to ensure compatibility, reproducibility, 
-                                            and freedom from Oracle licensing restrictions.
-                                        </p>
-                                    </div>
-
-                                    <!-- Graphviz -->
-                                    <div class="req-card">
-                                        <h5><i class="fas fa-project-diagram text-primary me-2"></i>Graphviz & DOT Visualization</h5>
-                                        <p>
-                                            Graphviz generates the DOT graphs that represent system state transitions, which we then 
-                                            clean and analyze inside MidGARD. The Graphviz Interactive Preview extension helps us 
-                                            inspect and validate graph structure during development.
-                                        </p>
-                                    </div>
-
-                                    <!-- VSCode -->
-                                    <div class="req-card">
-                                        <h5><i class="fas fa-laptop-code text-primary me-2"></i>Visual Studio Code & Extensions</h5>
-                                        <p>
-                                            VSCode is our primary development environment, supported by Rust‑Analyzer, TLA+, Graphviz 
-                                            Preview, and Live Share. These tools streamline collaboration, debugging, and consistent 
-                                            development across the team.
-                                        </p>
-                                    </div>
-
-                                    <!-- Cargo Tools -->
-                                    <div class="req-card">
-                                        <h5><i class="fas fa-boxes text-primary me-2"></i>Cargo Tooling & Rust Ecosystem</h5>
-                                        <p>
-                                            We rely on Cargo extensions and Rust’s ecosystem to manage dependencies, run tests, and 
-                                            support graph‑analysis workflows. This tooling keeps the codebase maintainable and ready 
-                                            for future extensions.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <!-- Open Questions -->
-                        <h3 class="section-heading text-uppercase">Current Refinements & Future Enhancements</h3>
-
-                        <p>
-                            As MidGARD moves toward final implementation and sponsor handoff, several areas remain 
-                            important for refinement and possible future extension:
-                        </p>
-
-                        <div class="mt-3 mb-3">
-                            <p class="open-q">Refining the definition of “distinct” test sequences using edge overlap, node coverage, loop participation, or a composite graph metric.</p>
-                            <p class="open-q">Improving support for very large graphs through abstraction, filtering, or approximation strategies when exhaustive analysis is not practical.</p>
-                            <p class="open-q">Finalizing output formats such as CSV and JSON so generated test sequences can be integrated into Sandisk’s testing workflows.</p>
-                            <p class="open-q">Adding optional metadata to generated tests, such as coverage summaries, priority nodes, or path constraints.</p>
-                            <p class="open-q">Exploring a time-permitting AI-assisted feature that could translate generated test sequences into more readable action steps for test engineers.</p>
-                        </div>
-
-                        <p>
-                            These refinements will continue to be evaluated through sponsor feedback, technical testing, 
-                            and final documentation as the team prepares MidGARD for delivery.
-                        </p>
+                <div class="arch" role="img" aria-label="Architecture: Module 1, the CLI and orchestrator, runs every stage. The pipeline goes from Module 2, TLC adapter, to Module 3, graph ingestion, to Module 4, reduction, to the optional Module 5, decomposition, to Module 7, test generation, to Module 8, export. Module 6, coverage and heuristics, works in a loop with test generation.">
+                    <div class="arch-boss"><b><span>1</span> · CLI &amp; Orchestrator</b><span>reads the command and settings · runs every stage · reports which stage failed</span></div>
+                    <div class="arch-row">
+                        <div class="card arch-mod"><small>Module 2</small><b>TLC Adapter</b></div>
+                        <div class="card arch-mod"><small>Module 3</small><b>Graph Ingestion &amp; Model</b></div>
+                        <div class="card arch-mod"><small>Module 4</small><b>Reduction</b></div>
+                        <div class="card arch-mod optional"><small>Module 5 · optional</small><b>Decomposition</b></div>
+                        <div class="card arch-mod hot"><small>Module 7</small><b>Test Generation</b></div>
+                        <div class="card arch-mod"><small>Module 8</small><b>Persistence &amp; Export</b></div>
                     </div>
+                    <div class="arch-loop">
+                        <div class="card arch-mod hot"><small>Module 6</small><b>Coverage &amp; Heuristics</b></div>
+                        <p>A loop: each new test updates what's covered, and the scores choose the next step.</p>
+                    </div>
+                    <p class="arch-io"><b>In:</b> a TLA+ specification and its configuration file. <b>Out:</b> an ordered test suite (JSON or CSV), a run summary, and a checkpoint.</p>
+                </div>
+
+                <div class="prose" style="margin-top:22px">
+                    <p>Building MidGARD as separate modules, each with one job and a clearly defined hand-off to the next, let our four team members build different stations at the same time. It also means Sandisk can later improve one station, say with a better way to choose tests, without touching the others.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Footer -->
-        <footer class="footer py-4">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 text-lg-start">
-                        &copy; <span id="year"></span> Team Odin &mdash; MidGARD
-                    </div>
-                    <div class="col-lg-6 text-lg-end">
-                        <a class="link-dark text-decoration-none me-3" href="#page-top">Back to top</a>
-                        <a class="link-dark text-decoration-none" href="https://github.com/chris-ortiz-sndk/MidGARD" target="_blank" rel="noopener">GitHub</a>
-                    </div>
+        <section class="section" aria-labelledby="mods-h">
+            <div class="wrap">
+                <p class="eyebrow">The eight modules</p>
+                <h2 id="mods-h">What each part does</h2>
+                <div class="mods">
+                    <div class="card"><h3><span>1</span>CLI &amp; Orchestrator: the foreman</h3><p>Reads the engineer's command, plus an optional settings file, and runs every other module in the right order. It can start a new test suite, add tests to an existing one, or resume a run that was stopped. If anything goes wrong, it reports exactly which step failed. If an engineer presses Ctrl-C, it waits for any file being saved to finish, so nothing is left half-written.</p></div>
+                    <div class="card"><h3><span>2</span>TLC Integration Adapter: the bridge to the model checker</h3><p>Runs TLC on the engineer's specification and collects the state graph TLC writes out. It saves TLC's full log, and if the specification has a mistake, it shows TLC's first error and points to the log for the details. This is the "model-initiated" in MidGARD's name: everything downstream starts from the specification.</p></div>
+                    <div class="card"><h3><span>3</span>Graph Ingestion &amp; Core Model: the shared map</h3><p>TLC writes its state graph as a text file. This module reads that file and builds the in-memory map every other module works from: each state, the values of its variables, which states the system can start in, and the action behind each transition. Other modules can instantly ask questions like "where can I go from here?"</p></div>
+                    <div class="card"><h3><span>4</span>Reduction Engine: shrinking the map safely</h3><p>Many states are interchangeable: everything you can do from one, you can do from the other, with the same results. This module finds them and merges them (the technical name is <em>bisimulation</em>). Engineers can add rules about which details don't matter; on our clock example, "only whether the hour is even or odd matters" shrinks 72 states to 12.</p></div>
+                    <div class="card"><h3><span>5</span>Decomposition Engine: splitting very large maps</h3><p>Some maps are too big to plan tests for all at once. This module cuts a large map into pieces: first the regions you can loop around in, then clusters of tightly connected states, found with a method called Louvain community detection. It plans tests for each piece and stitches them back together. Today it runs in our benchmarks and demos, but not yet from the main command.</p></div>
+                    <div class="card"><h3><span>6</span>Coverage &amp; Heuristic Engine: the scorekeeper</h3><p>Keeps track of which states and transitions the tests so far have covered, and scores every possible next step by how much new ground it would reach. Runs work in phases, each building on the last: every state, then every transition, then loops, then longer sequences of steps.</p></div>
+                    <div class="card"><h3><span>7</span>Test Generation &amp; Assembly: the route planner</h3><p>Using the scorekeeper's scores, this module walks the map to build each test, always heading toward the least-covered areas. It can build a new suite, or add tests to an existing one without changing the tests a team already runs. When the map was simplified first, it translates the finished tests back into TLC's original, detailed states.</p></div>
+                    <div class="card"><h3><span>8</span>Persistence &amp; Export: saving the results</h3><p>Writes the tests as JSON or CSV, two standard data formats almost any tool can read. It also writes a run summary recording everything needed to reproduce the run, and a checkpoint, a snapshot of progress that lets a stopped run resume. It reads suites back in when an engineer wants to extend one.</p></div>
+                </div>
+
+                <h3 class="subhead">Tools we built along the way</h3>
+                <div class="tools">
+                    <div class="card"><h3>midgard-bench</h3><p>Runs MidGARD over many graphs and settings and measures time, memory and test quality, so we could check that a change made things better everywhere, not just on one example.</p></div>
+                    <div class="card"><h3>Synthetic graph generator</h3><p>Creates realistic test graphs of any size, so we could test MidGARD at scale without waiting for real specifications.</p></div>
+                    <div class="card"><h3>Pipeline visualizer</h3><p>Draws each stage in a web browser as it runs. See the <a href="demo.html">Demo</a> page.</p></div>
                 </div>
             </div>
-        </footer>
+        </section>
 
-        <script>
-            document.getElementById("year").textContent = new Date().getFullYear();
-        </script>
-        <!-- Bootstrap core JS-->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
-    </body>
+        <section class="section" aria-labelledby="dec-h">
+            <div class="wrap">
+                <p class="eyebrow">Key design decisions</p>
+                <h2 id="dec-h">The choices that shaped MidGARD, and why</h2>
+                <div class="decisions">
+                    <div class="card"><h3>Settings can live in a file</h3><p>Everything an engineer can type on the command line can also go in a settings file (TOML, a simple, readable format). When both say something, the command line wins.</p><p class="why">Why: long, detailed runs are easy to repeat and share without retyping a long command.</p></div>
+                    <div class="card"><h3>Every failure names its step</h3><p>When a program finishes, it reports a number called an exit code that scripts read. MidGARD's exit code is the number of the module that failed, plus one: if TLC rejects the specification, the run ends with code 3.</p><p class="why">Why: whoever reads a failed run, a person or a script, knows exactly where to look.</p></div>
+                    <div class="card"><h3>Engineers decide what doesn't matter</h3><p>Only the engineer knows which details of a model are irrelevant for testing, so MidGARD lets them say so with simple rules, like "only whether the hour is even or odd matters".</p><p class="why">Why: MidGARD never guesses, so it never quietly throws away something important.</p></div>
+                    <div class="card"><h3>Stronger simplification only when asked</h3><p>A stronger merging mode can shrink a map much further, but behind-the-scenes steps then disappear from the tests. It's off unless an engineer turns it on.</p><p class="why">Why: by default, the map is only simplified in ways that keep every step.</p></div>
+                    <div class="card"><h3>A faster way to split big maps</h3><p>For finding clusters in large maps we first used a well-known method called Girvan–Newman, then switched to Louvain.</p><p class="why">Why: in our measurements it took about 20 milliseconds instead of 9 seconds, and still produced pieces MidGARD could use.</p></div>
+                    <div class="card"><h3>Every run can be resumed</h3><p>Every run saves a checkpoint as it goes, so an interrupted run, whether from a crash, a closed laptop or Ctrl-C, picks up where it left off.</p><p class="why">Why: long runs on huge models never have to start over.</p></div>
+                    <div class="card"><h3>A run is complete, or it says so</h3><p>By default MidGARD keeps going until everything is covered. An engineer can cap the number of tests, but then MidGARD warns that coverage may be incomplete.</p><p class="why">Why: a capped run can never be mistaken for a complete one.</p></div>
+                    <div class="card"><h3>Keep the whole map, even for huge models</h3><p>For specifications too large to map in full, we use TLC's own features (VIEW and ALIAS) to hide details first, rather than TLC's random-sampling mode or a different model checker, Apalache.</p><p class="why">Why: sampling would lose the promise of full coverage, and Apalache can't write the graph files MidGARD reads.</p></div>
+                    <div class="card"><h3>Our own map instead of a library</h3><p>In the spring we planned to use petgraph, a popular Rust library for graphs. The final MidGARD uses its own graph structure instead.</p><p class="why">Built for exactly the questions the other modules ask, with no graph library to depend on.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="technologies" aria-labelledby="tech-h">
+            <div class="wrap">
+                <p class="eyebrow">Technologies</p>
+                <h2 id="tech-h">What we built it with, and why</h2>
+                <div class="tech">
+                    <div class="card"><h3>Rust and Cargo</h3><p>Rust is a programming language known for being both fast and <em>memory-safe</em>: it catches whole classes of bugs, like reading memory that's already been freed, before the program ever runs. We compared it with Python, which is easier to learn but much slower on large datasets, and chose Rust because MidGARD has to handle graphs with thousands to millions of states quickly and reliably. Rust was also one of Sandisk's requirements.</p><p class="role"><b>Its role:</b> all of MidGARD is written in Rust. Cargo, Rust's built-in build tool, compiles it into a single program, runs our tests and benchmarks, and installs the <code>midgard</code> command.</p></div>
+                    <div class="card"><h3>TLA+</h3><p>TLA+ is the language MidGARD's input is written in. We didn't choose it so much as build around it: it's what Sandisk's engineers already use to describe their protocols. Our feasibility study also looked at PlusCal, a friendlier-looking language for writing algorithms, but PlusCal is translated into TLA+ anyway, so working with TLA+ directly was simpler and matched Sandisk's workflow.</p><p class="role"><b>Its role:</b> every MidGARD run starts from a TLA+ specification and its configuration file.</p></div>
+                    <div class="card"><h3>TLC, running on OpenJDK</h3><p>TLC is the standard model checker for TLA+. We chose it over Apalache, a newer TLA+ checker, because TLC is more widely used, better documented, and can write out the state graph MidGARD needs; Apalache can't, doesn't support all of TLA+, and is still described by its developers as experimental. TLC runs on Java, so MidGARD uses OpenJDK, a free, open-source Java (version 11 or newer), which avoids Oracle's Java licensing restrictions.</p><p class="role"><b>Its role:</b> MidGARD starts TLC as a separate background program for each run, then takes over from the graph it writes.</p></div>
+                    <div class="card"><h3>DOT and Graphviz</h3><p>DOT is a standard plain-text format for describing graphs, with lines like "state A → state B". TLC writes its state graphs in DOT, which made it the natural hand-off format between TLC and MidGARD. Graphviz is the free toolkit that draws DOT files as pictures; we chose it over Cytoscape, a heavier visualization tool, because it's lightweight and easy to run automatically.</p><p class="role"><b>Its role:</b> DOT is how TLC hands its map to MidGARD. A Graphviz preview inside our code editor let us look at real state graphs while developing.</p></div>
+                    <div class="card"><h3>A short list of Rust libraries</h3><p>Rust libraries are called <em>crates</em>. MidGARD uses only six, each for one well-understood job and each widely used across the Rust world, which keeps the program small and easy for Sandisk to maintain.</p><p class="role"><b>Their roles:</b> <b>clap</b> turns the typed command into settings and writes the help text; <b>serde</b>, <b>serde_json</b> and <b>csv</b> save and load tests, run summaries and checkpoints; <b>toml</b> reads settings files; <b>ctrlc</b> makes stopping with Ctrl-C safe.</p></div>
+                    <div class="card"><h3>Testing and measuring tools</h3><p>We wrote MidGARD's tests with Rust's built-in testing support, which needs no extra libraries, and ran them all with one Cargo command. To see how much of the code those tests exercise, we used <b>cargo-llvm-cov</b>, which measures <em>line coverage</em>: the share of lines of code that run during the tests.</p><p class="role"><b>Their role:</b> 1,114 automated tests and the coverage reports below; our own <b>midgard-bench</b> measured speed, memory and test quality across many graphs at once.</p></div>
+                    <div class="card"><h3>Git and GitHub</h3><p>Git tracks every change to the code, and GitHub, where Sandisk hosts the project's repository, is where we shared it. Each feature was built on its own branch and merged through a pull request, a request to add the change to the shared code, where the rest of the team can see and discuss it. GitHub's issue tracker recorded the bugs we found along the way.</p><p class="role"><b>Its role:</b> 38 pull requests merged over the year; their dates line up with our milestones on the <a href="timeline.html">Timeline</a>.</p></div>
+                    <div class="card"><h3>Visual Studio Code</h3><p>We all used the same code editor, VS Code, with three extensions: rust-analyzer, which checks Rust code as you type; the TLA+ extension, for writing and checking specifications; and Graphviz Interactive Preview, for viewing state graphs. One shared setup, which our requirements also called for, meant anyone on the team could open anyone else's work and see the same thing.</p><p class="role"><b>Its role:</b> where all of MidGARD's code and our test specifications were written.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="test-h">
+            <div class="wrap">
+                <p class="eyebrow">How we tested it</p>
+                <h2 id="test-h">Testing a test generator</h2>
+                <p class="sec-lead">MidGARD is itself a tool for generating tests, which raises the stakes: as our <a href="assets/docs/software-test-plan.pdf">Software Test Plan</a> puts it, a defect in MidGARD "can quietly weaken every regression suite Sandisk builds from its output." So we tested it in three layers.</p>
+                <div class="layers">
+                    <div class="card"><h3>Unit tests</h3><p>Check each module's pieces on their own. We wrote these before writing each feature.</p></div>
+                    <div class="card"><h3>Integration tests</h3><p>Check that the modules work together, including complete runs from a TLA+ specification through TLC to a finished test suite.</p></div>
+                    <div class="card"><h3>Usability testing</h3><p>Checks that the commands, the messages MidGARD prints, and the user manual make sense to the engineers who'll use them.</p></div>
+                </div>
+                <h3 class="subhead">The results, measured on the final code</h3>
+                <div class="stats stats-4">
+                    <div class="card dark stat"><strong>1,114</strong><span>automated tests pass (18 more end-to-end tests need Java and TLC, and run as a separate step)</span></div>
+                    <div class="card dark stat"><strong>92.4%</strong><span>of MidGARD's code runs during those tests, measured with cargo-llvm-cov</span></div>
+                    <div class="card dark stat"><strong>Same seed</strong><span>two runs produced byte-for-byte identical suites</span></div>
+                    <div class="card dark stat"><strong>3.3 seconds</strong><span>to cover all 1,688 states of a design model with 1,152 tests</span></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>MidGARD &middot; Team Odin &middot; &copy; 2026 Northern Arizona University CS Capstone</span>
+            <span><a href="timeline.html">Timeline &amp; documents</a> &middot; <a href="#main">Back to top</a></span>
+        </div>
+    </footer>
+</body>
 </html>
