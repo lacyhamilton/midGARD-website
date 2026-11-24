@@ -1,5 +1,5 @@
 /*
- * MidGARD project site — Style C: inspired by the Design Review slides (red, black, white)
+ * MidGARD project site stylesheet: red, black and white, inspired by our Design Review slides.
  * Self-contained: no frameworks, no external requests.
  * Fonts: Space Grotesk and IBM Plex Sans, self-hosted from assets/fonts/
  * (SIL Open Font License; license texts are in that folder).
@@ -78,25 +78,9 @@ h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.3; font-weight: 700; }
 .hero .expansion { margin: 0; font-size: 1rem; color: #b5adae; }
 .hero .rule { width: 84px; height: 3px; margin: 24px 0; background: var(--coral); border: 0; }
 .hero .meta { margin: 0; font-size: 1rem; color: #cfc8c9; }
-.hero .logo { justify-self: center; width: 100%; max-width: 260px; }
 
-/* Graph figure variant of the hero (mockup-c2-sandisk-graph.html) */
-.hero .wrap:has(.figure, .demo) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-.hero .figure { margin: 0; }
-.hero .figure figcaption { margin-top: 10px; padding-top: 10px; border-top: 1px solid #3d3738; font-size: 13px; color: #8f8788; }
-.graph { width: 100%; }
-.graph .g-edges line, .graph .g-edges path { fill: none; stroke: #5c5455; stroke-width: 1.4; }
-.graph .g-arrow { fill: #5c5455; }
-.graph .g-arrow-hi { fill: var(--coral); }
-.graph .g-halo { fill: none; stroke: var(--coral); stroke-width: 11; stroke-linecap: round; opacity: .16; }
-.graph .g-route { fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; }
-.graph .g-route-heads line { stroke: var(--coral); stroke-width: 3; }
-.graph .g-nodes circle { fill: var(--ink); stroke: #8a8283; stroke-width: 1.4; }
-.graph .g-nodes text { font: 11px var(--sans); fill: #b5adae; text-anchor: middle; }
-.graph .g-nodes .on circle { fill: var(--coral); stroke: var(--coral); }
-.graph .g-nodes .on text { fill: var(--ink); font-weight: 700; }
-.graph .g-init { fill: none; stroke: var(--coral); stroke-width: 1.2; }
-.graph .g-note { font: 11px var(--sans); fill: #8f8788; }
+/* Hero with the animated demo figure on the right (Home) */
+.hero .wrap:has(.demo) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; }
@@ -127,7 +111,7 @@ h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.3; font-weight: 700; }
 .section { padding: 84px 0 8px; }
 .section:last-of-type { padding-bottom: 84px; }
 
-/* ---------- Components for the inner pages (Project, Solution, Team) ---------- */
+/* ---------- Home page components ---------- */
 
 /* Problem: process steps */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin: 0; padding: 0; list-style: none; }
@@ -140,7 +124,7 @@ h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.3; font-weight: 700; }
 .steps-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin: 22px 0 0; font-size: 1.1rem; }
 .steps-foot strong { color: var(--red); }
 
-/* Solution */
+/* In brief: the pipeline chain */
 .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 0 0 22px; padding: 0; list-style: none; }
 .chain li { padding: 14px 20px; font-weight: 700; }
 .chain .arrow { padding: 0; color: var(--muted); font-weight: 400; }
@@ -152,36 +136,16 @@ h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.3; font-weight: 700; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .feature { padding: 22px 24px; }
 .feature p { margin: 0 0 8px; color: var(--text-2); }
-.feature .fix { margin: 0; font-size: .92rem; font-weight: 700; color: var(--red); }
 
-/* Built: stats + modules */
+/* Stats */
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
 .stat { padding: 20px 22px; }
 .stat strong { display: block; font: 700 1.55rem/1.2 var(--display); color: var(--coral); }
 .stat span { color: #cfc8c9; }
 
-.modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; margin: 0; padding: 0; list-style: none; }
-.modules li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 20px; }
-.modules .n { font: 700 1.6rem/1 var(--display); color: var(--red); }
-.modules b { display: block; font-weight: 600; color: var(--text); }
-.modules small { display: block; color: var(--muted); font-size: .92rem; }
-.modules .who { color: var(--muted); font-size: .95rem; }
-.note { margin: 16px 0 0; font-size: .97rem; color: var(--text-2); }
-.note b { color: var(--text); }
-
 /* Video */
 .video { overflow: hidden; border-radius: var(--radius); background: #000; }
 .video video { width: 100%; aspect-ratio: 16 / 9; }
-
-/* Team */
-.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 0 0 24px; padding: 0; list-style: none; }
-.team img { width: 100%; aspect-ratio: 8 / 9; object-fit: cover; border-radius: var(--radius); background: var(--border); margin-bottom: 12px; }
-.team h3 { margin: 0; font-size: 1.2rem; }
-.team .role { margin: 0 0 4px; font-weight: 700; color: var(--red); }
-.team .owns { margin: 0; color: var(--text-2); font-size: .95rem; line-height: 1.45; }
-.people-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; padding: 16px 24px; }
-.people-bar b { display: block; }
-.people-bar span { color: var(--text-2); }
 
 /* ---------- Footer ---------- */
 
@@ -193,15 +157,10 @@ h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.3; font-weight: 700; }
 
 @media (max-width: 960px) {
   .hero .wrap { grid-template-columns: 1fr; }
-  .hero .logo { justify-self: start; max-width: 140px; order: -1; }
-  .hero .wrap:has(.figure, .demo) { grid-template-columns: 1fr; }
-  .hero .figure { max-width: 560px; }
+  .hero .wrap:has(.demo) { grid-template-columns: 1fr; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .steps li + li::before { display: none; }
   .stats, .grid-2 { grid-template-columns: 1fr; }
-  .modules { grid-template-columns: 1fr; }
-  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .people-bar { grid-template-columns: 1fr; gap: 10px; }
   .credits { grid-template-columns: 1fr 1fr; }
   .credits > div:first-child { grid-column: 1 / -1; }
   .credits > div:nth-child(2) { border-left: 0; }
@@ -215,9 +174,6 @@ h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.3; font-weight: 700; }
   .steps { grid-template-columns: 1fr; }
   .chain .arrow { display: none; }
   .chain li { flex: 1 1 100%; }
-  .team { gap: 20px; }
-  .modules li { grid-template-columns: 28px minmax(0, 1fr); }
-  .modules .who { grid-column: 2; }
   .credits { grid-template-columns: 1fr; }
   .credits > div + div { border-left: 0; }
 }
@@ -447,15 +403,13 @@ a.chip:active { transform: translateY(1px); }
   .page-hero { padding: 48px 0 76px; }
 }
 
-/* ---------- Inner pages: shared components (Project, Solution, Demo, Team, Home) ---------- */
+/* ---------- Shared components (Project, Solution, Demo, Team, Home) ---------- */
 
 .sec-lead { max-width: 70ch; margin: -12px 0 26px; font-size: 1.1rem; color: var(--text-2); }
 .prose { max-width: 72ch; }
 .prose p { margin: 0 0 14px; color: var(--text-2); }
 .prose p:last-child { margin-bottom: 0; }
 .subhead { margin: 34px 0 12px; font-size: 1.35rem; }
-.callout { margin: 18px 0 0; padding: 14px 18px; border-radius: var(--radius); background: var(--pink); color: var(--red-dark); }
-.callout b { color: var(--red-dark); }
 .inline-links { margin: 18px 0 0; font-weight: 600; }
 
 /* note cards */

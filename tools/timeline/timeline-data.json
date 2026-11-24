@@ -36,7 +36,7 @@
    "approx": true,
    "type": "document",
    "title": "Project proposal",
-   "doc": "assets/docs/Project Proposal.pdf",
+   "doc": "assets/docs/project-proposal.pdf",
    "text": "Sandisk's original concept for the project."
   },
   {
@@ -49,7 +49,7 @@
    "date": "2026-02-17",
    "type": "document",
    "title": "Team Inventory",
-   "doc": "assets/docs/Team Inventory.pdf",
+   "doc": "assets/docs/team-inventory.pdf",
    "text": "Who we are: each member's background and skills."
   },
   {
@@ -57,14 +57,14 @@
    "approx": true,
    "type": "document",
    "title": "Team Standards",
-   "doc": "assets/docs/Team Standards.pdf",
+   "doc": "assets/docs/team-standards.pdf",
    "text": "How we agreed to work together."
   },
   {
    "date": "2026-04-02",
    "type": "document",
    "title": "Technology Feasibility",
-   "doc": "assets/docs/Technology Feasibility.pdf",
+   "doc": "assets/docs/technology-feasibility.pdf",
    "text": "The technical challenges and the tools we chose for each."
   },
   {

@@ -1,4 +1,4 @@
-/* Generated from content/timeline-data.json by build_timeline_data.py. Do not edit by hand. */
+/* Generated from tools/timeline/timeline-data.json by tools/timeline/build_timeline_data.py. Do not edit by hand. */
 window.MIDGARD_TIMELINE = {
  "range": {
   "start": "2026-01-12",
@@ -36,7 +36,7 @@ window.MIDGARD_TIMELINE = {
    "approx": true,
    "type": "document",
    "title": "Project proposal",
-   "doc": "assets/docs/Project Proposal.pdf",
+   "doc": "assets/docs/project-proposal.pdf",
    "text": "Sandisk's original concept for the project."
   },
   {
@@ -49,7 +49,7 @@ window.MIDGARD_TIMELINE = {
    "date": "2026-02-17",
    "type": "document",
    "title": "Team Inventory",
-   "doc": "assets/docs/Team Inventory.pdf",
+   "doc": "assets/docs/team-inventory.pdf",
    "text": "Who we are: each member's background and skills."
   },
   {
@@ -57,14 +57,14 @@ window.MIDGARD_TIMELINE = {
    "approx": true,
    "type": "document",
    "title": "Team Standards",
-   "doc": "assets/docs/Team Standards.pdf",
+   "doc": "assets/docs/team-standards.pdf",
    "text": "How we agreed to work together."
   },
   {
    "date": "2026-04-02",
    "type": "document",
    "title": "Technology Feasibility",
-   "doc": "assets/docs/Technology Feasibility.pdf",
+   "doc": "assets/docs/technology-feasibility.pdf",
    "text": "The technical challenges and the tools we chose for each."
   },
   {

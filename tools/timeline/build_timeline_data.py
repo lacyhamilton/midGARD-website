@@ -1,4 +1,4 @@
-"""Turn content/timeline-data.json into js/timeline-data.js for the site.
+"""Turn tools/timeline/timeline-data.json into js/timeline-data.js for the site.
 
 A .js file (not fetched JSON) so the page also works when opened straight from disk.
 Document links are kept only for PDFs that exist in the site today; the rest show as
@@ -26,7 +26,7 @@ data = {
     "lanes": lanes,
     "merges": [{"date": a, "pr": b, "module": c, "title": t} for a, b, c, t in d["merges"]],
 }
-js = ("/* Generated from content/timeline-data.json by build_timeline_data.py. Do not edit by hand. */\n"
+js = ("/* Generated from tools/timeline/timeline-data.json by tools/timeline/build_timeline_data.py. Do not edit by hand. */\n"
       "window.MIDGARD_TIMELINE = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
 open(out, "w", encoding="utf-8", newline="\n").write(js)
 pending = [m["title"] for m in data["milestones"] if m.get("doc_pending")]
