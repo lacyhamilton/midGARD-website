@@ -68,6 +68,9 @@ Key: ✅ done · ⚠️ exists but outdated or incomplete · ❌ missing
 - [ ] **Decomposition (Module 5)** runs in benchmarks and demos but not in the CLI (README, Oct 21 agenda). Is that still true at final?
 - [ ] **Name capitalization:** "Model-**I**nitiated" (README, site) or "Model-**i**nitiated" (DR3)? Pick one.
 - [ ] **Sandisk spelling:** site text uses "Sandisk". The PDF covers say "SanDisk"; leave the PDFs as they are.
+- [ ] **Design Review 1 date** (spring, CS476C): not in any document found. Needed for the Timeline.
+- [x] **Engineering FEST:** Friday, Nov 20, 2026 (the Gantt chart called it SICCS FEST).
+- [ ] **Why the team built its own `StateGraph`** instead of petgraph, which the spring feasibility study planned. Ask Andrew (Solution, key decisions).
 - [x] Mentor's name: "Jeevana Swaroop Kalapala" matches on every document cover.
 - [x] Sponsor titles: Chris Ortiz, Senior Technologist; Rex Jackson, VP, Tools & Infrastructure (DR3 and current site agree).
 
@@ -82,11 +85,15 @@ Key: ✅ done · ⚠️ exists but outdated or incomplete · ❌ missing
 - [x] ~~Website due date~~: Friday, Nov 27, 2026
 - [ ] Final poster, acceptance presentation, final report and user manual as they're finished
 
-## 5. Drafting order
+## 5. Drafting status
 
-1. `project.md`: problem, solution, requirements, process (the most-graded content)
-2. `solution.md`: architecture, the 8 modules, technologies, decisions
-3. `timeline.md`: milestones with each deliverable linked, document archive
-4. `team.md`: roles, modules owned, bios (waits on bios and the photo)
-5. `demo.md`: walkthrough (waits on final-run captures)
-6. `home.md`: the summary, written last so it matches everything else
+All six tabs are drafted in the plain-language voice in `STYLE.md` (full explanations for a reader new to the subject; every choice explained).
+
+1. ✅ `project.md`: key terms, the problem, what MidGARD does, requirements explained, how we worked, related tools
+2. ✅ `solution.md`: the big picture, the eight modules, design decisions (what and why), technologies (a paragraph each, as the assignment requires), testing
+3. ✅ `timeline.md`: the year in plain language, milestones with "what it was", every document described, and the **interactive timeline spec** (data in `timeline-data.json`)
+4. ✅ `team.md`: bios from the Team Inventory, waiting on each member's review
+5. ✅ `demo.md`: four real runs, each with "what you're looking at" and a line-by-line explanation. The visualizer section is Skyler's
+6. ✅ `home.md`: header, credits, "In brief", a guide to the tabs, video
+
+**Next:** the team answers the [confirm] items; then, once a design is picked, the drafts go into the chosen template.

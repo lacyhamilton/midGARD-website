@@ -1,15 +1,15 @@
 # Demo
 
-> Draft 1, Nov 23. Every output below is real, captured from a release build of commit `3fa604d` (see `captures/README.md`). Output is trimmed only where noted. TLC's speed figures are removed because they vary by machine.
-> The assignment prefers a screenshot walkthrough over a live demo link, which would eventually go dead. On the site, each block is styled as a terminal window with a one-line caption.
+> Draft 2, Nov 23. Rewritten for a reader new to the subject (see `STYLE.md`). Every output below is real, captured from a release build of the final code (commit `3fa604d`, see `captures/README.md`). Output is trimmed only where noted. TLC's speed figures are removed because they vary from computer to computer.
+> The assignment prefers a screenshot walkthrough over a live demo link, which would eventually go dead. On the site, each block is styled as a terminal window with its explanation beside it.
 
-## Intro
+MidGARD is a command-line tool, so its "screens" are the text it prints in a terminal, the window where engineers type commands. This page walks through four real runs. Each one starts with what you're looking at, then shows exactly what MidGARD printed, then explains what it means.
 
-MidGARD is a command-line tool, so its "screens" are terminal runs. These four walkthroughs show the main uses, each on a specification from the project repository.
+In every example below, a line starting with `$` is the command that was typed. Everything after it is MidGARD's reply.
 
-## 1. Generate a test suite from a specification
+## 1. From a specification to a finished test suite
 
-One command takes a TLA+ specification all the way to a test suite. `MinuteClock` is a small example clock specification from the repository.
+**What you're looking at:** the most common use of MidGARD. We give it a specification and get back a complete set of tests. The specification here is `MinuteClock`, a small example from the MidGARD project. It describes a clock with hours 1–12 and, for this example, six "minutes" per hour, so it has 12 × 6 = **72 states**. The clock can tick forward a minute, roll over to the next hour, or stay as it is, which gives **132 transitions** in all.
 
 ```text
 $ midgard specs/MinuteClock.tla --seed 42
@@ -26,9 +26,18 @@ tests: midgard-out/MinuteClock.tests.json
 run summary: midgard-out/MinuteClock.stats.json
 checkpoint: midgard-out/MinuteClock.checkpoint.json
 ```
-*Caption:* TLC explores the model, MidGARD loads and reduces the graph, and two tests cover all 72 states and 132 transitions. *(One "checkpoint before generating" line removed.)*
+*(One progress line, "checkpoint before generating", removed for space.)*
 
-Each test is a starting state followed by the TLA+ actions to take and the state each one should reach:
+**Reading it line by line:**
+- `--seed 42` gives MidGARD a starting number for its choices, so this exact run can be repeated later.
+- `running TLC…` and `TLC: … 72 distinct states found`: MidGARD hands the specification to TLC, the model checker, which explores it and finds all 72 states.
+- `state graph: …MinuteClock.dot`: TLC's map of those states is saved as a file.
+- `loaded 72 states, 132 transitions`: MidGARD reads the map into memory.
+- `reduced to 72 states, 132 transitions`: MidGARD looked for states it could merge. Every state of this clock behaves differently, so nothing merged, which is the correct answer here. (Example 2 shows what happens when we say some details don't matter.)
+- `generated 2 tests, covering 72 of 72 states and 132 of 132 transitions`: **two tests are enough to visit every state and every transition.** That's the whole point: a complete regression suite, planned automatically.
+- The last three lines name the files MidGARD wrote: the tests, a summary of the run, and a checkpoint for resuming.
+
+**What a test looks like.** Each test is a starting state followed by a list of steps: the action to take, and the state the system should be in afterwards. Here's the beginning of the first test. The long numbers are TLC's IDs for each state. `h` is the hour, the only variable this specification shows, and `MNext` is its "tick a minute forward" action.
 
 ```json
 {
@@ -41,11 +50,11 @@ Each test is a starting state followed by the TLA+ actions to take and the state
   ]
 }
 ```
-*Caption:* An excerpt of `MinuteClock.tests.json`. Tests can also be exported as CSV with `--format csv`.
+*(An excerpt of the file `MinuteClock.tests.json`. MidGARD can write the same tests as a CSV spreadsheet instead.)*
 
-## 2. Shrink the graph with domain rules
+## 2. Shrinking the map by saying what doesn't matter
 
-Engineers can tell MidGARD which differences don't matter. Here, `--modulo h=2` says that only whether the hour is even or odd matters:
+**What you're looking at:** an engineer telling MidGARD that some detail is irrelevant for testing, and MidGARD using that to shrink the map before planning tests. Suppose only whether the hour is *even or odd* matters. The rule `--modulo h=2` says exactly that: compare hours by their remainder when divided by 2.
 
 ```text
 $ midgard specs/MinuteClock.tla --modulo h=2 --seed 42
@@ -55,9 +64,10 @@ reduced to 12 states, 22 transitions
 coverage: 12 states and 22 transitions to cover
 generated 2 tests, covering 12 of 12 states and 22 of 22 transitions
 ```
-*Caption:* The graph shrinks from 72 states to 12 before any tests are generated.
 
-The rule has to hold for the model's behavior, not just its labels. `--modulo h=5` changes nothing, because a 12-hour clock doesn't divide evenly by 5:
+**What it means:** the map shrinks from **72 states to 12**: every even hour now looks the same, and so does every odd hour, at each of the six minutes (2 × 6 = 12). Two tests still cover the whole smaller map. On a real model with millions of states, this kind of rule can make the difference between a map MidGARD can't handle and one it covers in seconds.
+
+**MidGARD won't merge states unless they really behave the same.** Here's the same clock with a rule that doesn't fit it, `--modulo h=5`:
 
 ```text
 $ midgard specs/MinuteClock.tla --modulo h=5 --seed 42
@@ -65,11 +75,12 @@ $ midgard specs/MinuteClock.tla --modulo h=5 --seed 42
 loaded 72 states, 132 transitions
 reduced to 72 states, 132 transitions
 ```
-*Caption:* Reduction only merges states that genuinely behave the same.
 
-## 3. At scale
+Nothing shrinks. A 12-hour clock doesn't divide evenly into groups of 5. When the clock rolls from 12 back to 1, the pattern breaks, so hours that look alike under this rule don't actually behave alike. MidGARD checks behavior, not just appearances, so it refuses to merge them. That's what makes its simplifications safe.
 
-A deliberately tiny configuration of a larger design model still produces a graph no engineer could read by hand:
+## 3. A larger model
+
+**What you're looking at:** MidGARD on a much bigger graph: a deliberately small configuration of `DesignFix`, a design model included in the MidGARD project. The point of this run is scale.
 
 ```text
 $ midgard docs/design2tla/DesignFix.tla --cfg docs/design2tla/DesignFixTiny.cfg --seed 42
@@ -80,11 +91,14 @@ reduced to 1688 states, 8857 transitions
 coverage: 1688 states and 8856 transitions to cover
 generated 1152 tests, covering 1688 of 1688 states and 8856 of 8856 transitions
 ```
-*Caption:* 1,152 tests cover every state and every transition. The whole run took 3.3 seconds, and test generation itself took a quarter of a second.
 
-## 4. Repeat and extend a suite
+**What it means:** TLC finds **1,688 states and 9,787 transitions**, already far too many to plan tests from by eye. MidGARD removes 930 transitions that TLC had recorded twice, then generates **1,152 tests that visit every state and every transition**. The entire run, including TLC, took **3.3 seconds** on an ordinary computer; planning the tests themselves took about a quarter of a second. The tests come out in order, each one built to reach what the tests before it missed.
 
-**Same seed, same suite.** Running the first walkthrough again with `--seed 42` writes a byte-identical `MinuteClock.tests.json`, so a suite can always be regenerated from its seed. Every run also records its settings in a run summary:
+## 4. Repeating and extending a suite
+
+**What you're looking at:** two features that make MidGARD's output trustworthy over time.
+
+**Same seed, same tests.** Running example 1 again with the same seed, 42, produced a test file that is **byte-for-byte identical** to the first. Every run also saves a summary of exactly how it was made, so anyone can reproduce a suite later:
 
 ```json
 {
@@ -96,9 +110,9 @@ generated 1152 tests, covering 1688 of 1688 states and 8856 of 8856 transitions
   "coverage": { "tests": 2, "states": { "covered": 72, "total": 72 }, "transitions": { "covered": 132, "total": 132 } }
 }
 ```
-*Caption:* An excerpt of `MinuteClock.stats.json`.
+*(An excerpt of the file `MinuteClock.stats.json`.)*
 
-**Extend an existing suite** without changing the tests a team already runs:
+**Adding to a suite without disturbing it.** Teams often already run a set of tests and want more, without their existing tests changing. `--extend` keeps the old tests exactly as they are and adds new ones:
 
 ```text
 $ midgard specs/MinuteClock.tla --extend old.tests.json --tests 2
@@ -107,18 +121,11 @@ seed: 2422689530678557653
 …
 extended 2 existing tests with 2 new tests, covering 72 of 72 states and 132 of 132 transitions
 ```
-*Caption:* With no `--seed`, MidGARD picks one and prints it, so this run can be repeated too.
 
-## Optional: try it in the page
+**What it means:** the two existing tests are kept, and two new ones are added. This run didn't specify a seed, so MidGARD picked one and printed it (the long number on the second line), which means even this run can be repeated exactly.
 
-Inspired by translucenttb.dev's live preview: a small panel where a visitor picks a `--modulo` rule (none, `h=2`, `h=5`) and sees the real before and after numbers from these captures. It's pre-computed and needs no server, so it can't go dead. **Decide when building.**
+## Pipeline visualizer
 
-## Pipeline visualizer (recorded replay)
+**Owner: Skyler.** The team's visualizer (`src/viz`, built by Skyler) draws each stage of MidGARD in a web browser as it works: the original graph, the simplified graph, the pieces, the tests being planned, and the finished suite. Skyler will add it here, as screenshots and/or a recorded replay.
 
-The team's visualizer (`src/viz`, built by Skyler) draws the pipeline live in a browser: graph source, reduction, decomposition, the coverage walk, then the finished suite. It runs from a local Rust server (`127.0.0.1`), so it **can't be hosted as-is** on the static archive site.
-
-It can be **recorded and replayed**, though. The page (`viewer.html`) receives one JSON message for the whole scene, then one per change. We capture that stream once while the visualizer runs, save it next to a copy of the page, and swap the live connection for a small player that reads the file. Visitors see the real visualizer animate in their own browser, with no server and nothing that can go dead. The MidGARD repository doesn't change.
-
-- Controls that need the server (sliders, "Load a file", uploads) are hidden in the replay. Play, pause and step stay.
-- Candidates: `viz_heuristics --sample MidGARD` (coverage building test by test) and `viz_pipeline` (the full five-page tour).
-- **Owner: Skyler.** Skyler handles the visualizer on the Demo tab (screenshots and/or the recorded replay).
+*Technical note for the build:* the visualizer runs from a small local server, so it can't be hosted as-is on the archived site. Its page receives one message for the whole scene, then one per change, so a session can be **recorded once and replayed** in the browser with no server. Controls that need the server (sliders, file loading) would be hidden in the replay; play, pause and step would stay.

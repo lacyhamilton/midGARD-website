@@ -1,0 +1,650 @@
+{
+ "about": "Data for the interactive Timeline tab. Sources: SDD implementation Gantt (Sep 30), Fall schedule Gantt (revised), document cover dates, MidGARD repository merge history (gh pr list), Oct 21 client agenda. 'approx' marks dates read off a chart or not yet confirmed.",
+ "range": {
+  "start": "2026-01-12",
+  "end": "2026-12-12"
+ },
+ "phases": [
+  {
+   "id": "spring",
+   "label": "Spring 2026 · CS476C",
+   "start": "2026-01-12",
+   "end": "2026-05-08",
+   "approx": true,
+   "summary": "Understand the problem: TLA+ and TLC, feasibility, a tech-demo prototype, the first requirements."
+  },
+  {
+   "id": "summer",
+   "label": "Summer",
+   "start": "2026-05-09",
+   "end": "2026-08-23",
+   "approx": true,
+   "summary": "Project paused between semesters."
+  },
+  {
+   "id": "fall",
+   "label": "Fall 2026 · CS486C",
+   "start": "2026-08-24",
+   "end": "2026-12-11",
+   "approx": true,
+   "summary": "Build it: final requirements and design, eight modules built in parallel, testing, delivery."
+  }
+ ],
+ "milestones": [
+  {
+   "date": "2026-02-02",
+   "approx": true,
+   "type": "document",
+   "title": "Project proposal",
+   "doc": "assets/docs/Project Proposal.pdf",
+   "text": "Sandisk's original concept for the project."
+  },
+  {
+   "date": "2026-02-06",
+   "type": "code",
+   "title": "Repository created",
+   "text": "First commit: TLA+ files for getting started."
+  },
+  {
+   "date": "2026-02-17",
+   "type": "document",
+   "title": "Team Inventory",
+   "doc": "assets/docs/Team Inventory.pdf",
+   "text": "Who we are: each member's background and skills."
+  },
+  {
+   "date": "2026-02-27",
+   "approx": true,
+   "type": "document",
+   "title": "Team Standards",
+   "doc": "assets/docs/Team Standards.pdf",
+   "text": "How we agreed to work together."
+  },
+  {
+   "date": "2026-03-01",
+   "approx": true,
+   "type": "review",
+   "title": "Design Review 1",
+   "doc": "assets/docs/Design Review 1.pdf",
+   "text": "First design review (CS476C): the problem and our plan. [confirm date]"
+  },
+  {
+   "date": "2026-04-02",
+   "type": "document",
+   "title": "Technology Feasibility",
+   "doc": "assets/docs/Technology Feasibility.pdf",
+   "text": "The technical challenges and the tools we chose for each."
+  },
+  {
+   "date": "2026-04-19",
+   "type": "code",
+   "title": "Tech-demo prototype begins",
+   "text": "Prototype branch: parsing TLC's DOT output and its initial states (PRs #2–#5, to May 2)."
+  },
+  {
+   "date": "2026-04-30",
+   "type": "document",
+   "title": "Requirements v2",
+   "text": "Spring requirements baseline, later replaced by v3."
+  },
+  {
+   "date": "2026-08-24",
+   "type": "course",
+   "title": "Fall semester begins",
+   "text": "CS486C, week 1."
+  },
+  {
+   "date": "2026-09-18",
+   "type": "document",
+   "title": "Design document draft",
+   "text": "First full draft of the Software Design Document."
+  },
+  {
+   "date": "2026-09-30",
+   "type": "document",
+   "title": "Requirements v3 · interfaces frozen",
+   "doc": "assets/docs/Requirements Document.pdf",
+   "text": "Final requirements, reviewed with the client. The Rust types between modules are frozen so all eight can be built in parallel."
+  },
+  {
+   "date": "2026-10-01",
+   "type": "document",
+   "title": "Software Design Document",
+   "doc": "assets/docs/Software Design Document.pdf",
+   "text": "Version 2, final: the eight-module architecture."
+  },
+  {
+   "date": "2026-10-14",
+   "approx": true,
+   "type": "review",
+   "title": "Design Review 2",
+   "doc": "assets/docs/Design Review 2.pdf",
+   "text": "Architecture and implementation progress, presented as videos."
+  },
+  {
+   "date": "2026-10-21",
+   "type": "client",
+   "title": "Alpha demo to Sandisk",
+   "text": "Modules 1–4 run end to end: spec, TLC, state graph, reduced graph, with live demos of reduction and the coverage heuristics."
+  },
+  {
+   "date": "2026-11-05",
+   "type": "document",
+   "title": "Software Test Plan",
+   "doc": "assets/docs/Software Test Plan.pdf",
+   "text": "Version 1, final: unit, integration and usability testing."
+  },
+  {
+   "date": "2026-11-13",
+   "approx": true,
+   "type": "review",
+   "title": "Design Review 3 · poster · feature freeze",
+   "doc": "assets/docs/Design Review 3.pdf",
+   "text": "What we built: all eight modules, 1,106 tests. Features frozen."
+  },
+  {
+   "date": "2026-11-20",
+   "type": "course",
+   "title": "Engineering FEST",
+   "text": "NAU's engineering showcase, where Capstone teams present their projects."
+  },
+  {
+   "date": "2026-11-27",
+   "type": "course",
+   "title": "Team website",
+   "text": "This site."
+  },
+  {
+   "date": "2026-12-04",
+   "approx": true,
+   "type": "client",
+   "title": "Acceptance demo and presentation",
+   "text": "[to come]"
+  },
+  {
+   "date": "2026-12-08",
+   "approx": true,
+   "type": "document",
+   "title": "Final report and user manual",
+   "text": "[to come]"
+  }
+ ],
+ "plan": {
+  "source": "SDD implementation plan Gantt, Sep 30, 2026 (bars read off the chart, within about 2 days)",
+  "kinds": {
+   "build": "Build + unit tests",
+   "integrate": "Integration",
+   "refine": "Refinement / hardening"
+  },
+  "lanes": [
+   {
+    "module": 1,
+    "name": "CLI & Orchestrator",
+    "bars": [
+     [
+      "build",
+      "2026-10-01",
+      "2026-10-10"
+     ],
+     [
+      "integrate",
+      "2026-10-12",
+      "2026-10-17"
+     ],
+     [
+      "refine",
+      "2026-10-26",
+      "2026-11-06",
+      "Extend / resume"
+     ],
+     [
+      "integrate",
+      "2026-11-09",
+      "2026-11-13"
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "name": "TLC Adapter",
+    "bars": [
+     [
+      "build",
+      "2026-09-30",
+      "2026-10-05"
+     ],
+     [
+      "integrate",
+      "2026-10-06",
+      "2026-10-10"
+     ],
+     [
+      "refine",
+      "2026-10-26",
+      "2026-11-06",
+      "Error handling"
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "name": "Graph Ingestion & Core Model",
+    "bars": [
+     [
+      "build",
+      "2026-09-30",
+      "2026-10-07"
+     ],
+     [
+      "integrate",
+      "2026-10-09",
+      "2026-10-12"
+     ],
+     [
+      "refine",
+      "2026-10-26",
+      "2026-11-13",
+      "Scale / memory"
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "name": "Reduction",
+    "bars": [
+     [
+      "build",
+      "2026-09-30",
+      "2026-10-10"
+     ],
+     [
+      "integrate",
+      "2026-10-12",
+      "2026-10-17"
+     ],
+     [
+      "refine",
+      "2026-10-26",
+      "2026-11-06",
+      "Domain rules"
+     ],
+     [
+      "integrate",
+      "2026-11-09",
+      "2026-11-13"
+     ]
+    ]
+   },
+   {
+    "module": 5,
+    "name": "Decomposition",
+    "bars": [
+     [
+      "build",
+      "2026-10-09",
+      "2026-10-18",
+      "SCC"
+     ],
+     [
+      "integrate",
+      "2026-10-26",
+      "2026-10-29"
+     ],
+     [
+      "build",
+      "2026-11-02",
+      "2026-11-07",
+      "Partition"
+     ],
+     [
+      "integrate",
+      "2026-11-09",
+      "2026-11-13"
+     ]
+    ]
+   },
+   {
+    "module": 6,
+    "name": "Coverage & Heuristics",
+    "bars": [
+     [
+      "build",
+      "2026-09-30",
+      "2026-10-11"
+     ],
+     [
+      "integrate",
+      "2026-10-12",
+      "2026-10-17"
+     ],
+     [
+      "refine",
+      "2026-10-26",
+      "2026-11-13",
+      "Heuristic tuning"
+     ]
+    ]
+   },
+   {
+    "module": 7,
+    "name": "Test Generation",
+    "bars": [
+     [
+      "build",
+      "2026-10-04",
+      "2026-10-11"
+     ],
+     [
+      "integrate",
+      "2026-10-12",
+      "2026-10-17"
+     ],
+     [
+      "refine",
+      "2026-10-26",
+      "2026-11-06",
+      "Loops"
+     ],
+     [
+      "integrate",
+      "2026-11-09",
+      "2026-11-13"
+     ]
+    ]
+   },
+   {
+    "module": 8,
+    "name": "Persistence & Export",
+    "bars": [
+     [
+      "build",
+      "2026-10-06",
+      "2026-10-11",
+      "Export"
+     ],
+     [
+      "integrate",
+      "2026-10-12",
+      "2026-10-17"
+     ],
+     [
+      "refine",
+      "2026-10-26",
+      "2026-11-06",
+      "Checkpoint"
+     ],
+     [
+      "integrate",
+      "2026-11-09",
+      "2026-11-13"
+     ]
+    ]
+   },
+   {
+    "module": null,
+    "name": "System testing",
+    "bars": [
+     [
+      "build",
+      "2026-10-26",
+      "2026-11-06",
+      "Test plan"
+     ],
+     [
+      "refine",
+      "2026-11-09",
+      "2026-11-21",
+      "System & scale tests"
+     ]
+    ]
+   },
+   {
+    "module": null,
+    "name": "Docs, manual & acceptance",
+    "bars": [
+     [
+      "build",
+      "2026-11-16",
+      "2026-12-05"
+     ]
+    ]
+   }
+  ]
+ },
+ "merges_fields": [
+  "date (UTC)",
+  "pull request",
+  "module (best guess from the title; null = tooling, docs or several)",
+  "title"
+ ],
+ "merges": [
+  [
+   "2026-04-19",
+   2,
+   null,
+   "Initializing prototype branch"
+  ],
+  [
+   "2026-05-01",
+   3,
+   3,
+   "Updated parser to support strict digraphs and DOT files containing subgraphs"
+  ],
+  [
+   "2026-05-01",
+   4,
+   3,
+   "Parses and stores TLC-provided starting nodes, fixed CLI short name conflict"
+  ],
+  [
+   "2026-05-02",
+   5,
+   null,
+   "Merge updated prototype into master prototype branch"
+  ],
+  [
+   "2026-09-23",
+   6,
+   3,
+   "Added in-progress work defining data types related to Graphs and Fields"
+  ],
+  [
+   "2026-10-06",
+   7,
+   1,
+   "Added basic CLI for Module 1 (CLI & Orchestrator)"
+  ],
+  [
+   "2026-10-07",
+   8,
+   4,
+   "Start reduction engine with strong bisimulation core"
+  ],
+  [
+   "2026-10-14",
+   9,
+   6,
+   "Add graph index and heuristics field (Module 6 core)"
+  ],
+  [
+   "2026-10-20",
+   10,
+   4,
+   "Add branching bisimulation to reduction engine"
+  ],
+  [
+   "2026-10-20",
+   11,
+   2,
+   "Add the TLC adapter (Module 2) and run it from the CLI"
+  ],
+  [
+   "2026-10-21",
+   12,
+   1,
+   "Run graph ingestion and reduction after the TLC stage, with --modulo"
+  ],
+  [
+   "2026-10-21",
+   13,
+   3,
+   "Fix TLC DOT parsing for record arrows in state labels"
+  ],
+  [
+   "2026-10-21",
+   14,
+   5,
+   "Add SCC decomposition, HeuristicState and composite partitioned graphs (Modules 5–6)"
+  ],
+  [
+   "2026-10-21",
+   16,
+   null,
+   "Add an interactive demo of the heuristics and test generation"
+  ],
+  [
+   "2026-10-22",
+   17,
+   8,
+   "Write a run summary to midgard-out after reduction (Module 8)"
+  ],
+  [
+   "2026-10-23",
+   18,
+   7,
+   "Implement alpha test generation pipeline"
+  ],
+  [
+   "2026-10-23",
+   19,
+   6,
+   "Add reversible visibility filtering for coverage phases"
+  ],
+  [
+   "2026-10-23",
+   20,
+   1,
+   "Run the generate pipeline end to end: tests, export and coverage summary"
+  ],
+  [
+   "2026-10-28",
+   21,
+   null,
+   "Add Generate Module"
+  ],
+  [
+   "2026-10-28",
+   22,
+   5,
+   "Add a viz module, decomposition assembly and seam-aware heuristics"
+  ],
+  [
+   "2026-10-29",
+   23,
+   4,
+   "Refactor reduction to use shared StateGraph directly"
+  ],
+  [
+   "2026-10-30",
+   24,
+   7,
+   "Improve coverage-driven generation stopping"
+  ],
+  [
+   "2026-11-01",
+   25,
+   6,
+   "Add loop and general coverage phases, tie-breaking, assembly merging and midgard-bench"
+  ],
+  [
+   "2026-11-03",
+   26,
+   5,
+   "Louvain secondary partitioning, generator playground, and a decomposition/generate/viz/heuristics cleanup pass"
+  ],
+  [
+   "2026-11-04",
+   27,
+   1,
+   "Add CSV export, a config file and coverage targets to the CLI"
+  ],
+  [
+   "2026-11-06",
+   28,
+   7,
+   "Implement test suite extension"
+  ],
+  [
+   "2026-11-08",
+   30,
+   null,
+   "Add a navigable multi-phase viz pipeline demo, with decomposition, reduction, and solve/assemble views"
+  ],
+  [
+   "2026-11-11",
+   31,
+   null,
+   "Add generator realism features, coverage walk improvements, and decomposition/centrality performance work"
+  ],
+  [
+   "2026-11-11",
+   32,
+   1,
+   "Check the --extend suite before TLC, and tidy docs and cargo quick"
+  ],
+  [
+   "2026-11-11",
+   33,
+   2,
+   "Log TLC's output, sum up failures, check Java and show progress (Module 2)"
+  ],
+  [
+   "2026-11-11",
+   34,
+   1,
+   "Add --clean, branching bisimulation flags and a --max-tests warning (Module 1)"
+  ],
+  [
+   "2026-11-12",
+   35,
+   8,
+   "Checkpoint every run, resume with --resume, and stop safely on Ctrl-C"
+  ],
+  [
+   "2026-11-15",
+   36,
+   7,
+   "Integrate reduced test deabstraction"
+  ],
+  [
+   "2026-11-15",
+   37,
+   5,
+   "Cut decomposed-pipeline memory and merge time; add rounds merge, work counters and bench progress"
+  ],
+  [
+   "2026-11-15",
+   38,
+   8,
+   "Keep an extended suite's tests through --resume, and print the extend summary again (Modules 1 and 8)"
+  ],
+  [
+   "2026-11-15",
+   41,
+   1,
+   "Make Ctrl-C during TLC stop the run instead of reporting a TLC failure"
+  ],
+  [
+   "2026-11-18",
+   42,
+   8,
+   "Add CSV suite import for extension"
+  ],
+  [
+   "2026-11-20",
+   43,
+   null,
+   "Polish the README: banner, badges, clearer sections and a usage reference"
+  ]
+ ]
+}
