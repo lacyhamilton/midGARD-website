@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project | MidGARD, Team Odin</title>
+    <meta name="description" content="The problem Sandisk faced, what MidGARD does about it, the requirements we agreed on, and how we worked.">
+    <meta name="author" content="Team Odin: Lacy Hamilton, Andrew Gajewski, Skyler Guard, Myles Hill">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="css/sandisk.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="header">
+        <div class="wrap">
+            <a class="brand" href="index.html"><img src="assets/img/logos/ODIN-TEAM-LOGO.png" alt="" width="34" height="34">MidGARD</a>
+            <nav aria-label="Main">
+                <ul class="nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="project.html" aria-current="page">Project</a></li>
+                    <li><a href="solution.html">Solution</a></li>
+                    <li><a href="demo.html">Demo</a></li>
+                    <li><a href="timeline.html">Timeline</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-hero">
+            <div class="wrap">
+                <p class="eyebrow">Project</p>
+                <h1>The problem, and how MidGARD solves it</h1>
+                <p class="lead">MidGARD writes regression tests for storage firmware automatically, starting from a precise description of how the firmware is supposed to behave.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="terms-h">
+            <div class="wrap">
+                <p class="eyebrow">Key terms</p>
+                <h2 id="terms-h">A few terms first</h2>
+                <p class="sec-lead">You don't need a background in formal methods to follow this site. These are the words that come up most.</p>
+                <dl class="glossary">
+                    <div class="card"><dt>Firmware</dt><dd>The software built into a device, like a solid-state drive, that controls how it stores data and talks to the computer.</dd></div>
+                    <div class="card"><dt>Protocol</dt><dd>The agreed rules a drive and a computer follow to talk to each other. NVMe and PCIe are two that Sandisk's drives use.</dd></div>
+                    <div class="card"><dt>Specification (TLA+)</dt><dd>A precise written description of how a system is allowed to behave: a blueprint of behavior, not code that runs. TLA+ is the language Sandisk's engineers write these in.</dd></div>
+                    <div class="card"><dt>Model checker (TLC)</dt><dd>A program that reads a specification, tries every situation it allows, and checks that nothing goes wrong. TLC is the standard one for TLA+.</dd></div>
+                    <div class="card"><dt>State and transition</dt><dd>A state is one snapshot of the system at a moment in time. A transition is one step from one snapshot to the next.</dd></div>
+                    <div class="card"><dt>State graph</dt><dd>A map of every state (drawn as dots) and every transition between them (drawn as arrows).</dd></div>
+                    <div class="card"><dt>Regression test</dt><dd>A test that's run again after every change, to make sure nothing that used to work has broken.</dd></div>
+                    <div class="card"><dt>Coverage</dt><dd>How much of the state graph a set of tests actually visits.</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="problem-h">
+            <div class="wrap">
+                <p class="eyebrow">The problem</p>
+                <h2 id="problem-h">Why Sandisk needed MidGARD</h2>
+
+                <h3 class="subhead">Why getting firmware right matters</h3>
+                <div class="prose">
+                    <p>Sandisk builds the flash storage inside SSDs, phones and data centers. The firmware in those drives has to follow protocols like NVMe and PCIe exactly. A subtle mistake, like two commands arriving in an unexpected order, can mean corrupted data or a delayed product launch, and the same mistake ships in every drive. That's why our sponsors in Sandisk's Tools &amp; Infrastructure group are bringing <em>formal methods</em> deeper into the company's engineering: describing a design precisely enough that a computer can check it.</p>
+                </div>
+
+                <h3 class="subhead">How Sandisk checks a design today</h3>
+                <p class="sec-lead" style="margin-top:0">Sandisk's engineers already use formal methods, in four steps:</p>
+                <ol class="steps">
+                    <li class="card"><span class="n">1</span><h3>Write a specification</h3><p>An engineer describes, in TLA+, every way a protocol is allowed to behave.</p></li>
+                    <li class="card"><span class="n">2</span><h3>Check it with TLC</h3><p>The model checker explores every reachable state and confirms none of them breaks a rule.</p></li>
+                    <li class="card"><span class="n">3</span><h3>Export the state graph</h3><p>TLC writes out everything it explored as a map: every state a dot, every transition an arrow.</p></li>
+                    <li class="card dark"><span class="n">4</span><h3>Write tests by hand</h3><p>Engineers study that map and choose which paths through it to turn into tests for the real firmware.</p></li>
+                </ol>
+                <p class="steps-foot"><span>Steps 1–3 are automated and well understood.</span> <strong>Step 4 is the bottleneck, and it's the step MidGARD replaces.</strong></p>
+
+                <h3 class="subhead">Why step 4 is so hard</h3>
+                <div class="prose">
+                    <p>Think of the state graph as a map of a city: every intersection is a state, and every street is a transition. A good regression suite is a set of routes that, between them, drive down every street at least once. Planning those routes by hand works for a small town, but these maps are enormous. Even a deliberately tiny configuration of one of the design models in our project produces <strong>1,688 states and 9,787 transitions</strong>, and real NVMe and PCIe models are far larger.</p>
+                    <p>Choosing tests from a map like that by hand causes four problems:</p>
+                </div>
+                <div class="grid-2" style="margin-top:14px">
+                    <div class="card feature"><h3>It's too big to read</h3><p>No one can trace thousands of transitions by eye.</p></div>
+                    <div class="card feature"><h3>There's no path from map to tests</h3><p>Nothing turned "TLC produced this graph" into a regression suite. That was left to people.</p></div>
+                    <div class="card feature"><h3>Coverage depends on who's doing it</h3><p>Two engineers pick two different sets of tests, and neither knows what they missed.</p></div>
+                    <div class="card feature"><h3>It's slow and needs scarce experts</h3><p>The few people who understand formal methods spend that time again with every release.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="solution-h">
+            <div class="wrap">
+                <p class="eyebrow">Our solution</p>
+                <h2 id="solution-h">What MidGARD does</h2>
+                <p class="sec-lead">MidGARD (<b>M</b>odel-<b>I</b>nitiated <b>d</b>i-<b>G</b>raph <b>A</b>nalysis for <b>R</b>egression <b>D</b>eployment) is a command-line program: a tool engineers run by typing one command. It takes over step 4 entirely.</p>
+                <ol class="how">
+                    <li class="card"><b>It checks the specification.</b><p>MidGARD runs TLC on the engineer's TLA+ specification and collects the state graph TLC produces.</p></li>
+                    <li class="card"><b>It simplifies the map.</b><p>Many states behave exactly alike, so MidGARD merges them and the map gets smaller without losing anything that matters. Engineers can also say which details to ignore: in a clock model, if only whether the hour is even or odd matters, a 72-state clock shrinks to 12 states. Very large maps can also be split into pieces and handled one at a time.</p></li>
+                    <li class="card"><b>It plans the tests.</b><p>MidGARD builds tests one at a time, always steering the next test toward the part of the map that's been covered least. It works in phases: first every state, then every transition, then loops, then longer combinations.</p></li>
+                    <li class="card"><b>It orders and saves them.</b><p>The finished tests are written out in order as standard data files (JSON or CSV) that Sandisk's test tools can read, along with a summary of the run and a checkpoint, so a long run can stop and pick up where it left off.</p></li>
+                </ol>
+                <div class="prose" style="margin-top:18px">
+                    <p>Every run takes a <strong>seed</strong>, a starting number that makes MidGARD's choices repeatable. Run it again with the same seed and the same specification, and you get exactly the same tests, which matters when a test suite has to be trusted and audited.</p>
+                </div>
+
+                <h3 class="subhead">What we delivered</h3>
+                <p class="sec-lead" style="margin-top:0">All eight parts of MidGARD are built and working together. Measured on the final code:</p>
+                <div class="stats stats-4">
+                    <div class="card dark stat"><strong>1,152 tests</strong><span>cover all 1,688 states and 8,856 transitions of a design model, in 3.3 seconds</span></div>
+                    <div class="card dark stat"><strong>1,114</strong><span>automated tests check MidGARD itself</span></div>
+                    <div class="card dark stat"><strong>92.4%</strong><span>of MidGARD's code is exercised by those tests</span></div>
+                    <div class="card dark stat"><strong>Same seed</strong><span>same suite, byte-for-byte identical</span></div>
+                </div>
+                <p class="inline-links"><a href="demo.html">See real runs on the Demo page &rarr;</a> &nbsp;·&nbsp; <a href="solution.html">How it works inside &rarr;</a></p>
+
+                <h3 class="subhead">What it means for Sandisk</h3>
+                <div class="prose">
+                    <p>Regression tests can now come straight from the specifications Sandisk's engineers already maintain, instead of from someone's judgment of what's important. Every run covers the model the same way, whoever runs it, and any suite can be regenerated from its seed. The formal-methods experts' time goes into writing better specifications rather than hand-picking tests.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="origin-h">
+            <div class="wrap">
+                <p class="eyebrow">Where the idea came from</p>
+                <h2 id="origin-h">From proposal to product</h2>
+                <div class="prose">
+                    <p>The initial concept for this project was provided by our sponsor, in the form of a <a href="assets/docs/Project%20Proposal.pdf">Capstone project proposal</a>. What we built grew out of a year of working with Sandisk. In the spring we planned a simpler, single pipeline. Through the fall it became the eight-module design described on the <a href="solution.html">Solution</a> page, adding the ability to simplify maps using engineers' own rules, the phased approach to coverage, checkpoints for long runs, and the ability to add tests to an existing suite without disturbing it.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="req-h">
+            <div class="wrap">
+                <p class="eyebrow">Requirements</p>
+                <h2 id="req-h">What we agreed MidGARD must do</h2>
+                <p class="sec-lead">We agreed on these requirements with Sandisk in the <a href="assets/docs/requirements-document-v3.pdf">Requirements Document</a> (version 3, September 30, 2026). Each one in plain terms:</p>
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">What it means</th></tr></thead>
+                        <tbody>
+                            <tr><td>FR-1</td><td>Specification to state graph</td><td>Take a TLA+ specification, run TLC on it, and capture the full state graph with its details intact.</td></tr>
+                            <tr><td>FR-2</td><td>Simplify the graph</td><td>Shrink the graph by merging states that behave the same, including by rules an engineer provides.</td></tr>
+                            <tr><td>FR-3</td><td>Generate tests in coverage phases</td><td>Build tests guided by what's still uncovered, phase by phase.</td></tr>
+                            <tr><td>FR-4</td><td>Let engineers control a run</td><td>Engineers can set the seed, the number of tests, a settings file, and when to stop.</td></tr>
+                            <tr><td>FR-5</td><td>Handle very large graphs</td><td>Split a big graph into pieces and join the resulting tests back together.</td></tr>
+                            <tr><td>FR-6</td><td>Survive long runs</td><td>Save checkpoints, so a run that's stopped can resume instead of starting over.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="prose" style="margin-top:18px">
+                    <p>Sandisk also set some ground rules: MidGARD is written in the Rust programming language; it uses TLC running on Java (OpenJDK 11 or newer); it reads TLC's graphs in the standard DOT file format; it writes tests as JSON or CSV; and it targets a 64-bit Linux computer with 8 processor cores and 32 GB of memory. The <a href="solution.html#technologies">Solution</a> page explains why each of these choices made sense.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="worked-h">
+            <div class="wrap">
+                <p class="eyebrow">How we worked</p>
+                <h2 id="worked-h">Two semesters, one meeting a week with Sandisk</h2>
+                <div class="two-col">
+                    <div class="card">
+                        <h3>Spring 2026: understanding the problem</h3>
+                        <p>We started by learning TLA+ and its model checker, along with the graph algorithms we'd need. We compared possible tools in a Technology Feasibility study, built a small prototype to prove we could read TLC's state graphs, and wrote the first version of the requirements with Sandisk.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Fall 2026: building it</h3>
+                        <p>At the end of September we finalized the requirements and fixed exactly how the eight modules would hand work to each other, so all four of us could build at the same time. We wrote the tests for each feature before the feature itself, and merged every change through a pull request. On October 21 we demonstrated the first half of the pipeline to Sandisk, and the finished features landed by the November 13 feature freeze.</p>
+                    </div>
+                </div>
+                <p class="inline-links"><a href="timeline.html">Every milestone and document is on the Timeline &rarr;</a></p>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="related-h">
+            <div class="wrap">
+                <p class="eyebrow">Related tools</p>
+                <h2 id="related-h">How MidGARD compares</h2>
+                <p class="sec-lead">Other tools sit near MidGARD, but none does the same job.</p>
+                <div class="tools">
+                    <div class="card"><h3>TLC on its own</h3><p>Checks a specification and can export or randomly sample its behaviors, but doesn't choose a small, ordered set of tests that covers everything.</p></div>
+                    <div class="card"><h3>Model-based testing tools</h3><p>Tools such as GraphWalker and Microsoft's Spec Explorer generate tests from a model, but the model has to be written specially for testing. MidGARD starts from the specification Sandisk's engineers already maintain.</p></div>
+                    <div class="card"><h3>Modelator</h3><p>Also generates tests from TLA+ models, but targets specific scenarios an engineer describes. MidGARD aims to cover every state and transition, and hands back an ordered suite.</p></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>MidGARD &middot; Team Odin &middot; &copy; 2026 Northern Arizona University CS Capstone</span>
+            <span><a href="timeline.html">Timeline &amp; documents</a> &middot; <a href="#main">Back to top</a></span>
+        </div>
+    </footer>
+</body>
+</html>
