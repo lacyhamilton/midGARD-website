@@ -1,0 +1,13 @@
+midgard: Generate
+seed: 42
+running TLC on specs/MinuteClock.tla with specs/MinuteClock.cfg
+TLC: 204 states generated (26,550 s/min), 72 distinct states found (9,370 ds/min), 0 states left on queue.
+state graph: midgard-out/MinuteClock.dot
+loaded 72 states, 132 transitions
+reduced to 12 states, 22 transitions
+coverage: 12 states and 22 transitions to cover
+checkpoint before generating: midgard-out/MinuteClock.checkpoint.json
+generated 2 tests, covering 12 of 12 states and 22 of 22 transitions
+tests: midgard-out/MinuteClock.tests.json
+run summary: midgard-out/MinuteClock.stats.json
+checkpoint: midgard-out/MinuteClock.checkpoint.json

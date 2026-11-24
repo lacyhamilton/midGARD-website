@@ -1,0 +1,212 @@
+strict digraph DiskGraph {
+node [shape=box,style=rounded]
+nodesep=0.35;
+subgraph cluster_graph {
+color="white";
+6980719983254260540 [label="h = 1",style = filled]
+5053833254051665420 [label="h = 1",style = filled]
+3271061770841977180 [label="h = 1",style = filled]
+839789518545251436 [label="h = 1",style = filled]
+-294199863414669316 [label="h = 1",style = filled]
+-2510642924695706932 [label="h = 1",style = filled]
+-439630751057205554 [label="h = 2",style = filled]
+-2367570215144997890 [label="h = 2",style = filled]
+-5448435644066456402 [label="h = 2",style = filled]
+-7880760717151927906 [label="h = 2",style = filled]
+7128260566900134414 [label="h = 2",style = filled]
+4912871322806701886 [label="h = 2",style = filled]
+-8150320689892294048 [label="h = 3",style = filled]
+-6330209754540073136 [label="h = 3",style = filled]
+-4368100158214883328 [label="h = 3",style = filled]
+-1899453292956670672 [label="h = 3",style = filled]
+1580354027408881312 [label="h = 3",style = filled]
+3687364916085877648 [label="h = 3",style = filled]
+-1602176963231020921 [label="h = 4",style = filled]
+-3530468280721205833 [label="h = 4",style = filled]
+-6609395269714890009 [label="h = 4",style = filled]
+-9042072178955767849 [label="h = 4",style = filled]
+8271240686207597639 [label="h = 4",style = filled]
+6056203312660767095 [label="h = 4",style = filled]
+-7007095103426876375 [label="h = 5",style = filled]
+-5187195249595404007 [label="h = 5",style = filled]
+-3223285751774013879 [label="h = 5",style = filled]
+-754850019643257991 [label="h = 5",style = filled]
+417560698776246505 [label="h = 5",style = filled]
+2524782686185309657 [label="h = 5",style = filled]
+560607853806502363 [label="h = 6",style = filled]
+2379308634660625643 [label="h = 6",style = filled]
+5351111230899387323 [label="h = 6",style = filled]
+7818348010307675787 [label="h = 6",style = filled]
+-7148029812634143461 [label="h = 6",style = filled]
+-5039609868901472213 [label="h = 6",style = filled]
+8126056640538469749 [label="h = 7",style = filled]
+6198958812568156229 [label="h = 7",style = filled]
+4413765106464055061 [label="h = 7",style = filled]
+1982281738286842405 [label="h = 7",style = filled]
+-1454882120968465995 [label="h = 7",style = filled]
+-3671114100764406651 [label="h = 7",style = filled]
+-3924876302735354859 [label="h = 8",style = filled]
+-1203969031187117787 [label="h = 8",style = filled]
+-8931390936711270795 [label="h = 8",style = filled]
+-6714869222751112379 [label="h = 8",style = filled]
+5945522070400540885 [label="h = 8",style = filled]
+8376714639259549157 [label="h = 8",style = filled]
+-4716912138842672965 [label="h = 9",style = filled]
+-7473578304149852789 [label="h = 9",style = filled]
+-932399149238727973 [label="h = 9",style = filled]
+-3040529332970268693 [label="h = 9",style = filled]
+2702331815798604923 [label="h = 9",style = filled]
+234804279954676043 [label="h = 9",style = filled]
+2849732487179869513 [label="h = 10",style = filled]
+94265386293657721 [label="h = 10",style = filled]
+7640658130322138921 [label="h = 10",style = filled]
+5533726925116422681 [label="h = 10",style = filled]
+-4861919988931663479 [label="h = 10",style = filled]
+-7330645506835450695 [label="h = 10",style = filled]
+5804691540944009703 [label="h = 11",style = filled]
+8524405297169016023 [label="h = 11",style = filled]
+2092822238764761991 [label="h = 11",style = filled]
+4308150420217634487 [label="h = 11",style = filled]
+-3781654601224499929 [label="h = 11",style = filled]
+-1349267434739871721 [label="h = 11",style = filled]
+4010941701934265088 [label="h = 12",style = filled]
+1255122749828804144 [label="h = 12",style = filled]
+8803658440831764832 [label="h = 12",style = filled]
+6696375401519551568 [label="h = 12",style = filled]
+-6006940827720104000 [label="h = 12",style = filled]
+-8475314477189113104 [label="h = 12",style = filled]
+6980719983254260540 -> 6980719983254260540 [label="HNext",color="black",fontcolor="black"];
+6980719983254260540 -> 5053833254051665420 [label="MNext",color="black",fontcolor="black"];
+5053833254051665420 -> 5053833254051665420 [label="HNext",color="black",fontcolor="black"];
+5053833254051665420 -> 3271061770841977180 [label="MNext",color="black",fontcolor="black"];
+3271061770841977180 -> 3271061770841977180 [label="HNext",color="black",fontcolor="black"];
+3271061770841977180 -> 839789518545251436 [label="MNext",color="black",fontcolor="black"];
+839789518545251436 -> 839789518545251436 [label="HNext",color="black",fontcolor="black"];
+839789518545251436 -> -294199863414669316 [label="MNext",color="black",fontcolor="black"];
+-294199863414669316 -> -294199863414669316 [label="HNext",color="black",fontcolor="black"];
+-294199863414669316 -> -2510642924695706932 [label="MNext",color="black",fontcolor="black"];
+-2510642924695706932 -> -439630751057205554 [label="HNext",color="black",fontcolor="black"];
+-439630751057205554 -> -439630751057205554 [label="HNext",color="black",fontcolor="black"];
+-439630751057205554 -> -2367570215144997890 [label="MNext",color="black",fontcolor="black"];
+-2367570215144997890 -> -2367570215144997890 [label="HNext",color="black",fontcolor="black"];
+-2367570215144997890 -> -5448435644066456402 [label="MNext",color="black",fontcolor="black"];
+-5448435644066456402 -> -5448435644066456402 [label="HNext",color="black",fontcolor="black"];
+-5448435644066456402 -> -7880760717151927906 [label="MNext",color="black",fontcolor="black"];
+-7880760717151927906 -> -7880760717151927906 [label="HNext",color="black",fontcolor="black"];
+-7880760717151927906 -> 7128260566900134414 [label="MNext",color="black",fontcolor="black"];
+7128260566900134414 -> 7128260566900134414 [label="HNext",color="black",fontcolor="black"];
+7128260566900134414 -> 4912871322806701886 [label="MNext",color="black",fontcolor="black"];
+4912871322806701886 -> -8150320689892294048 [label="HNext",color="black",fontcolor="black"];
+-8150320689892294048 -> -8150320689892294048 [label="HNext",color="black",fontcolor="black"];
+-8150320689892294048 -> -6330209754540073136 [label="MNext",color="black",fontcolor="black"];
+-6330209754540073136 -> -6330209754540073136 [label="HNext",color="black",fontcolor="black"];
+-6330209754540073136 -> -4368100158214883328 [label="MNext",color="black",fontcolor="black"];
+-4368100158214883328 -> -4368100158214883328 [label="HNext",color="black",fontcolor="black"];
+-4368100158214883328 -> -1899453292956670672 [label="MNext",color="black",fontcolor="black"];
+-1899453292956670672 -> -1899453292956670672 [label="HNext",color="black",fontcolor="black"];
+-1899453292956670672 -> 1580354027408881312 [label="MNext",color="black",fontcolor="black"];
+1580354027408881312 -> 1580354027408881312 [label="HNext",color="black",fontcolor="black"];
+1580354027408881312 -> 3687364916085877648 [label="MNext",color="black",fontcolor="black"];
+3687364916085877648 -> -1602176963231020921 [label="HNext",color="black",fontcolor="black"];
+-1602176963231020921 -> -1602176963231020921 [label="HNext",color="black",fontcolor="black"];
+-1602176963231020921 -> -3530468280721205833 [label="MNext",color="black",fontcolor="black"];
+-3530468280721205833 -> -3530468280721205833 [label="HNext",color="black",fontcolor="black"];
+-3530468280721205833 -> -6609395269714890009 [label="MNext",color="black",fontcolor="black"];
+-6609395269714890009 -> -6609395269714890009 [label="HNext",color="black",fontcolor="black"];
+-6609395269714890009 -> -9042072178955767849 [label="MNext",color="black",fontcolor="black"];
+-9042072178955767849 -> -9042072178955767849 [label="HNext",color="black",fontcolor="black"];
+-9042072178955767849 -> 8271240686207597639 [label="MNext",color="black",fontcolor="black"];
+8271240686207597639 -> 8271240686207597639 [label="HNext",color="black",fontcolor="black"];
+8271240686207597639 -> 6056203312660767095 [label="MNext",color="black",fontcolor="black"];
+6056203312660767095 -> -7007095103426876375 [label="HNext",color="black",fontcolor="black"];
+-7007095103426876375 -> -7007095103426876375 [label="HNext",color="black",fontcolor="black"];
+-7007095103426876375 -> -5187195249595404007 [label="MNext",color="black",fontcolor="black"];
+-5187195249595404007 -> -5187195249595404007 [label="HNext",color="black",fontcolor="black"];
+-5187195249595404007 -> -3223285751774013879 [label="MNext",color="black",fontcolor="black"];
+-3223285751774013879 -> -3223285751774013879 [label="HNext",color="black",fontcolor="black"];
+-3223285751774013879 -> -754850019643257991 [label="MNext",color="black",fontcolor="black"];
+-754850019643257991 -> -754850019643257991 [label="HNext",color="black",fontcolor="black"];
+-754850019643257991 -> 417560698776246505 [label="MNext",color="black",fontcolor="black"];
+417560698776246505 -> 417560698776246505 [label="HNext",color="black",fontcolor="black"];
+417560698776246505 -> 2524782686185309657 [label="MNext",color="black",fontcolor="black"];
+2524782686185309657 -> 560607853806502363 [label="HNext",color="black",fontcolor="black"];
+560607853806502363 -> 560607853806502363 [label="HNext",color="black",fontcolor="black"];
+560607853806502363 -> 2379308634660625643 [label="MNext",color="black",fontcolor="black"];
+2379308634660625643 -> 2379308634660625643 [label="HNext",color="black",fontcolor="black"];
+2379308634660625643 -> 5351111230899387323 [label="MNext",color="black",fontcolor="black"];
+5351111230899387323 -> 5351111230899387323 [label="HNext",color="black",fontcolor="black"];
+5351111230899387323 -> 7818348010307675787 [label="MNext",color="black",fontcolor="black"];
+7818348010307675787 -> 7818348010307675787 [label="HNext",color="black",fontcolor="black"];
+7818348010307675787 -> -7148029812634143461 [label="MNext",color="black",fontcolor="black"];
+-7148029812634143461 -> -7148029812634143461 [label="HNext",color="black",fontcolor="black"];
+-7148029812634143461 -> -5039609868901472213 [label="MNext",color="black",fontcolor="black"];
+-5039609868901472213 -> 8126056640538469749 [label="HNext",color="black",fontcolor="black"];
+8126056640538469749 -> 8126056640538469749 [label="HNext",color="black",fontcolor="black"];
+8126056640538469749 -> 6198958812568156229 [label="MNext",color="black",fontcolor="black"];
+6198958812568156229 -> 6198958812568156229 [label="HNext",color="black",fontcolor="black"];
+6198958812568156229 -> 4413765106464055061 [label="MNext",color="black",fontcolor="black"];
+4413765106464055061 -> 4413765106464055061 [label="HNext",color="black",fontcolor="black"];
+4413765106464055061 -> 1982281738286842405 [label="MNext",color="black",fontcolor="black"];
+1982281738286842405 -> 1982281738286842405 [label="HNext",color="black",fontcolor="black"];
+1982281738286842405 -> -1454882120968465995 [label="MNext",color="black",fontcolor="black"];
+-1454882120968465995 -> -1454882120968465995 [label="HNext",color="black",fontcolor="black"];
+-1454882120968465995 -> -3671114100764406651 [label="MNext",color="black",fontcolor="black"];
+-3671114100764406651 -> -3924876302735354859 [label="HNext",color="black",fontcolor="black"];
+-3924876302735354859 -> -3924876302735354859 [label="HNext",color="black",fontcolor="black"];
+-3924876302735354859 -> -1203969031187117787 [label="MNext",color="black",fontcolor="black"];
+-1203969031187117787 -> -1203969031187117787 [label="HNext",color="black",fontcolor="black"];
+-1203969031187117787 -> -8931390936711270795 [label="MNext",color="black",fontcolor="black"];
+-8931390936711270795 -> -8931390936711270795 [label="HNext",color="black",fontcolor="black"];
+-8931390936711270795 -> -6714869222751112379 [label="MNext",color="black",fontcolor="black"];
+-6714869222751112379 -> -6714869222751112379 [label="HNext",color="black",fontcolor="black"];
+-6714869222751112379 -> 5945522070400540885 [label="MNext",color="black",fontcolor="black"];
+5945522070400540885 -> 5945522070400540885 [label="HNext",color="black",fontcolor="black"];
+5945522070400540885 -> 8376714639259549157 [label="MNext",color="black",fontcolor="black"];
+8376714639259549157 -> -4716912138842672965 [label="HNext",color="black",fontcolor="black"];
+-4716912138842672965 -> -4716912138842672965 [label="HNext",color="black",fontcolor="black"];
+-4716912138842672965 -> -7473578304149852789 [label="MNext",color="black",fontcolor="black"];
+-7473578304149852789 -> -7473578304149852789 [label="HNext",color="black",fontcolor="black"];
+-7473578304149852789 -> -932399149238727973 [label="MNext",color="black",fontcolor="black"];
+-932399149238727973 -> -932399149238727973 [label="HNext",color="black",fontcolor="black"];
+-932399149238727973 -> -3040529332970268693 [label="MNext",color="black",fontcolor="black"];
+-3040529332970268693 -> -3040529332970268693 [label="HNext",color="black",fontcolor="black"];
+-3040529332970268693 -> 2702331815798604923 [label="MNext",color="black",fontcolor="black"];
+2702331815798604923 -> 2702331815798604923 [label="HNext",color="black",fontcolor="black"];
+2702331815798604923 -> 234804279954676043 [label="MNext",color="black",fontcolor="black"];
+234804279954676043 -> 2849732487179869513 [label="HNext",color="black",fontcolor="black"];
+2849732487179869513 -> 2849732487179869513 [label="HNext",color="black",fontcolor="black"];
+2849732487179869513 -> 94265386293657721 [label="MNext",color="black",fontcolor="black"];
+94265386293657721 -> 94265386293657721 [label="HNext",color="black",fontcolor="black"];
+94265386293657721 -> 7640658130322138921 [label="MNext",color="black",fontcolor="black"];
+7640658130322138921 -> 7640658130322138921 [label="HNext",color="black",fontcolor="black"];
+7640658130322138921 -> 5533726925116422681 [label="MNext",color="black",fontcolor="black"];
+5533726925116422681 -> 5533726925116422681 [label="HNext",color="black",fontcolor="black"];
+5533726925116422681 -> -4861919988931663479 [label="MNext",color="black",fontcolor="black"];
+-4861919988931663479 -> -4861919988931663479 [label="HNext",color="black",fontcolor="black"];
+-4861919988931663479 -> -7330645506835450695 [label="MNext",color="black",fontcolor="black"];
+-7330645506835450695 -> 5804691540944009703 [label="HNext",color="black",fontcolor="black"];
+5804691540944009703 -> 5804691540944009703 [label="HNext",color="black",fontcolor="black"];
+5804691540944009703 -> 8524405297169016023 [label="MNext",color="black",fontcolor="black"];
+8524405297169016023 -> 8524405297169016023 [label="HNext",color="black",fontcolor="black"];
+8524405297169016023 -> 2092822238764761991 [label="MNext",color="black",fontcolor="black"];
+2092822238764761991 -> 2092822238764761991 [label="HNext",color="black",fontcolor="black"];
+2092822238764761991 -> 4308150420217634487 [label="MNext",color="black",fontcolor="black"];
+4308150420217634487 -> 4308150420217634487 [label="HNext",color="black",fontcolor="black"];
+4308150420217634487 -> -3781654601224499929 [label="MNext",color="black",fontcolor="black"];
+-3781654601224499929 -> -3781654601224499929 [label="HNext",color="black",fontcolor="black"];
+-3781654601224499929 -> -1349267434739871721 [label="MNext",color="black",fontcolor="black"];
+-1349267434739871721 -> 4010941701934265088 [label="HNext",color="black",fontcolor="black"];
+4010941701934265088 -> 4010941701934265088 [label="HNext",color="black",fontcolor="black"];
+4010941701934265088 -> 1255122749828804144 [label="MNext",color="black",fontcolor="black"];
+1255122749828804144 -> 1255122749828804144 [label="HNext",color="black",fontcolor="black"];
+1255122749828804144 -> 8803658440831764832 [label="MNext",color="black",fontcolor="black"];
+8803658440831764832 -> 8803658440831764832 [label="HNext",color="black",fontcolor="black"];
+8803658440831764832 -> 6696375401519551568 [label="MNext",color="black",fontcolor="black"];
+6696375401519551568 -> 6696375401519551568 [label="HNext",color="black",fontcolor="black"];
+6696375401519551568 -> -6006940827720104000 [label="MNext",color="black",fontcolor="black"];
+-6006940827720104000 -> -6006940827720104000 [label="HNext",color="black",fontcolor="black"];
+-6006940827720104000 -> -8475314477189113104 [label="MNext",color="black",fontcolor="black"];
+-8475314477189113104 -> 6980719983254260540 [label="HNext",color="black",fontcolor="black"];
+{rank = same; 4308150420217634487;2379308634660625643;-932399149238727973;-1602176963231020921;4010941701934265088;3271061770841977180;-1899453292956670672;2524782686185309657;-1454882120968465995;-7880760717151927906;-7007095103426876375;-8931390936711270795;6198958812568156229;5533726925116422681;-8475314477189113104;-7148029812634143461;6056203312660767095;417560698776246505;-3671114100764406651;1255122749828804144;839789518545251436;-4368100158214883328;2092822238764761991;560607853806502363;-3040529332970268693;-3530468280721205833;-5039609868901472213;8271240686207597639;-6006940827720104000;-5187195249595404007;-6714869222751112379;8126056640538469749;7640658130322138921;-5448435644066456402;-2510642924695706932;1580354027408881312;-3781654601224499929;234804279954676043;-2367570215144997890;-3223285751774013879;-3924876302735354859;1982281738286842405;94265386293657721;8376714639259549157;-4861919988931663479;7128260566900134414;8524405297169016023;7818348010307675787;-4716912138842672965;-6609395269714890009;8803658440831764832;6980719983254260540;-6330209754540073136;-754850019643257991;-1203969031187117787;4413765106464055061;2849732487179869513;-439630751057205554;-1349267434739871721;2702331815798604923;-294199863414669316;3687364916085877648;6696375401519551568;5053833254051665420;-8150320689892294048;5804691540944009703;5351111230899387323;-7473578304149852789;-9042072178955767849;4912871322806701886;5945522070400540885;-7330645506835450695;}
+}
+}

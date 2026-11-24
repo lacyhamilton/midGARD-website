@@ -7,7 +7,7 @@ Four options for the redesigned home page. The team picks one, and the rest of t
 | **A** Technical paper | [mockup-a-paper.html](../mockup-a-paper.html) | [A-technical-paper.png](A-technical-paper.png) | Off-white, serif type, NAU blue; schematic state graph |
 | **B** MidGARD (README) | [mockup-b-midgard.html](../mockup-b-midgard.html) | [B-midgard-readme.png](B-midgard-readme.png) | Near-black and gold, Odin valknut, constellation graph |
 | **C** Design Review | [mockup-c-sandisk.html](../mockup-c-sandisk.html) | [C-sandisk-design-review.png](C-sandisk-design-review.png) | Red, black and white from the DR3 slides; Odin logo |
-| **C2** Design Review + graph | [mockup-c2-sandisk-graph.html](../mockup-c2-sandisk-graph.html) | [C2-sandisk-with-graph.png](C2-sandisk-with-graph.png) | Same as C, with the state graph in place of the logo |
+| **C2** Design Review + graph | [mockup-c2-sandisk-graph.html](../mockup-c2-sandisk-graph.html) | [C2-sandisk-with-graph.png](C2-sandisk-with-graph.png) | Same as C, with an animated demo of a real MidGARD run in the header (72 states → 12 → 2 tests) |
 
 All four have the same content, so the choice is about style only.
 
