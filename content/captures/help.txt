@@ -1,0 +1,85 @@
+Reduces TLC-generated state graphs and generates ordered regression test sequences.
+
+Usage: midgard [OPTIONS] [SPEC]
+
+Arguments:
+  [SPEC]
+          TLA+ specification (.tla) to analyze
+
+Options:
+      --config <FILE>
+          Read settings from this TOML file; flags replace what it says
+
+      --cfg <CFG>
+          TLC config (.cfg) for the spec [default: the spec's path, ending .cfg]
+
+      --seed <SEED>
+          Seed for pseudorandom tie-breaking [default: random, and reported]
+
+      --modulo <VAR=N>
+          Before reduction, replace VAR's values with their remainder mod N (repeatable)
+
+      --internal <ACTION>
+          Treat ACTION's steps as internal, and merge states across them by branching bisimulation (repeatable)
+
+      --target-states <N>
+          With --internal: use branching bisimulation only if strong bisimulation leaves more than N states
+
+      --tests <N>
+          Number of tests to generate
+
+      --max-tests <N>
+          Maximum number of tests when generating toward coverage
+
+      --format <FORMAT>
+          Format to write the tests in [default: json]
+          
+          [possible values: json, csv]
+
+      --coverage <PHASE>
+          How far to generate; each phase includes the ones before it [default: edge]
+
+          Possible values:
+          - edge:    Every state and transition (FR-3.3.1, FR-3.3.2)
+          - loop:    Then the loops (FR-3.3.3)
+          - general: Then general-purpose generation (FR-3.3.4)
+
+      --loop-repeats <N>
+          How often a test may take one transition in the loop phase [default: 2]
+
+      --general-window <K>
+          Length of the transition sequences the general phase covers [default: 3]
+
+      --general-discovery <P>
+          End the general phase once a new sequence is this unlikely, above 0 and up to 1 [default: 0.02]
+
+      --extend <SUITE>
+          Append new tests to this existing JSON or CSV suite
+
+      --resume <CHECKPOINT>
+          Go on generating from a run's checkpoint, with its settings; --tests or --max-tests says how many more
+
+      --clean
+          Delete midgard-out/ in the current folder, after asking
+
+      --yes
+          With --clean: delete without asking, as a script must
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Examples:
+  midgard specs/MidGARD.tla                        Generate a new suite
+  midgard specs/MidGARD.tla --seed 42 --tests 50   Reproducible, fixed-size suite
+  midgard specs/MidGARD.tla --format csv           Write the tests as CSV
+  midgard --config run.toml --seed 7               Settings from a file, with one replaced
+  midgard specs/MidGARD.tla --cfg specs/Tiny.cfg   Use a TLC config with another name
+  midgard specs/MinuteClock.tla --modulo h=2       Reduce with the hour h taken modulo 2
+  midgard specs/MinuteClock.tla --internal MNext   Reduce with the minute ticks as internal steps
+  midgard specs/MidGARD.tla --extend old.tests.json --tests 3   Append three tests
+  midgard --resume midgard-out/MidGARD.checkpoint.json --tests 5   Five more tests, from a checkpoint
+  midgard specs/MidGARD.tla --coverage loop        Go on to cover the loops as well
+  midgard --clean                                  Delete midgard-out/, after asking
