@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Timeline | MidGARD, Team Odin</title>
+    <meta name="description" content="MidGARD from Sandisk's proposal to delivery: every milestone with its document, and how far the project has come.">
+    <meta name="author" content="Team Odin: Lacy Hamilton, Andrew Gajewski, Skyler Guard, Myles Hill">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="css/sandisk.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="header">
+        <div class="wrap">
+            <a class="brand" href="mockup-c2-sandisk-graph.html"><img src="assets/img/logos/ODIN-TEAM-LOGO.png" alt="" width="34" height="34">MidGARD</a>
+            <nav aria-label="Main">
+                <ul class="nav">
+                    <li><a href="mockup-c2-sandisk-graph.html">Home</a></li>
+                    <li><a href="description.html">Project</a></li>
+                    <li><a href="solution.html">Solution</a></li>
+                    <li><a href="demo.html">Demo</a></li>
+                    <li><a href="mockup-c2-timeline.html" aria-current="page">Timeline</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-hero">
+            <div class="wrap">
+                <p class="eyebrow">Timeline</p>
+                <h1>From proposal to delivery</h1>
+                <p class="lead">How MidGARD came together over 2026: every milestone, with the document it produced.</p>
+            </div>
+        </section>
+
+        <div class="wrap stats-bar">
+            <div class="stats stats-4" aria-label="Where the project stands">
+                <div class="card dark stat"><strong>8 of 8</strong><span>modules built and working together</span></div>
+                <div class="card dark stat"><strong>1,114</strong><span>automated tests passing</span></div>
+                <div class="card dark stat"><strong>38</strong><span>pull requests merged</span></div>
+                <div class="card dark stat"><strong>Next: Dec 4</strong><span>acceptance demo for Sandisk</span></div>
+            </div>
+        </div>
+
+        <section class="section tl-page" aria-labelledby="ms-h">
+            <div class="wrap">
+                <h2 id="ms-h" class="sr-only">Milestones</h2>
+
+                <div class="gauge-wrap" aria-hidden="true">
+                    <div class="gauge" id="gauge">
+                        <span class="g-seg g-spring"><span class="g-label">Spring · learn &amp; plan</span></span>
+                        <span class="g-seg g-summer"><span class="g-label">Summer</span></span>
+                        <span class="g-seg g-build"><span class="g-label">Fall · build</span></span>
+                        <span class="g-seg g-deliver"><span class="g-label">Deliver</span></span>
+                    </div>
+                </div>
+
+                <ol class="tl2" id="milestones">
+                    <li class="ms-phase" data-phase="spring"><span>Spring 2026</span><small>Learn the problem and plan the tool</small></li>
+
+                    <li class="ms l" data-date="2026-02-02" data-phase="spring" tabindex="0">
+                        <p class="ms-date">Early February</p>
+                        <h3 class="ms-title">Sandisk proposes the project</h3>
+                        <p class="ms-text">Our sponsors describe the problem: turning their verified TLA+ models into regression tests by hand is slow.</p>
+                        <div class="ms-docs"><a class="chip" href="assets/docs/Project%20Proposal.pdf">Project Proposal <span>PDF</span></a></div>
+                    </li>
+                    <li class="ms r" data-date="2026-02-17" data-phase="spring" tabindex="0">
+                        <p class="ms-date">Feb 17 – 27</p>
+                        <h3 class="ms-title">Team Odin forms</h3>
+                        <p class="ms-text">Four computer science students introduce ourselves and agree on how we'll work together.</p>
+                        <div class="ms-docs"><a class="chip" href="assets/docs/Team%20Inventory.pdf">Team Inventory <span>PDF</span></a><a class="chip" href="assets/docs/Team%20Standards.pdf">Team Standards <span>PDF</span></a></div>
+                    </li>
+                    <li class="ms l" data-date="2026-03-02" data-phase="spring" tabindex="0">
+                        <p class="ms-date">Spring</p>
+                        <h3 class="ms-title">Design Review 1</h3>
+                        <p class="ms-text">Our first formal presentation to faculty and Sandisk: the problem, and our plan to solve it.</p>
+                        <div class="ms-docs"><span class="chip pending">Slides: to be added</span></div>
+                    </li>
+                    <li class="ms r" data-date="2026-04-02" data-phase="spring" tabindex="0">
+                        <p class="ms-date">Apr 2</p>
+                        <h3 class="ms-title">Choosing our tools</h3>
+                        <p class="ms-text">We compare the options for each technical challenge and choose Rust, TLC and Graphviz.</p>
+                        <div class="ms-docs"><a class="chip" href="assets/docs/Technology%20Feasibility.pdf">Technology Feasibility <span>PDF</span></a></div>
+                    </li>
+                    <li class="ms l" data-date="2026-04-19" data-phase="spring" data-from="2026-04-19" data-to="2026-05-02" tabindex="0">
+                        <p class="ms-date">Apr 19 – May 2</p>
+                        <h3 class="ms-title">A first prototype</h3>
+                        <p class="ms-text">A small prototype proves we can read the state graphs TLC writes, and we agree on the first requirements.</p>
+                        <div class="ms-docs"><span class="chip pending">Requirements v2: replaced by v3</span></div>
+                    </li>
+
+                    <li class="ms-phase" data-phase="summer"><span>Summer</span><small>Paused between semesters</small></li>
+
+                    <li class="ms-phase" data-phase="build"><span>Fall 2026</span><small>Build all eight modules</small></li>
+
+                    <li class="ms r" data-date="2026-09-30" data-phase="build" data-from="2026-09-21" data-to="2026-10-04" tabindex="0">
+                        <p class="ms-date">Sep 30 – Oct 1</p>
+                        <h3 class="ms-title">Requirements and design locked in</h3>
+                        <p class="ms-text">The final requirements and blueprint are agreed, and the hand-offs between modules are fixed, so all eight can be built at once.</p>
+                        <div class="ms-docs"><span class="chip pending">Requirements v3: to be added</span><span class="chip pending">Design Document: to be added</span></div>
+                    </li>
+                    <li class="ms l" data-date="2026-10-14" data-phase="build" data-from="2026-10-05" data-to="2026-10-18" tabindex="0">
+                        <p class="ms-date">Mid-October</p>
+                        <h3 class="ms-title">Design Review 2</h3>
+                        <p class="ms-text">A progress report on the architecture and the first working modules, presented as videos.</p>
+                        <div class="ms-docs"><span class="chip pending">Slides: to be added</span></div>
+                    </li>
+                    <li class="ms r" data-date="2026-10-21" data-phase="build" data-from="2026-10-19" data-to="2026-10-25" tabindex="0">
+                        <p class="ms-date">Oct 21</p>
+                        <h3 class="ms-title">First demo to Sandisk</h3>
+                        <p class="ms-text">The first half of the pipeline runs end to end for our sponsors; test generation joins it two days later.</p>
+                    </li>
+                    <li class="ms l" data-date="2026-11-05" data-phase="build" data-from="2026-10-26" data-to="2026-11-08" tabindex="0">
+                        <p class="ms-date">Nov 5</p>
+                        <h3 class="ms-title">The test plan</h3>
+                        <p class="ms-text">How we test MidGARD itself, from single modules up to complete runs.</p>
+                        <div class="ms-docs"><span class="chip pending">Software Test Plan: to be added</span></div>
+                    </li>
+
+                    <li class="ms-phase" data-phase="deliver"><span>Deliver</span><small>Polish, present and hand over</small></li>
+
+                    <li class="ms r" data-date="2026-11-13" data-phase="deliver" data-from="2026-11-09" data-to="2026-11-22" tabindex="0">
+                        <p class="ms-date">Nov 13 – 20</p>
+                        <h3 class="ms-title">Feature freeze, Design Review 3 and Engineering FEST</h3>
+                        <p class="ms-text">No new features after this, only fixes and polish. We present what we built, then show it at NAU's Engineering FEST.</p>
+                        <div class="ms-docs"><span class="chip pending">Slides: to be added</span><span class="chip pending">Poster: to be added</span></div>
+                    </li>
+                    <li class="ms l future" data-date="2026-12-04" data-phase="deliver" tabindex="0">
+                        <p class="ms-date">Early December · to come</p>
+                        <h3 class="ms-title">Acceptance demo and final report</h3>
+                        <p class="ms-text">We demonstrate the finished MidGARD to Sandisk and deliver the final report and user manual.</p>
+                        <div class="ms-docs"><span class="chip pending">Report and manual: to come</span></div>
+                    </li>
+                </ol>
+
+                <details class="schedule" id="schedule">
+                    <summary><span>See the detailed build schedule</span><small>Our fall plan for each module, next to the days the work was actually merged</small></summary>
+                    <div class="tl" id="timeline" aria-label="Detailed build schedule"></div>
+                </details>
+
+                <div class="card code-card">
+                    <p class="eyebrow">The code</p>
+                    <p>MidGARD's source code belongs to Sandisk and lives in Sandisk's private repository. If Sandisk approves, a zip of the final code will be posted here.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>MidGARD &middot; Team Odin &middot; &copy; 2026 Northern Arizona University CS Capstone</span>
+            <span><a href="#main">Back to top</a></span>
+        </div>
+    </footer>
+
+    <script src="js/timeline-data.js" defer></script>
+    <script src="js/timeline-scroll.js" defer></script>
+    <script src="js/build-schedule.js" defer></script>
+</body>
+</html>

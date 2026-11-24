@@ -11,6 +11,10 @@ Four options for the redesigned home page. The team picks one, and the rest of t
 
 All four have the same content, so the choice is about style only.
 
+## Inner pages built so far
+
+- **Timeline (C2 style):** [mockup-c2-timeline.html](../mockup-c2-timeline.html) ([C2-timeline.png](C2-timeline.png)), reachable from C2's "Timeline" tab. It has a sticky progress bar that follows your scroll, 11 milestone cards along a line that fills in as you scroll (each card carries its document links), the detailed plan-vs-actual build schedule behind a "See the detailed build schedule" button, and a code card. Scripts: `js/timeline-scroll.js`, `js/build-schedule.js`; data source in `timeline-source/`.
+
 ## Site map (same for every option)
 
 Each fact lives on one page. Home summarizes and links out.
