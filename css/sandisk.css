@@ -458,6 +458,11 @@ a.chip:active { transform: translateY(1px); }
 .callout b { color: var(--red-dark); }
 .inline-links { margin: 18px 0 0; font-weight: 600; }
 
+/* note cards */
+.status { padding: 20px 24px; }
+.status .eyebrow { margin-bottom: 6px; }
+.status p:last-child { margin: 0; color: var(--text-2); }
+
 /* glossary */
 .glossary { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 0; }
 .glossary div { padding: 14px 16px; }

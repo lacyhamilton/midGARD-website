@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo | MidGARD, Team Odin</title>
+    <meta name="description" content="Real runs of MidGARD, step by step, with every line explained.">
+    <meta name="author" content="Team Odin: Lacy Hamilton, Andrew Gajewski, Skyler Guard, Myles Hill">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="css/sandisk.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="header">
+        <div class="wrap">
+            <a class="brand" href="index.html"><img src="assets/img/logos/ODIN-TEAM-LOGO.png" alt="" width="34" height="34">MidGARD</a>
+            <nav aria-label="Main">
+                <ul class="nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="project.html">Project</a></li>
+                    <li><a href="solution.html">Solution</a></li>
+                    <li><a href="demo.html" aria-current="page">Demo</a></li>
+                    <li><a href="timeline.html">Timeline</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-hero">
+            <div class="wrap">
+                <p class="eyebrow">Demo</p>
+                <h1>MidGARD in action</h1>
+                <p class="lead">MidGARD is a command-line tool, so its "screens" are the text it prints in a terminal. Here are four real runs, each with what you're looking at, exactly what MidGARD printed, and what it means.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-label="Walkthroughs">
+            <div class="wrap">
+                <div class="card status" style="margin-bottom:40px">
+                    <p class="eyebrow">How to read these</p>
+                    <p>In each terminal window, the line starting with <code>$</code> is the command that was typed, and everything after it is MidGARD's reply. Every output is real, captured from the final version of MidGARD (November 2026). We trimmed a few lines where noted, and removed TLC's speed figures, which vary from computer to computer.</p>
+                </div>
+
+                <article class="walk" id="generate">
+                    <p class="eyebrow">Walkthrough 1</p>
+                    <h2>From a specification to a finished test suite</h2>
+                    <p class="what"><b>What you're looking at:</b> the most common use of MidGARD: give it a specification, get back a complete set of tests. The specification here is <code>MinuteClock</code>, a small example from the MidGARD project: a clock with hours 1–12 and, for this example, six "minutes" per hour, so it has 12 × 6 = <b>72 states</b>. The clock can tick forward a minute, roll over to the next hour, or stay as it is, which gives <b>132 transitions</b> in all.</p>
+                    <div class="term">
+                        <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
+<pre><span class="p">$</span> midgard specs/MinuteClock.tla --seed 42
+midgard: Generate
+seed: 42
+running TLC on specs/MinuteClock.tla with specs/MinuteClock.cfg
+TLC: 204 states generated, 72 distinct states found, 0 states left on queue.
+state graph: midgard-out/MinuteClock.dot
+loaded 72 states, 132 transitions
+reduced to 72 states, 132 transitions
+coverage: 72 states and 132 transitions to cover
+<span class="hl">generated 2 tests, covering 72 of 72 states and 132 of 132 transitions</span>
+tests: midgard-out/MinuteClock.tests.json
+run summary: midgard-out/MinuteClock.stats.json
+checkpoint: midgard-out/MinuteClock.checkpoint.json</pre>
+                    </div>
+                    <p class="term-note">One progress line ("checkpoint before generating") removed for space.</p>
+                    <ul class="readout">
+                        <li><code>--seed 42</code> gives MidGARD a starting number for its choices, so this exact run can be repeated later.</li>
+                        <li><code>running TLC…</code> and <code>72 distinct states found</code>: MidGARD hands the specification to TLC, the model checker, which explores it and finds all 72 states.</li>
+                        <li><code>state graph: …MinuteClock.dot</code>: TLC's map of those states is saved as a file.</li>
+                        <li><code>loaded 72 states, 132 transitions</code>: MidGARD reads the map into memory.</li>
+                        <li><code>reduced to 72 states, 132 transitions</code>: MidGARD looked for states it could merge. Every state of this clock behaves differently, so nothing merged, which is the correct answer here. Walkthrough 2 shows what happens when we say some details don't matter.</li>
+                        <li>The last three lines name the files MidGARD wrote: the tests, a summary of the run, and a checkpoint for resuming.</li>
+                    </ul>
+                    <p class="meaning"><b>The result:</b> two tests are enough to visit every state and every transition. That's the whole point: a complete regression suite, planned automatically.</p>
+
+                    <h3 class="subhead">What a test looks like</h3>
+                    <p class="what">Each test is a starting state followed by a list of steps: the action to take, and the state the system should be in afterwards. Here's the beginning of the first test. The long numbers are TLC's IDs for each state, <code>h</code> is the hour (the only variable this specification shows), and <code>MNext</code> is its "tick a minute forward" action.</p>
+                    <div class="term">
+                        <div class="term-bar"><i></i><i></i><i></i><span>MinuteClock.tests.json (excerpt)</span></div>
+<pre>{
+  "id": 1,
+  "start": { "state": -4716912138842672965, "variables": { "h": "9" } },
+  "steps": [
+    { "action": "MNext", "state": -7473578304149852789, "variables": { "h": "9" } },
+    { "action": "MNext", "state": -932399149238727973,  "variables": { "h": "9" } },
+    <span class="dim">…</span>
+  ]
+}</pre>
+                    </div>
+                    <p class="term-note">MidGARD can write the same tests as a CSV spreadsheet instead.</p>
+                </article>
+
+                <article class="walk" id="reduce">
+                    <p class="eyebrow">Walkthrough 2</p>
+                    <h2>Shrinking the map by saying what doesn't matter</h2>
+                    <p class="what"><b>What you're looking at:</b> an engineer telling MidGARD that some detail is irrelevant for testing, and MidGARD using that to shrink the map before planning tests. Suppose only whether the hour is <em>even or odd</em> matters. The rule <code>--modulo h=2</code> says exactly that: compare hours by their remainder when divided by 2.</p>
+                    <div class="term">
+                        <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
+<pre><span class="p">$</span> midgard specs/MinuteClock.tla --modulo h=2 --seed 42
+<span class="dim">…</span>
+loaded 72 states, 132 transitions
+<span class="hl">reduced to 12 states, 22 transitions</span>
+coverage: 12 states and 22 transitions to cover
+generated 2 tests, covering 12 of 12 states and 22 of 22 transitions</pre>
+                    </div>
+                    <p class="meaning"><b>What it means:</b> the map shrinks from <b>72 states to 12</b>. Every even hour now looks the same, and so does every odd hour, at each of the six minutes (2 × 6 = 12). Two tests still cover the whole smaller map. On a real model with millions of states, a rule like this can make the difference between a map MidGARD can't handle and one it covers in seconds.</p>
+
+                    <h3 class="subhead">MidGARD won't merge states unless they really behave the same</h3>
+                    <p class="what">Here's the same clock with a rule that doesn't fit it, <code>--modulo h=5</code>:</p>
+                    <div class="term">
+                        <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
+<pre><span class="p">$</span> midgard specs/MinuteClock.tla --modulo h=5 --seed 42
+<span class="dim">…</span>
+loaded 72 states, 132 transitions
+<span class="hl">reduced to 72 states, 132 transitions</span></pre>
+                    </div>
+                    <p class="meaning"><b>What it means:</b> nothing shrinks. A 12-hour clock doesn't divide evenly into groups of 5: when it rolls from 12 back to 1, the pattern breaks, so hours that look alike under this rule don't actually behave alike. MidGARD checks behavior, not just appearances, and refuses to merge them. That's what makes its simplifications safe.</p>
+                </article>
+
+                <article class="walk" id="scale">
+                    <p class="eyebrow">Walkthrough 3</p>
+                    <h2>A larger model</h2>
+                    <p class="what"><b>What you're looking at:</b> MidGARD on a much bigger graph: a deliberately small configuration of <code>DesignFix</code>, a design model included in the MidGARD project. The point of this run is scale.</p>
+                    <div class="term">
+                        <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
+<pre><span class="p">$</span> midgard docs/design2tla/DesignFix.tla --cfg docs/design2tla/DesignFixTiny.cfg --seed 42
+<span class="dim">…</span>
+TLC: 9,788 states generated, 1,688 distinct states found, 0 states left on queue.
+loaded 1688 states, 9787 transitions
+reduced to 1688 states, 8857 transitions
+coverage: 1688 states and 8856 transitions to cover
+<span class="hl">generated 1152 tests, covering 1688 of 1688 states and 8856 of 8856 transitions</span></pre>
+                    </div>
+                    <p class="meaning"><b>What it means:</b> TLC finds <b>1,688 states and 9,787 transitions</b>, already far too many to plan tests from by eye. MidGARD removes 930 transitions that TLC had recorded twice, then generates <b>1,152 tests that visit every state and every transition</b>. The whole run, including TLC, took <b>3.3 seconds</b> on an ordinary computer, and planning the tests themselves took about a quarter of a second. The tests come out in order, each one built to reach what the tests before it missed.</p>
+                </article>
+
+                <article class="walk" id="repeat">
+                    <p class="eyebrow">Walkthrough 4</p>
+                    <h2>Repeating and extending a suite</h2>
+                    <p class="what"><b>What you're looking at:</b> two features that make MidGARD's output trustworthy over time.</p>
+                    <p class="what"><b>Same seed, same tests.</b> Running Walkthrough 1 again with the same seed, 42, produced a test file that is <b>byte-for-byte identical</b> to the first. Every run also saves a summary of exactly how it was made, so anyone can reproduce a suite later:</p>
+                    <div class="term">
+                        <div class="term-bar"><i></i><i></i><i></i><span>MinuteClock.stats.json (excerpt)</span></div>
+<pre>{
+  "spec": "specs/MinuteClock.tla",
+  "seed": 42,
+  "tlc_version": "2026.10.06.014338 (rev: 94d0c50)",
+  "state_graph":   { "states": 72, "transitions": 132 },
+  "reduced_graph": { "states": 72, "transitions": 132 },
+  "coverage": { "tests": 2, "states": { "covered": 72, "total": 72 },
+                "transitions": { "covered": 132, "total": 132 } }
+}</pre>
+                    </div>
+                    <p class="what"><b>Adding to a suite without disturbing it.</b> Teams often already run a set of tests and want more, without their existing tests changing. <code>--extend</code> keeps the old tests exactly as they are and adds new ones:</p>
+                    <div class="term">
+                        <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
+<pre><span class="p">$</span> midgard specs/MinuteClock.tla --extend old.tests.json --tests 2
+midgard: Extend
+seed: 2422689530678557653
+<span class="dim">…</span>
+<span class="hl">extended 2 existing tests with 2 new tests, covering 72 of 72 states and 132 of 132 transitions</span></pre>
+                    </div>
+                    <p class="meaning"><b>What it means:</b> the two existing tests are kept and two new ones are added. This run didn't specify a seed, so MidGARD picked one and printed it (the long number on the second line), which means even this run can be repeated exactly.</p>
+                </article>
+
+                <article class="walk" id="visualizer">
+                    <p class="eyebrow">Pipeline visualizer</p>
+                    <h2>Watching each stage</h2>
+                    <div class="card status">
+                        <p>Alongside MidGARD we built a visualizer that draws each stage in a web browser as it works: the original graph, the simplified graph, the pieces, the tests being planned, and the finished suite. Screenshots and a recorded walkthrough will be added here.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>MidGARD &middot; Team Odin &middot; &copy; 2026 Northern Arizona University CS Capstone</span>
+            <span><a href="timeline.html">Timeline &amp; documents</a> &middot; <a href="#main">Back to top</a></span>
+        </div>
+    </footer>
+</body>
+</html>
