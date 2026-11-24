@@ -160,7 +160,7 @@
                         </p>
 
                         <p>
-                            The tool addresses a core challenge at SanDisk: even when a generated state graph is finite, 
+                            The tool addresses a core challenge at Sandisk: even when a generated state graph is finite, 
                             cycles and branching behavior can produce an extremely large number of possible execution paths. 
                             These paths are too numerous for engineers to enumerate or evaluate manually. MidGARD replaces intuition-driven test planning with algorithmic analysis, producing a finite, high-confidence set of test sequences that cover the state space comprehensively.
                         </p>
@@ -198,7 +198,7 @@
                                     <tr>
                                         <td class="stage-num">4</td>
                                         <td class="stage-name">Ordering &amp; Output</td>
-                                        <td>Reorders the generated test sequences by a user-chosen criterion (e.g., random, coverage-weighted, edge-diversity) so that any prefix of the list is a useful subset. Outputs a structured, machine-readable list of test sequences for deployment into SanDisk&rsquo;s regression workflows.</td>
+                                        <td>Reorders the generated test sequences by a user-chosen criterion (e.g., random, coverage-weighted, edge-diversity) so that any prefix of the list is a useful subset. Outputs a structured, machine-readable list of test sequences for deployment into Sandisk&rsquo;s regression workflows.</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -219,7 +219,7 @@
 
                         <div class="design-card">
                             <h5><i class="fas fa-cubes text-primary me-2"></i>Modular, Extensible Architecture</h5>
-                            <p>Each pipeline stage is a standalone Rust module with a well-defined interface. This allows SanDisk to swap in alternative algorithms (e.g., a different coverage strategy), add new preprocessing steps, or integrate additional output formats without modifying the rest of the pipeline.</p>
+                            <p>Each pipeline stage is a standalone Rust module with a well-defined interface. This allows Sandisk to swap in alternative algorithms (e.g., a different coverage strategy), add new preprocessing steps, or integrate additional output formats without modifying the rest of the pipeline.</p>
                         </div>
 
                         <!-- Technologies -->
@@ -312,7 +312,7 @@
                         <div class="mt-3 mb-3">
                             <p class="open-q">Refining the definition of “distinct” test sequences using edge overlap, node coverage, loop participation, or a composite graph metric.</p>
                             <p class="open-q">Improving support for very large graphs through abstraction, filtering, or approximation strategies when exhaustive analysis is not practical.</p>
-                            <p class="open-q">Finalizing output formats such as CSV and JSON so generated test sequences can be integrated into SanDisk’s testing workflows.</p>
+                            <p class="open-q">Finalizing output formats such as CSV and JSON so generated test sequences can be integrated into Sandisk’s testing workflows.</p>
                             <p class="open-q">Adding optional metadata to generated tests, such as coverage summaries, priority nodes, or path constraints.</p>
                             <p class="open-q">Exploring a time-permitting AI-assisted feature that could translate generated test sequences into more readable action steps for test engineers.</p>
                         </div>

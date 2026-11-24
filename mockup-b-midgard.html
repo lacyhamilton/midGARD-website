@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MidGARD | Team Odin, NAU CS Capstone</title>
+    <meta name="description" content="MidGARD turns a TLA+ specification into an ordered suite of regression tests. A Northern Arizona University CS Capstone project by Team Odin, sponsored by Sandisk.">
+    <meta name="author" content="Team Odin: Lacy Hamilton, Andrew Gajewski, Skyler Guard, Myles Hill">
+    <link rel="icon" type="image/svg+xml" href="assets/img/brand/midgard-icon.svg">
+    <link rel="stylesheet" href="css/midgard.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+        <div class="wrap">
+            <a class="brand" href="index.html"><img src="assets/img/brand/midgard-icon.svg" alt="" width="32" height="32">MidGARD</a>
+            <nav aria-label="Main">
+                <ul class="nav">
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="description.html">Project</a></li>
+                    <li><a href="solution.html">Solution</a></li>
+                    <li><a href="demo.html">Demo</a></li>
+                    <li><a href="documents.html">Timeline</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="hero">
+            <div class="wrap">
+                <div class="hero-main">
+                    <div class="brandmark">
+                        <svg class="valknut" viewBox="80 102 352 308" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M387.63,406.00L351.34,343.14L292.06,343.14L298.80,354.82L211.10,354.82L250.02,287.41L221.27,237.61L124.05,406.00ZM154.46,334.99L182.55,286.33L181.62,284.72L172.27,284.72L170.97,282.45L214.04,207.85L253.31,275.87L312.05,275.87L214.75,106.00L83.31,334.99ZM428.69,335.01L296.47,106.00L260.22,168.78L288.92,218.49L294.95,208.05L296.72,208.05L340.82,284.44L262.56,284.44L233.37,335.01Z" fill="#FFFFFF"/></svg>
+                        <div>
+                            <h1>MidGARD</h1>
+                            <span class="bar" aria-hidden="true"></span>
+                            <p class="expansion">Model-Initiated di&#8209;Graph Analysis <br>for Regression Deployment</p>
+                        </div>
+                    </div>
+                    <p class="tagline">Turns a TLA+ specification into an ordered suite of regression tests.</p>
+                    <div class="actions">
+                        <a class="btn btn-gold" href="description.html">Project description</a>
+                        <a class="btn btn-line" href="#overview-video">Watch the overview</a>
+                    </div>
+                </div>
+                <figure class="graph-figure">
+                    <svg class="constellation" viewBox="865.2 46.0 329.9 252.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A state graph with one generated test route highlighted in gold"><defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="865.2" x2="1024" y1="0" y2="0"><stop offset="0" stop-color="#231F20" stop-opacity="0.85"/><stop offset="1" stop-color="#231F20" stop-opacity="0"/></linearGradient></defs><g stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="2"><line x1="879.2" y1="116.0" x2="937.7" y2="144.0"/><line x1="897.7" y1="200.0" x2="946.2" y2="284.0"/><line x1="897.7" y1="200.0" x2="937.7" y2="144.0"/><line x1="880.3" y1="228.0" x2="946.2" y2="284.0"/><line x1="880.3" y1="228.0" x2="937.7" y2="144.0"/><line x1="946.4" y1="60.0" x2="995.5" y2="144.0"/><line x1="946.4" y1="60.0" x2="1008.0" y2="88.0"/><line x1="937.7" y1="144.0" x2="1008.0" y2="88.0"/><line x1="938.2" y1="228.0" x2="995.2" y2="228.0"/><line x1="938.2" y1="228.0" x2="995.5" y2="144.0"/><line x1="946.2" y1="284.0" x2="1008.1" y2="200.0"/><line x1="946.2" y1="284.0" x2="995.2" y2="228.0"/><line x1="1008.0" y1="88.0" x2="1059.0" y2="60.0"/><line x1="995.5" y1="144.0" x2="1059.0" y2="60.0"/><line x1="995.5" y1="144.0" x2="1055.5" y2="116.0"/><line x1="1008.1" y1="200.0" x2="1055.5" y2="116.0"/><line x1="995.2" y1="228.0" x2="1059.0" y2="60.0"/><line x1="995.2" y1="228.0" x2="1055.5" y2="116.0"/><line x1="1059.0" y1="60.0" x2="1123.7" y2="172.0"/><line x1="1059.0" y1="60.0" x2="1112.5" y2="116.0"/><line x1="1055.5" y1="116.0" x2="1123.7" y2="172.0"/><line x1="1055.5" y1="116.0" x2="1112.5" y2="116.0"/><line x1="1112.5" y1="116.0" x2="1169.5" y2="200.0"/><line x1="1123.7" y1="172.0" x2="1181.1" y2="88.0"/><line x1="1123.7" y1="172.0" x2="1169.5" y2="200.0"/></g><polyline points="897.7,200.0 938.2,228.0 995.2,228.0 1055.5,116.0 1112.5,116.0 1181.1,88.0" fill="none" stroke="#E9B44C" stroke-opacity="0.55" stroke-width="3"/><circle cx="879.2" cy="116.0" r="6" fill="#FFFFFF" fill-opacity="0.18"/><circle cx="897.7" cy="200.0" r="7" fill="#E9B44C" fill-opacity="0.8"/><circle cx="880.3" cy="228.0" r="6" fill="#FFFFFF" fill-opacity="0.18"/><circle cx="946.4" cy="60.0" r="6" fill="#FFFFFF" fill-opacity="0.18"/><circle cx="937.7" cy="144.0" r="6" fill="#FFFFFF" fill-opacity="0.18"/><circle cx="938.2" cy="228.0" r="7" fill="#E9B44C" fill-opacity="0.8"/><circle cx="946.2" cy="284.0" r="6" fill="#FFFFFF" fill-opacity="0.18"/><circle cx="1008.0" cy="88.0" r="6" fill="#FFFFFF" fill-opacity="0.18"/><circle cx="995.5" cy="144.0" r="6" fill="#FFFFFF" fill-opacity="0.18"/><circle cx="1008.1" cy="200.0" r="6" fill="#FFFFFF" fill-opacity="0.18"/><circle cx="995.2" cy="228.0" r="7" fill="#E9B44C" fill-opacity="0.8"/><circle cx="1059.0" cy="60.0" r="6" fill="#FFFFFF" fill-opacity="0.18"/><circle cx="1055.5" cy="116.0" r="7" fill="#E9B44C" fill-opacity="0.8"/><circle cx="1112.5" cy="116.0" r="7" fill="#E9B44C" fill-opacity="0.8"/><circle cx="1123.7" cy="172.0" r="6" fill="#FFFFFF" fill-opacity="0.18"/><circle cx="1181.1" cy="88.0" r="7" fill="#E9B44C" fill-opacity="0.8"/><circle cx="1169.5" cy="200.0" r="6" fill="#FFFFFF" fill-opacity="0.18"/><rect x="865.2" y="46.0" width="158.8" height="252.0" fill="url(#fade)"/></svg>
+                </figure>
+                <div class="hero-foot">
+                    <span class="cmd">$ midgard spec.tla --seed 42</span>
+                    <span class="team">Team Odin &middot; NAU CS Capstone 2026</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="doc">
+            <div class="col">
+
+                <section id="about" aria-labelledby="about-h">
+                    <h2 id="about-h">About the project</h2>
+                    <p>Sandisk engineers model firmware protocols such as NVMe and PCIe in TLA+, and the TLC model checker explores every state those models can reach. The state graph TLC produces is complete, but far too large to read: one <strong>deliberately tiny</strong> test configuration already has about 1,700 states and 11,500 transitions. Picking regression tests from that graph was still done by hand.</p>
+                    <p class="callout"><b>Core gap:</b> formal verification is mature at Sandisk; turning it into tests was still manual. MidGARD closes that gap.</p>
+                    <div class="stats">
+                        <div class="stat"><strong>1,106</strong><span>automated tests, all passing, written test-first</span></div>
+                        <div class="stat"><strong>94.6%</strong><span>line coverage of production code</span></div>
+                        <div class="stat"><strong>Same seed</strong><span>same suite, byte-identical on a rerun</span></div>
+                    </div>
+                    <p class="more-link"><a href="description.html">Full project description &rarr;</a></p>
+                </section>
+
+                <section id="overview-video" aria-labelledby="video-h">
+                    <h2 id="video-h">Overview video</h2>
+                    <div class="video">
+                        <video controls preload="none" poster="assets/img/video/poster-b.png">
+                            <source src="assets/video/MidGARD_Project_Overview.mp4" type="video/mp4">
+                            <a href="assets/video/MidGARD_Project_Overview.mp4">Download the overview video (MP4)</a>
+                        </video>
+                    </div>
+                </section>
+
+                <section id="credits" aria-labelledby="credits-h">
+                    <h2 id="credits-h">Team and credits</h2>
+                    <div class="credits-grid">
+                        <div>
+                            <h3>Team Odin</h3>
+                            <ul class="plain">
+                                <li><b>Lacy Hamilton</b> &mdash; Team lead</li>
+                                <li><b>Andrew Gajewski</b> &mdash; Software engineer</li>
+                                <li><b>Skyler Guard</b> &mdash; System architect</li>
+                                <li><b>Myles Hill</b> &mdash; Release manager</li>
+                            </ul>
+                            <p><a href="team.html">Meet the team &rarr;</a></p>
+                        </div>
+                        <div>
+                            <h3>Sponsor</h3>
+                            <ul class="plain">
+                                <li><b>Sandisk</b>, Tools &amp; Infrastructure</li>
+                                <li>Chris Ortiz, Senior Technologist</li>
+                                <li>Rex Jackson, Vice President</li>
+                            </ul>
+                            <!-- TODO: sponsor mailing address, once Sandisk approves posting it -->
+                            <p><a href="https://www.sandisk.com/" rel="noopener">sandisk.com &#8599;</a></p>
+                        </div>
+                        <div>
+                            <h3>Faculty mentor</h3>
+                            <ul class="plain">
+                                <li><b>Jeevana Swaroop Kalapala</b></li>
+                                <li>Northern Arizona University</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span class="who"><img src="assets/img/brand/midgard-icon.svg" alt="" width="22" height="22">&copy; 2026 Team Odin &middot; Northern Arizona University CS Capstone</span>
+            <span><a href="documents.html">Timeline &amp; documents</a> &middot; <a href="#main">Back to top</a></span>
+        </div>
+    </footer>
+</body>
+</html>
