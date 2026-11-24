@@ -61,14 +61,6 @@ window.MIDGARD_TIMELINE = {
    "text": "How we agreed to work together."
   },
   {
-   "date": "2026-03-01",
-   "approx": true,
-   "type": "review",
-   "title": "Design Review 1",
-   "text": "First design review (CS476C): the problem and our plan. [confirm date]",
-   "doc_pending": true
-  },
-  {
    "date": "2026-04-02",
    "type": "document",
    "title": "Technology Feasibility",
@@ -88,6 +80,13 @@ window.MIDGARD_TIMELINE = {
    "text": "Spring requirements baseline, later replaced by v3."
   },
   {
+   "date": "2026-05-01",
+   "type": "review",
+   "title": "Design Review 1",
+   "doc": "assets/docs/design-review-1.pdf",
+   "text": "Our first formal design review (CS476C): the problem, and our plan to solve it."
+  },
+  {
    "date": "2026-08-24",
    "type": "course",
    "title": "Fall semester begins",
@@ -103,23 +102,22 @@ window.MIDGARD_TIMELINE = {
    "date": "2026-09-30",
    "type": "document",
    "title": "Requirements v3 · interfaces frozen",
-   "text": "Final requirements, agreed with Sandisk. The hand-offs between the eight modules were fixed, so all of them could be built at the same time.",
-   "doc_pending": true
+   "doc": "assets/docs/requirements-document-v3.pdf",
+   "text": "Final requirements, agreed with Sandisk. The hand-offs between the eight modules were fixed, so all of them could be built at the same time."
   },
   {
    "date": "2026-10-01",
    "type": "document",
    "title": "Software Design Document",
-   "text": "Version 2, final: the blueprint of MidGARD's eight modules and exactly how they connect.",
-   "doc_pending": true
+   "doc": "assets/docs/software-design-document.pdf",
+   "text": "Version 2, final: the blueprint of MidGARD's eight modules and exactly how they connect."
   },
   {
-   "date": "2026-10-14",
-   "approx": true,
+   "date": "2026-10-16",
    "type": "review",
    "title": "Design Review 2",
-   "text": "Our mid-semester progress report on the architecture and the first working modules, presented as videos.",
-   "doc_pending": true
+   "doc": "assets/docs/design-review-2.pdf",
+   "text": "Our mid-semester progress report on the architecture and the first working modules, presented as videos."
   },
   {
    "date": "2026-10-21",
@@ -131,16 +129,22 @@ window.MIDGARD_TIMELINE = {
    "date": "2026-11-05",
    "type": "document",
    "title": "Software Test Plan",
-   "text": "Version 1, final: how we test MidGARD itself, from single modules up to complete runs.",
-   "doc_pending": true
+   "doc": "assets/docs/software-test-plan.pdf",
+   "text": "Version 1, final: how we test MidGARD itself, from single modules up to complete runs."
   },
   {
    "date": "2026-11-13",
-   "approx": true,
    "type": "review",
    "title": "Design Review 3 · poster · feature freeze",
-   "text": "Our last design review: what we built and how we tested it. After this point, no new features, only fixes and polish.",
-   "doc_pending": true
+   "doc": "assets/docs/design-review-3.pdf",
+   "text": "Our last design review: what we built and how we tested it. After this point, no new features, only fixes and polish."
+  },
+  {
+   "date": "2026-11-13",
+   "type": "document",
+   "title": "Engineering FEST poster",
+   "doc": "assets/docs/engineering-fest-poster.pdf",
+   "text": "The poster we presented at Engineering FEST on November 20."
   },
   {
    "date": "2026-11-20",
@@ -156,17 +160,15 @@ window.MIDGARD_TIMELINE = {
   },
   {
    "date": "2026-12-04",
-   "approx": true,
    "type": "client",
    "title": "Acceptance demo and presentation",
-   "text": "[to come]"
+   "text": "We demonstrate the finished MidGARD to Sandisk."
   },
   {
-   "date": "2026-12-08",
-   "approx": true,
+   "date": "2026-12-07",
    "type": "document",
    "title": "Final report and user manual",
-   "text": "[to come]"
+   "text": "The final report, and the user manual signed off by Sandisk."
   }
  ],
  "kinds": {
