@@ -1,160 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="MidGARD capstone project by Team Odin (NAU)." />
-        <meta name="author" content="" />
-        <title>MidGARD | Team Odin</title>
-        <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-        <!-- Font Awesome icons (free version)-->
-        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css" rel="stylesheet" />
-    </head>
-    <body id="page-top">
-        <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-            <div class="container">
-                <a class="navbar-brand" href="index.html"><img src="assets/img/logos/ODIN-TEAM-LOGO.png" alt="Team Odin logo" style="height: 45px;" /></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                    Menu
-                    <i class="fas fa-bars ms-1"></i>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarResponsive">
-                    <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
-                        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
-                        <li class="nav-item"><a class="nav-link" href="description.html">Description</a></li>
-                        <li class="nav-item"><a class="nav-link" href="requirements.html">Requirements</a></li>
-                        <li class="nav-item"><a class="nav-link" href="solution.html">Solution</a></li>
-                        <li class="nav-item"><a class="nav-link" href="documents.html">Documents</a></li>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MidGARD | Team Odin, NAU CS Capstone</title>
+    <meta name="description" content="MidGARD turns formal TLA+ models into ordered regression test suites. A Northern Arizona University CS Capstone project by Team Odin, sponsored by Sandisk.">
+    <meta name="author" content="Team Odin: Lacy Hamilton, Andrew Gajewski, Skyler Guard, Myles Hill">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="css/sandisk.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="header">
+        <div class="wrap">
+            <a class="brand" href="index.html"><img src="assets/img/logos/ODIN-TEAM-LOGO.png" alt="" width="34" height="34">MidGARD</a>
+            <nav aria-label="Main">
+                <ul class="nav">
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="project.html">Project</a></li>
+                    <li><a href="solution.html">Solution</a></li>
+                    <li><a href="demo.html">Demo</a></li>
+                    <li><a href="timeline.html">Timeline</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="hero">
+            <div class="wrap">
+                <div>
+                    <p class="eyebrow">Northern Arizona University &middot; CS Capstone 2026</p>
+                    <h1>MidGARD</h1>
+                    <p class="tagline">Turning formal models into regression tests</p>
+                    <p class="expansion">Model-Initiated di-Graph Analysis for Regression Deployment</p>
+                    <hr class="rule">
+                    <p class="meta">A tool, built for Sandisk, that reads a precise description of how storage firmware should behave and automatically writes the tests that check it.</p>
+                    <div class="actions">
+                        <a class="btn btn-red" href="project.html">Read about the project</a>
+                        <a class="btn btn-line" href="#overview-video">Watch the overview video</a>
+                    </div>
+                </div>
+                <figure class="demo" id="hero-demo" aria-label="Animated demo of a real MidGARD run">
+    <div class="demo-stage">
+        <svg class="demo-svg" viewBox="0 0 460 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="demo-title demo-desc"><title id="demo-title">MidGARD on the MinuteClock specification</title><desc id="demo-desc">A real run: TLC finds 72 states arranged like a clock face. With the rule --modulo h=2 only odd versus even hours matter, so MidGARD reduces the graph to 12 states and 22 transitions. Two generated tests then cover all 12 states and all 22 transitions.</desc><defs><marker id="dm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L9,5 L0,9z" class="dm"/></marker><marker id="dmh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L9,5 L0,9z" class="dmh"/></marker></defs><g class="g72"><path class="e72 l72" d="M287.1,46.7 C293.9,36.8 284.4,33.6 283.9,45.6"/><path class="e72" d="M288.4,50.2 A172,172 0 0 1 293.8,52.3"/><path class="e72 l72" d="M300.2,51.8 C307.7,42.5 298.5,38.6 297.1,50.5"/><path class="e72" d="M301.1,55.4 A172,172 0 0 1 306.4,57.9"/><path class="e72 l72" d="M312.8,57.9 C321.1,49.3 312.2,44.6 309.8,56.4"/><path class="e72" d="M313.5,61.6 A172,172 0 0 1 318.5,64.5"/><path class="e72 l72" d="M324.9,65.1 C333.8,57.1 325.4,51.8 322.0,63.3"/><path class="e72" d="M325.3,68.8 A172,172 0 0 1 330.0,72.1"/><path class="e72 l72" d="M336.4,73.2 C345.9,65.9 337.9,59.9 333.6,71.1"/><path class="e72" d="M336.4,76.9 A172,172 0 0 1 340.9,80.6"/><path class="e72" d="M346.9,85.9 A172,172 0 0 1 356.1,95.1"/><path class="e72 l72" d="M362.1,97.4 C372.9,92.2 366.3,84.7 359.9,94.8"/><path class="e72" d="M361.4,101.1 A172,172 0 0 1 365.1,105.6"/><path class="e72 l72" d="M370.9,108.4 C382.1,104.1 376.1,96.1 368.8,105.6"/><path class="e72" d="M369.9,112.0 A172,172 0 0 1 373.2,116.7"/><path class="e72 l72" d="M378.7,120.0 C390.2,116.6 384.9,108.2 376.9,117.1"/><path class="e72" d="M377.5,123.5 A172,172 0 0 1 380.4,128.5"/><path class="e72 l72" d="M385.6,132.2 C397.4,129.8 392.7,120.9 384.1,129.2"/><path class="e72" d="M384.1,135.6 A172,172 0 0 1 386.6,140.9"/><path class="e72 l72" d="M391.5,144.9 C403.4,143.5 399.5,134.3 390.2,141.8"/><path class="e72" d="M389.7,148.2 A172,172 0 0 1 391.8,153.6"/><path class="e72" d="M394.3,161.2 A172,172 0 0 1 397.7,173.8"/><path class="e72 l72" d="M401.7,178.8 C413.7,179.7 411.7,169.9 401.0,175.5"/><path class="e72" d="M399.3,181.6 A172,172 0 0 1 400.2,187.4"/><path class="e72 l72" d="M403.8,192.7 C415.7,194.6 414.4,184.6 403.4,189.3"/><path class="e72" d="M401.2,195.3 A172,172 0 0 1 401.7,201.1"/><path class="e72 l72" d="M404.8,206.7 C416.5,209.5 416.0,199.5 404.7,203.3"/><path class="e72" d="M402.0,209.1 A172,172 0 0 1 402.0,214.9"/><path class="e72 l72" d="M404.7,220.7 C416.0,224.5 416.5,214.5 404.8,217.3"/><path class="e72" d="M401.7,222.9 A172,172 0 0 1 401.2,228.7"/><path class="e72 l72" d="M403.4,234.7 C414.4,239.4 415.7,229.4 403.8,231.3"/><path class="e72" d="M400.2,236.6 A172,172 0 0 1 399.3,242.4"/><path class="e72" d="M397.7,250.2 A172,172 0 0 1 394.3,262.8"/><path class="e72 l72" d="M395.3,269.1 C405.2,275.9 408.4,266.4 396.4,265.9"/><path class="e72" d="M391.8,270.4 A172,172 0 0 1 389.7,275.8"/><path class="e72 l72" d="M390.2,282.2 C399.5,289.7 403.4,280.5 391.5,279.1"/><path class="e72" d="M386.6,283.1 A172,172 0 0 1 384.1,288.4"/><path class="e72 l72" d="M384.1,294.8 C392.7,303.1 397.4,294.2 385.6,291.8"/><path class="e72" d="M380.4,295.5 A172,172 0 0 1 377.5,300.5"/><path class="e72 l72" d="M376.9,306.9 C384.9,315.8 390.2,307.4 378.7,304.0"/><path class="e72" d="M373.2,307.3 A172,172 0 0 1 369.9,312.0"/><path class="e72 l72" d="M368.8,318.4 C376.1,327.9 382.1,319.9 370.9,315.6"/><path class="e72" d="M365.1,318.4 A172,172 0 0 1 361.4,322.9"/><path class="e72" d="M356.1,328.9 A172,172 0 0 1 346.9,338.1"/><path class="e72 l72" d="M344.6,344.1 C349.8,354.9 357.3,348.3 347.2,341.9"/><path class="e72" d="M340.9,343.4 A172,172 0 0 1 336.4,347.1"/><path class="e72 l72" d="M333.6,352.9 C337.9,364.1 345.9,358.1 336.4,350.8"/><path class="e72" d="M330.0,351.9 A172,172 0 0 1 325.3,355.2"/><path class="e72 l72" d="M322.0,360.7 C325.4,372.2 333.8,366.9 324.9,358.9"/><path class="e72" d="M318.5,359.5 A172,172 0 0 1 313.5,362.4"/><path class="e72 l72" d="M309.8,367.6 C312.2,379.4 321.1,374.7 312.8,366.1"/><path class="e72" d="M306.4,366.1 A172,172 0 0 1 301.1,368.6"/><path class="e72 l72" d="M297.1,373.5 C298.5,385.4 307.7,381.5 300.2,372.2"/><path class="e72" d="M293.8,371.7 A172,172 0 0 1 288.4,373.8"/><path class="e72" d="M280.8,376.3 A172,172 0 0 1 268.2,379.7"/><path class="e72 l72" d="M263.2,383.7 C262.3,395.7 272.1,393.7 266.5,383.0"/><path class="e72" d="M260.4,381.3 A172,172 0 0 1 254.6,382.2"/><path class="e72 l72" d="M249.3,385.8 C247.4,397.7 257.4,396.4 252.7,385.4"/><path class="e72" d="M246.7,383.2 A172,172 0 0 1 240.9,383.7"/><path class="e72 l72" d="M235.3,386.8 C232.5,398.5 242.5,398.0 238.7,386.7"/><path class="e72" d="M232.9,384.0 A172,172 0 0 1 227.1,384.0"/><path class="e72 l72" d="M221.3,386.7 C217.5,398.0 227.5,398.5 224.7,386.8"/><path class="e72" d="M219.1,383.7 A172,172 0 0 1 213.3,383.2"/><path class="e72 l72" d="M207.3,385.4 C202.6,396.4 212.6,397.7 210.7,385.8"/><path class="e72" d="M205.4,382.2 A172,172 0 0 1 199.6,381.3"/><path class="e72" d="M191.8,379.7 A172,172 0 0 1 179.2,376.3"/><path class="e72 l72" d="M172.9,377.3 C166.1,387.2 175.6,390.4 176.1,378.4"/><path class="e72" d="M171.6,373.8 A172,172 0 0 1 166.2,371.7"/><path class="e72 l72" d="M159.8,372.2 C152.3,381.5 161.5,385.4 162.9,373.5"/><path class="e72" d="M158.9,368.6 A172,172 0 0 1 153.6,366.1"/><path class="e72 l72" d="M147.2,366.1 C138.9,374.7 147.8,379.4 150.2,367.6"/><path class="e72" d="M146.5,362.4 A172,172 0 0 1 141.5,359.5"/><path class="e72 l72" d="M135.1,358.9 C126.2,366.9 134.6,372.2 138.0,360.7"/><path class="e72" d="M134.7,355.2 A172,172 0 0 1 130.0,351.9"/><path class="e72 l72" d="M123.6,350.8 C114.1,358.1 122.1,364.1 126.4,352.9"/><path class="e72" d="M123.6,347.1 A172,172 0 0 1 119.1,343.4"/><path class="e72" d="M113.1,338.1 A172,172 0 0 1 103.9,328.9"/><path class="e72 l72" d="M97.9,326.6 C87.1,331.8 93.7,339.3 100.1,329.2"/><path class="e72" d="M98.6,322.9 A172,172 0 0 1 94.9,318.4"/><path class="e72 l72" d="M89.1,315.6 C77.9,319.9 83.9,327.9 91.2,318.4"/><path class="e72" d="M90.1,312.0 A172,172 0 0 1 86.8,307.3"/><path class="e72 l72" d="M81.3,304.0 C69.8,307.4 75.1,315.8 83.1,306.9"/><path class="e72" d="M82.5,300.5 A172,172 0 0 1 79.6,295.5"/><path class="e72 l72" d="M74.4,291.8 C62.6,294.2 67.3,303.1 75.9,294.8"/><path class="e72" d="M75.9,288.4 A172,172 0 0 1 73.4,283.1"/><path class="e72 l72" d="M68.5,279.1 C56.6,280.5 60.5,289.7 69.8,282.2"/><path class="e72" d="M70.3,275.8 A172,172 0 0 1 68.2,270.4"/><path class="e72" d="M65.7,262.8 A172,172 0 0 1 62.3,250.2"/><path class="e72 l72" d="M58.3,245.2 C46.3,244.3 48.3,254.1 59.0,248.5"/><path class="e72" d="M60.7,242.4 A172,172 0 0 1 59.8,236.6"/><path class="e72 l72" d="M56.2,231.3 C44.3,229.4 45.6,239.4 56.6,234.7"/><path class="e72" d="M58.8,228.7 A172,172 0 0 1 58.3,222.9"/><path class="e72 l72" d="M55.2,217.3 C43.5,214.5 44.0,224.5 55.3,220.7"/><path class="e72" d="M58.0,214.9 A172,172 0 0 1 58.0,209.1"/><path class="e72 l72" d="M55.3,203.3 C44.0,199.5 43.5,209.5 55.2,206.7"/><path class="e72" d="M58.3,201.1 A172,172 0 0 1 58.8,195.3"/><path class="e72 l72" d="M56.6,189.3 C45.6,184.6 44.3,194.6 56.2,192.7"/><path class="e72" d="M59.8,187.4 A172,172 0 0 1 60.7,181.6"/><path class="e72" d="M62.3,173.8 A172,172 0 0 1 65.7,161.2"/><path class="e72 l72" d="M64.7,154.9 C54.8,148.1 51.6,157.6 63.6,158.1"/><path class="e72" d="M68.2,153.6 A172,172 0 0 1 70.3,148.2"/><path class="e72 l72" d="M69.8,141.8 C60.5,134.3 56.6,143.5 68.5,144.9"/><path class="e72" d="M73.4,140.9 A172,172 0 0 1 75.9,135.6"/><path class="e72 l72" d="M75.9,129.2 C67.3,120.9 62.6,129.8 74.4,132.2"/><path class="e72" d="M79.6,128.5 A172,172 0 0 1 82.5,123.5"/><path class="e72 l72" d="M83.1,117.1 C75.1,108.2 69.8,116.6 81.3,120.0"/><path class="e72" d="M86.8,116.7 A172,172 0 0 1 90.1,112.0"/><path class="e72 l72" d="M91.2,105.6 C83.9,96.1 77.9,104.1 89.1,108.4"/><path class="e72" d="M94.9,105.6 A172,172 0 0 1 98.6,101.1"/><path class="e72" d="M103.9,95.1 A172,172 0 0 1 113.1,85.9"/><path class="e72 l72" d="M115.4,79.9 C110.2,69.1 102.7,75.7 112.8,82.1"/><path class="e72" d="M119.1,80.6 A172,172 0 0 1 123.6,76.9"/><path class="e72 l72" d="M126.4,71.1 C122.1,59.9 114.1,65.9 123.6,73.2"/><path class="e72" d="M130.0,72.1 A172,172 0 0 1 134.7,68.8"/><path class="e72 l72" d="M138.0,63.3 C134.6,51.8 126.2,57.1 135.1,65.1"/><path class="e72" d="M141.5,64.5 A172,172 0 0 1 146.5,61.6"/><path class="e72 l72" d="M150.2,56.4 C147.8,44.6 138.9,49.3 147.2,57.9"/><path class="e72" d="M153.6,57.9 A172,172 0 0 1 158.9,55.4"/><path class="e72 l72" d="M162.9,50.5 C161.5,38.6 152.3,42.5 159.8,51.8"/><path class="e72" d="M166.2,52.3 A172,172 0 0 1 171.6,50.2"/><path class="e72" d="M179.2,47.7 A172,172 0 0 1 191.8,44.3"/><path class="e72 l72" d="M196.8,40.3 C197.7,28.3 187.9,30.3 193.5,41.0"/><path class="e72" d="M199.6,42.7 A172,172 0 0 1 205.4,41.8"/><path class="e72 l72" d="M210.7,38.2 C212.6,26.3 202.6,27.6 207.3,38.6"/><path class="e72" d="M213.3,40.8 A172,172 0 0 1 219.1,40.3"/><path class="e72 l72" d="M224.7,37.2 C227.5,25.5 217.5,26.0 221.3,37.3"/><path class="e72" d="M227.1,40.0 A172,172 0 0 1 232.9,40.0"/><path class="e72 l72" d="M238.7,37.3 C242.5,26.0 232.5,25.5 235.3,37.2"/><path class="e72" d="M240.9,40.3 A172,172 0 0 1 246.7,40.8"/><path class="e72 l72" d="M252.7,38.6 C257.4,27.6 247.4,26.3 249.3,38.2"/><path class="e72" d="M254.6,41.8 A172,172 0 0 1 260.4,42.7"/><path class="e72" d="M268.2,44.3 A172,172 0 0 1 280.8,47.7"/><circle class="n72" cx="284.6" cy="48.9" r="3.4" data-tx="260.0" data-ty="100.0" data-h="1"/><circle class="n72" cx="297.5" cy="53.8" r="3.4" data-tx="312.0" data-ty="130.0" data-h="1"/><circle class="n72" cx="310.0" cy="59.7" r="3.4" data-tx="342.0" data-ty="182.0" data-h="1"/><circle class="n72" cx="321.9" cy="66.6" r="3.4" data-tx="342.0" data-ty="242.0" data-h="1"/><circle class="n72" cx="333.3" cy="74.5" r="3.4" data-tx="312.0" data-ty="294.0" data-h="1"/><circle class="n72" cx="344.0" cy="83.2" r="3.4" data-tx="260.0" data-ty="324.0" data-h="1"/><circle class="n72" cx="358.8" cy="98.0" r="3.4" data-tx="200.0" data-ty="324.0" data-h="2"/><circle class="n72" cx="367.5" cy="108.7" r="3.4" data-tx="148.0" data-ty="294.0" data-h="2"/><circle class="n72" cx="375.4" cy="120.1" r="3.4" data-tx="118.0" data-ty="242.0" data-h="2"/><circle class="n72" cx="382.3" cy="132.0" r="3.4" data-tx="118.0" data-ty="182.0" data-h="2"/><circle class="n72" cx="388.2" cy="144.5" r="3.4" data-tx="148.0" data-ty="130.0" data-h="2"/><circle class="n72" cx="393.1" cy="157.4" r="3.4" data-tx="200.0" data-ty="100.0" data-h="2"/><circle class="n72" cx="398.5" cy="177.7" r="3.4" data-tx="260.0" data-ty="100.0" data-h="3"/><circle class="n72" cx="400.8" cy="191.3" r="3.4" data-tx="312.0" data-ty="130.0" data-h="3"/><circle class="n72" cx="401.9" cy="205.1" r="3.4" data-tx="342.0" data-ty="182.0" data-h="3"/><circle class="n72" cx="401.9" cy="218.9" r="3.4" data-tx="342.0" data-ty="242.0" data-h="3"/><circle class="n72" cx="400.8" cy="232.7" r="3.4" data-tx="312.0" data-ty="294.0" data-h="3"/><circle class="n72" cx="398.5" cy="246.3" r="3.4" data-tx="260.0" data-ty="324.0" data-h="3"/><circle class="n72" cx="393.1" cy="266.6" r="3.4" data-tx="200.0" data-ty="324.0" data-h="4"/><circle class="n72" cx="388.2" cy="279.5" r="3.4" data-tx="148.0" data-ty="294.0" data-h="4"/><circle class="n72" cx="382.3" cy="292.0" r="3.4" data-tx="118.0" data-ty="242.0" data-h="4"/><circle class="n72" cx="375.4" cy="303.9" r="3.4" data-tx="118.0" data-ty="182.0" data-h="4"/><circle class="n72" cx="367.5" cy="315.3" r="3.4" data-tx="148.0" data-ty="130.0" data-h="4"/><circle class="n72" cx="358.8" cy="326.0" r="3.4" data-tx="200.0" data-ty="100.0" data-h="4"/><circle class="n72" cx="344.0" cy="340.8" r="3.4" data-tx="260.0" data-ty="100.0" data-h="5"/><circle class="n72" cx="333.3" cy="349.5" r="3.4" data-tx="312.0" data-ty="130.0" data-h="5"/><circle class="n72" cx="321.9" cy="357.4" r="3.4" data-tx="342.0" data-ty="182.0" data-h="5"/><circle class="n72" cx="310.0" cy="364.3" r="3.4" data-tx="342.0" data-ty="242.0" data-h="5"/><circle class="n72" cx="297.5" cy="370.2" r="3.4" data-tx="312.0" data-ty="294.0" data-h="5"/><circle class="n72" cx="284.6" cy="375.1" r="3.4" data-tx="260.0" data-ty="324.0" data-h="5"/><circle class="n72" cx="264.3" cy="380.5" r="3.4" data-tx="200.0" data-ty="324.0" data-h="6"/><circle class="n72" cx="250.7" cy="382.8" r="3.4" data-tx="148.0" data-ty="294.0" data-h="6"/><circle class="n72" cx="236.9" cy="383.9" r="3.4" data-tx="118.0" data-ty="242.0" data-h="6"/><circle class="n72" cx="223.1" cy="383.9" r="3.4" data-tx="118.0" data-ty="182.0" data-h="6"/><circle class="n72" cx="209.3" cy="382.8" r="3.4" data-tx="148.0" data-ty="130.0" data-h="6"/><circle class="n72" cx="195.7" cy="380.5" r="3.4" data-tx="200.0" data-ty="100.0" data-h="6"/><circle class="n72" cx="175.4" cy="375.1" r="3.4" data-tx="260.0" data-ty="100.0" data-h="7"/><circle class="n72" cx="162.5" cy="370.2" r="3.4" data-tx="312.0" data-ty="130.0" data-h="7"/><circle class="n72" cx="150.0" cy="364.3" r="3.4" data-tx="342.0" data-ty="182.0" data-h="7"/><circle class="n72" cx="138.1" cy="357.4" r="3.4" data-tx="342.0" data-ty="242.0" data-h="7"/><circle class="n72" cx="126.7" cy="349.5" r="3.4" data-tx="312.0" data-ty="294.0" data-h="7"/><circle class="n72" cx="116.0" cy="340.8" r="3.4" data-tx="260.0" data-ty="324.0" data-h="7"/><circle class="n72" cx="101.2" cy="326.0" r="3.4" data-tx="200.0" data-ty="324.0" data-h="8"/><circle class="n72" cx="92.5" cy="315.3" r="3.4" data-tx="148.0" data-ty="294.0" data-h="8"/><circle class="n72" cx="84.6" cy="303.9" r="3.4" data-tx="118.0" data-ty="242.0" data-h="8"/><circle class="n72" cx="77.7" cy="292.0" r="3.4" data-tx="118.0" data-ty="182.0" data-h="8"/><circle class="n72" cx="71.8" cy="279.5" r="3.4" data-tx="148.0" data-ty="130.0" data-h="8"/><circle class="n72" cx="66.9" cy="266.6" r="3.4" data-tx="200.0" data-ty="100.0" data-h="8"/><circle class="n72" cx="61.5" cy="246.3" r="3.4" data-tx="260.0" data-ty="100.0" data-h="9"/><circle class="n72" cx="59.2" cy="232.7" r="3.4" data-tx="312.0" data-ty="130.0" data-h="9"/><circle class="n72" cx="58.1" cy="218.9" r="3.4" data-tx="342.0" data-ty="182.0" data-h="9"/><circle class="n72" cx="58.1" cy="205.1" r="3.4" data-tx="342.0" data-ty="242.0" data-h="9"/><circle class="n72" cx="59.2" cy="191.3" r="3.4" data-tx="312.0" data-ty="294.0" data-h="9"/><circle class="n72" cx="61.5" cy="177.7" r="3.4" data-tx="260.0" data-ty="324.0" data-h="9"/><circle class="n72" cx="66.9" cy="157.4" r="3.4" data-tx="200.0" data-ty="324.0" data-h="10"/><circle class="n72" cx="71.8" cy="144.5" r="3.4" data-tx="148.0" data-ty="294.0" data-h="10"/><circle class="n72" cx="77.7" cy="132.0" r="3.4" data-tx="118.0" data-ty="242.0" data-h="10"/><circle class="n72" cx="84.6" cy="120.1" r="3.4" data-tx="118.0" data-ty="182.0" data-h="10"/><circle class="n72" cx="92.5" cy="108.7" r="3.4" data-tx="148.0" data-ty="130.0" data-h="10"/><circle class="n72" cx="101.2" cy="98.0" r="3.4" data-tx="200.0" data-ty="100.0" data-h="10"/><circle class="n72" cx="116.0" cy="83.2" r="3.4" data-tx="260.0" data-ty="100.0" data-h="11"/><circle class="n72" cx="126.7" cy="74.5" r="3.4" data-tx="312.0" data-ty="130.0" data-h="11"/><circle class="n72" cx="138.1" cy="66.6" r="3.4" data-tx="342.0" data-ty="182.0" data-h="11"/><circle class="n72" cx="150.0" cy="59.7" r="3.4" data-tx="342.0" data-ty="242.0" data-h="11"/><circle class="n72" cx="162.5" cy="53.8" r="3.4" data-tx="312.0" data-ty="294.0" data-h="11"/><circle class="n72" cx="175.4" cy="48.9" r="3.4" data-tx="260.0" data-ty="324.0" data-h="11"/><circle class="n72" cx="195.7" cy="43.5" r="3.4" data-tx="200.0" data-ty="324.0" data-h="12"/><circle class="n72" cx="209.3" cy="41.2" r="3.4" data-tx="148.0" data-ty="294.0" data-h="12"/><circle class="n72" cx="223.1" cy="40.1" r="3.4" data-tx="118.0" data-ty="242.0" data-h="12"/><circle class="n72" cx="236.9" cy="40.1" r="3.4" data-tx="118.0" data-ty="182.0" data-h="12"/><circle class="n72" cx="250.7" cy="41.2" r="3.4" data-tx="148.0" data-ty="130.0" data-h="12"/><circle class="n72" cx="264.3" cy="43.5" r="3.4" data-tx="200.0" data-ty="100.0" data-h="12"/><text class="hour" x="329.0" y="44.5">1</text><text class="hour" x="401.5" y="117.0">2</text><text class="hour" x="428.0" y="216.0">3</text><text class="hour" x="401.5" y="315.0">4</text><text class="hour" x="329.0" y="387.5">5</text><text class="hour" x="230.0" y="414.0">6</text><text class="hour" x="131.0" y="387.5">7</text><text class="hour" x="58.5" y="315.0">8</text><text class="hour" x="32.0" y="216.0">9</text><text class="hour" x="58.5" y="117.0">10</text><text class="hour" x="131.0" y="44.5">11</text><text class="hour" x="230.0" y="18.0">12</text></g><g class="g12"><path class="e12" data-i="0" d="M266.7,93.4 C276.4,73.8 259.0,69.1 257.5,90.9" marker-end="url(#dm)"/><path class="e12" data-i="1" d="M271.0,103.5 A116,116 0 0 1 303.5,122.3" marker-end="url(#dm)"/><path class="e12" data-i="2" d="M321.1,127.6 C339.2,115.5 326.5,102.8 314.4,120.9" marker-end="url(#dm)"/><path class="e12" data-i="3" d="M319.7,138.5 A116,116 0 0 1 338.5,171.0" marker-end="url(#dm)"/><path class="e12" data-i="4" d="M351.1,184.5 C372.9,183.0 368.2,165.6 348.6,175.3" marker-end="url(#dm)"/><path class="e12" data-i="5" d="M344.5,193.2 A116,116 0 0 1 344.5,230.8" marker-end="url(#dm)"/><path class="e12" data-i="6" d="M348.6,248.7 C368.2,258.4 372.9,241.0 351.1,239.5" marker-end="url(#dm)"/><path class="e12" data-i="7" d="M338.5,253.0 A116,116 0 0 1 319.7,285.5" marker-end="url(#dm)"/><path class="e12" data-i="8" d="M314.4,303.1 C326.5,321.2 339.2,308.5 321.1,296.4" marker-end="url(#dm)"/><path class="e12" data-i="9" d="M303.5,301.7 A116,116 0 0 1 271.0,320.5" marker-end="url(#dm)"/><path class="e12" data-i="10" d="M248.8,326.5 A116,116 0 0 1 211.2,326.5" marker-end="url(#dm)"/><path class="e12" data-i="11" d="M193.3,330.6 C183.6,350.2 201.0,354.9 202.5,333.1" marker-end="url(#dm)"/><path class="e12" data-i="12" d="M189.0,320.5 A116,116 0 0 1 156.5,301.7" marker-end="url(#dm)"/><path class="e12" data-i="13" d="M138.9,296.4 C120.8,308.5 133.5,321.2 145.6,303.1" marker-end="url(#dm)"/><path class="e12" data-i="14" d="M140.3,285.5 A116,116 0 0 1 121.5,253.0" marker-end="url(#dm)"/><path class="e12" data-i="15" d="M108.9,239.5 C87.1,241.0 91.8,258.4 111.4,248.7" marker-end="url(#dm)"/><path class="e12" data-i="16" d="M115.5,230.8 A116,116 0 0 1 115.5,193.2" marker-end="url(#dm)"/><path class="e12" data-i="17" d="M111.4,175.3 C91.8,165.6 87.1,183.0 108.9,184.5" marker-end="url(#dm)"/><path class="e12" data-i="18" d="M121.5,171.0 A116,116 0 0 1 140.3,138.5" marker-end="url(#dm)"/><path class="e12" data-i="19" d="M145.6,120.9 C133.5,102.8 120.8,115.5 138.9,127.6" marker-end="url(#dm)"/><path class="e12" data-i="20" d="M156.5,122.3 A116,116 0 0 1 189.0,103.5" marker-end="url(#dm)"/><path class="e12" data-i="21" d="M211.2,97.5 A116,116 0 0 1 248.8,97.5" marker-end="url(#dm)"/><path class="hi12 on" data-i="0" d="M266.7,93.4 C276.4,73.8 259.0,69.1 257.5,90.9" marker-end="url(#dmh)"/><path class="hi12 on" data-i="1" d="M271.0,103.5 A116,116 0 0 1 303.5,122.3" marker-end="url(#dmh)"/><path class="hi12 on" data-i="2" d="M321.1,127.6 C339.2,115.5 326.5,102.8 314.4,120.9" marker-end="url(#dmh)"/><path class="hi12 on" data-i="3" d="M319.7,138.5 A116,116 0 0 1 338.5,171.0" marker-end="url(#dmh)"/><path class="hi12 on" data-i="4" d="M351.1,184.5 C372.9,183.0 368.2,165.6 348.6,175.3" marker-end="url(#dmh)"/><path class="hi12 on" data-i="5" d="M344.5,193.2 A116,116 0 0 1 344.5,230.8" marker-end="url(#dmh)"/><path class="hi12 on" data-i="6" d="M348.6,248.7 C368.2,258.4 372.9,241.0 351.1,239.5" marker-end="url(#dmh)"/><path class="hi12 on" data-i="7" d="M338.5,253.0 A116,116 0 0 1 319.7,285.5" marker-end="url(#dmh)"/><path class="hi12 on" data-i="8" d="M314.4,303.1 C326.5,321.2 339.2,308.5 321.1,296.4" marker-end="url(#dmh)"/><path class="hi12 on" data-i="9" d="M303.5,301.7 A116,116 0 0 1 271.0,320.5" marker-end="url(#dmh)"/><path class="hi12 on" data-i="10" d="M248.8,326.5 A116,116 0 0 1 211.2,326.5" marker-end="url(#dmh)"/><path class="hi12 on" data-i="11" d="M193.3,330.6 C183.6,350.2 201.0,354.9 202.5,333.1" marker-end="url(#dmh)"/><path class="hi12 on" data-i="12" d="M189.0,320.5 A116,116 0 0 1 156.5,301.7" marker-end="url(#dmh)"/><path class="hi12 on" data-i="13" d="M138.9,296.4 C120.8,308.5 133.5,321.2 145.6,303.1" marker-end="url(#dmh)"/><path class="hi12 on" data-i="14" d="M140.3,285.5 A116,116 0 0 1 121.5,253.0" marker-end="url(#dmh)"/><path class="hi12 on" data-i="15" d="M108.9,239.5 C87.1,241.0 91.8,258.4 111.4,248.7" marker-end="url(#dmh)"/><path class="hi12 on" data-i="16" d="M115.5,230.8 A116,116 0 0 1 115.5,193.2" marker-end="url(#dmh)"/><path class="hi12 on" data-i="17" d="M111.4,175.3 C91.8,165.6 87.1,183.0 108.9,184.5" marker-end="url(#dmh)"/><path class="hi12 on" data-i="18" d="M121.5,171.0 A116,116 0 0 1 140.3,138.5" marker-end="url(#dmh)"/><path class="hi12 on" data-i="19" d="M145.6,120.9 C133.5,102.8 120.8,115.5 138.9,127.6" marker-end="url(#dmh)"/><path class="hi12 on" data-i="20" d="M156.5,122.3 A116,116 0 0 1 189.0,103.5" marker-end="url(#dmh)"/><path class="hi12 on" data-i="21" d="M211.2,97.5 A116,116 0 0 1 248.8,97.5" marker-end="url(#dmh)"/><circle class="n12 on" data-i="0" cx="260.0" cy="100.0" r="9.5"/><text class="m12" x="260.0" y="103.6">0</text><circle class="n12 on" data-i="1" cx="312.0" cy="130.0" r="9.5"/><text class="m12" x="312.0" y="133.6">1</text><circle class="n12 on" data-i="2" cx="342.0" cy="182.0" r="9.5"/><text class="m12" x="342.0" y="185.6">2</text><circle class="n12 on" data-i="3" cx="342.0" cy="242.0" r="9.5"/><text class="m12" x="342.0" y="245.6">3</text><circle class="n12 on" data-i="4" cx="312.0" cy="294.0" r="9.5"/><text class="m12" x="312.0" y="297.6">4</text><circle class="n12 on" data-i="5" cx="260.0" cy="324.0" r="9.5"/><text class="m12" x="260.0" y="327.6">5</text><circle class="n12 on" data-i="6" cx="200.0" cy="324.0" r="9.5"/><text class="m12" x="200.0" y="327.6">0</text><circle class="n12 on" data-i="7" cx="148.0" cy="294.0" r="9.5"/><text class="m12" x="148.0" y="297.6">1</text><circle class="n12 on" data-i="8" cx="118.0" cy="242.0" r="9.5"/><text class="m12" x="118.0" y="245.6">2</text><circle class="n12 on" data-i="9" cx="118.0" cy="182.0" r="9.5"/><text class="m12" x="118.0" y="185.6">3</text><circle class="n12 on" data-i="10" cx="148.0" cy="130.0" r="9.5"/><text class="m12" x="148.0" y="133.6">4</text><circle class="n12 on" data-i="11" cx="200.0" cy="100.0" r="9.5"/><text class="m12" x="200.0" y="103.6">5</text><text class="half" x="274" y="216">odd hours</text><text class="half" x="186" y="216">even hours</text></g><circle class="cursor" r="4.2" cx="-20" cy="-20"/></svg>
+    </div>
+    <div class="demo-term" aria-hidden="true">
+        <span class="cmd"><b>$</b> midgard specs/MinuteClock.tla --modulo h=2 --seed 42</span>
+        <span class="out" id="hero-demo-out">generated 2 tests, covering 12 of 12 states and 22 of 22 transitions</span>
+    </div>
+    <figcaption>
+        <span>Watch MidGARD at work on a small example: a clock with 72 possible states. Told that only even versus odd hours matter, it shrinks the map to 12 states, then plans 2 tests that together visit every one. Every number shown comes from a real run.</span>
+        <button type="button" class="demo-replay" hidden>Replay</button>
+    </figcaption>
+    <script type="application/json" id="hero-demo-data">{"routes":[{"start":8,"steps":[[16,9],[18,10],[20,11],[21,0],[1,1],[3,2],[5,3],[7,4],[9,5],[10,6],[12,7],[13,7],[14,8],[15,8]]},{"start":3,"steps":[[6,3],[7,4],[8,4],[9,5],[10,6],[11,6],[12,7],[14,8],[16,9],[17,9],[18,10],[19,10],[20,11],[21,0],[0,0],[1,1],[2,1],[3,2],[4,2],[5,3]]}],"states":12,"transitions":22}</script>
+</figure>
+            </div>
+        </section>
+
+        <div class="wrap credits-bar">
+            <section class="card credits" aria-label="Team, sponsor and mentor">
+                <div>
+                    <h3>Team Odin</h3>
+                    <ul class="mini">
+                        <li><b>Lacy Hamilton</b><span>Team Lead</span></li>
+                        <li><b>Andrew Gajewski</b><span>Software Engineer</span></li>
+                        <li><b>Skyler Guard</b><span>System Architect</span></li>
+                        <li><b>Myles Hill</b><span>Release Manager</span></li>
                     </ul>
+                    <a class="link" href="team.html">Meet the team &rarr;</a>
                 </div>
+                <div>
+                    <h3>Sponsor</h3>
+                    <p><b>Sandisk</b>, Tools &amp; Infrastructure</p>
+                    <p>Chris Ortiz, Senior Technologist<br>Rex Jackson, Vice President</p>
+                    <!-- TODO: sponsor mailing address, once Sandisk approves posting it -->
+                    <a class="link" href="https://www.sandisk.com/" rel="noopener">sandisk.com &#8599;</a>
+                </div>
+                <div>
+                    <h3>Faculty mentor</h3>
+                    <p><b>Jeevana Swaroop Kalapala</b><br>Northern Arizona University</p>
+                </div>
+            </section>
+        </div>
+
+        <section class="section" aria-labelledby="brief-h">
+            <div class="wrap">
+                <p class="eyebrow">In brief</p>
+                <h2 id="brief-h">MidGARD replaces a slow, manual step</h2>
+                <div class="prose brief">
+                    <p>Sandisk&rsquo;s engineers describe how their storage firmware should behave using TLA+, a language precise enough for a computer to check. A tool called TLC then explores every situation that description allows and maps them all out: every possible state of the system, and every step between them. The map is complete, but it&rsquo;s far too large for anyone to read. Even a small model has thousands of steps. Choosing <em>regression tests</em> from it (tests that are re-run after every change to catch anything that breaks) was still done by hand.</p>
+                    <p>MidGARD automates that step. It simplifies the map, plans a set of tests that together visit every state and every step, and saves them in order, ready for Sandisk&rsquo;s test tools. Run it again with the same settings, and you get exactly the same tests.</p>
+                </div>
+                <ol class="chain">
+                    <li class="card">TLA+ spec</li>
+                    <li class="arrow" aria-hidden="true">&rarr;</li>
+                    <li class="card">TLC</li>
+                    <li class="arrow" aria-hidden="true">&rarr;</li>
+                    <li class="card dark core"><b>MidGARD</b><span>Reduce &rarr; Generate &rarr; Order</span></li>
+                    <li class="arrow" aria-hidden="true">&rarr;</li>
+                    <li class="card out">Ordered test suite (JSON/CSV)</li>
+                </ol>
+                <div class="stats">
+                    <div class="card dark stat"><strong>1,152 tests in 3.3 s</strong><span>cover all 1,688 states of a larger design model</span></div>
+                    <div class="card dark stat"><strong>1,114 automated tests</strong><span>check MidGARD itself, and all of them pass</span></div>
+                    <div class="card dark stat"><strong>92.4% of the code</strong><span>is exercised by those tests</span></div>
+                </div>
+                <p class="more-link"><a href="project.html">Read the full project description &rarr;</a></p>
             </div>
-        </nav>
-        <!-- Masthead-->
-        <header class="masthead">
-            <div class="container">
-                <div class="masthead-subheading">Northern Arizona University Capstone</div>
-                <div class="masthead-heading">MidGARD</div>
-                <a class="btn btn-primary btn-xl text-uppercase" href="description.html">Learn More</a>
+        </section>
+
+        <section class="section" aria-labelledby="explore-h">
+            <div class="wrap">
+                <p class="eyebrow">Explore the site</p>
+                <h2 id="explore-h">Where to go next</h2>
+                <nav class="explore" aria-label="Site sections">
+                    <a class="card card-link" href="project.html"><b>Project</b><span>The problem Sandisk faced, what MidGARD does about it, and the requirements we agreed on. Start here if you&rsquo;re new to the subject: it begins with a short list of key terms.</span></a>
+                    <a class="card card-link" href="solution.html"><b>Solution</b><span>How MidGARD works inside, why we made each design decision, and the technologies we chose.</span></a>
+                    <a class="card card-link" href="demo.html"><b>Demo</b><span>Real runs of MidGARD, step by step, with every line explained.</span></a>
+                    <a class="card card-link" href="timeline.html"><b>Timeline</b><span>The whole year, from Sandisk&rsquo;s proposal to delivery, with every document we produced.</span></a>
+                    <a class="card card-link" href="team.html"><b>Team</b><span>Who we are and which parts of MidGARD each of us built.</span></a>
+                </nav>
             </div>
-        </header>
+        </section>
 
-        <!-- Project Intro -->
-        <section class="page-section py-5" id="project-intro" style="background: #f8f9fa;">
-            <div class="container">
-                <div class="row justify-content-center align-items-center">
-                    
-                    <!-- Text Column -->
-                    <div class="col-lg-7 text-center text-lg-start mb-4 mb-lg-0">
-                        
-                        <h2 class="fw-bold mb-2" style="letter-spacing: 1px;">
-                            MidGARD
-                        </h2>
-
-                        <p class="lead fw-semibold mb-3" style="color: crimson;">
-                            Model‑Initiated di-Graph Analysis for Regression Deployment
-                        </p>
-
-                        <p class="text-muted mb-4">
-                            MidGARD is a model-driven test-generation system designed in collaboration with 
-                            Sandisk to support regression testing for storage firmware. The system analyzes 
-                            formal TLA+ specifications and converts model behavior into structured, reproducible 
-                            test sequences. By helping automate part of the test-creation process, MidGARD is 
-                            intended to reduce manual engineering effort, improve coverage consistency, and 
-                            support stronger firmware validation workflows.
-                        </p>
-
-                        <a class="btn btn-primary btn-lg text-uppercase px-4" href="description.html">
-                            View Full Project Description
-                        </a>
-                    </div>
+        <section class="section" id="overview-video" aria-labelledby="video-h">
+            <div class="wrap">
+                <p class="eyebrow">Overview video</p>
+                <h2 id="video-h">The project in a few minutes</h2>
+                <p class="sec-lead">A short video introducing the problem, our approach and what MidGARD produces.</p>
+                <div class="video">
+                    <video controls preload="none" poster="assets/img/video/poster-c2.png">
+                        <source src="assets/video/MidGARD_Project_Overview.mp4" type="video/mp4">
+                        <a href="assets/video/MidGARD_Project_Overview.mp4">Download the overview video (MP4)</a>
+                    </video>
                 </div>
             </div>
         </section>
 
-        <!-- Project Progress -->
-        <section class="page-section py-5" id="project-progress">
-                        <div class="container">
-                                        <div class="row justify-content-center">
-                                                            <div class="col-lg-8 text-center">
-                                                                                    <h2 class="section-heading text-uppercase mb-3">Project Progress</h2>
-                                                                                                            <p class="text-muted mb-4">
-                                                                                                                                        MidGARD is currently in the requirements, architecture, and early implementation phase.
-                                                                                                                                                                    The team has completed initial planning and feasibility work and is preparing for full
-                                                                                                                                                                                                pipeline development and sponsor testing.
-                                                                                                                                                                                                                        </p>
+    </main>
 
-                                                                                                                                                                                                                                                <div class="progress" style="height: 28px;">
-                                                                                                                                                                                                                                                                            <div class="progress-bar progress-bar-striped progress-bar-animated"
-                                                                                                                                                                                                                                                                                                            role="progressbar"
-                                                                                                                                                                                                                                                                                                                                            style="width: 50%;"
-                                                                                                                                                                                                                                                                                                                                                                            aria-valuenow="50"
-                                                                                                                                                                                                                                                                                                                                                                                                            aria-valuemin="0"
-                                                                                                                                                                                                                                                                                                                                                                                                                                            aria-valuemax="100">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                            50%
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </div>
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <p class="small text-muted mt-3">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    Current status: Requirements and design completed; implementation and integration work in progress.
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            </p>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </div>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </div>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            </div>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </section>
-
-        <!-- Project At a Glance -->
-        <section class="page-section py-5" id="project-at-a-glance">
-            <div class="container">
-                <div class="text-center mb-4">
-                    <h2 class="section-heading text-uppercase">Project At a Glance</h2>
-                </div>
-                <div class="row text-center">
-                    <div class="col-md-4">
-                        <h4>Team</h4>
-                        <p class="text-muted">Odin<br />Northern Arizona University</p>
-                    </div>
-                    <div class="col-md-4">
-                        <h4>Sponsor</h4>
-                        <p class="text-muted">Sandisk<br />Storage firmware validation and testing</p>
-                    </div>
-                    <div class="col-md-4">
-                        <h4>Project Focus</h4>
-                        <p class="text-muted">Generating structured regression test sequences from formal TLA+ specifications.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="footer py-4">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 text-lg-start">
-                        &copy; <span id="year"></span> Team Odin — MidGARD
-                    </div>
-                    <div class="col-lg-6 text-lg-end">
-                        <a class="link-dark text-decoration-none me-3" href="#page-top">Back to top</a>
-                        <a class="link-dark text-decoration-none" href="https://github.com/chris-ortiz-sndk/MidGARD" target="_blank" rel="noopener">GitHub</a>
-                    </div>
-                </div>
-            </div>
-        </footer>
-
-        <script>
-            // Auto-update footer year
-            document.getElementById("year").textContent = new Date().getFullYear();
-        </script>
-        <!-- Bootstrap core JS-->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
-    </body>
+    <footer class="footer">
+        <div class="wrap">
+            <span>MidGARD &middot; Team Odin &middot; &copy; 2026 Northern Arizona University CS Capstone</span>
+            <span><a href="timeline.html">Timeline &amp; documents</a> &middot; <a href="#main">Back to top</a></span>
+        </div>
+    </footer>
+    <script src="js/hero-demo.js" defer></script>
+</body>
 </html>
