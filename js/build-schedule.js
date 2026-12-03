@@ -1,7 +1,7 @@
 /*
  * MidGARD Timeline tab: the detailed build schedule (inside the collapsed "See the detailed
  * build schedule" section). For each module, the fall plan from our schedule (outlined bars)
- * sits next to the days its work was actually merged (dots). Select anything for details.
+ * sits next to the weeks its work was actually merged (dots). Select anything for details.
  * Data: window.MIDGARD_TIMELINE from js/timeline-data.js. Self-contained: no libraries.
  */
 (function () {
@@ -26,11 +26,10 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  function mergesFor(lane) {
-    return D.merges.filter(function (m) {
-      if (day(m.date) < F0) return false;
-      if (lane.tools) return m.module == null;
-      return lane.module != null && m.module === lane.module;
+  function weeksFor(lane) {
+    return D.activity.filter(function (w) {
+      if (day(w.week) < F0) return false;
+      return lane.tools ? w.tools : w.modules.indexOf(lane.module) > -1;
     });
   }
 
@@ -70,22 +69,20 @@
       btn.setAttribute("aria-label", t + ". " + lane.name);
       btn.addEventListener("click", function () {
         panel("Planned", short(bar[1]) + " – " + long(bar[2]), (D.kinds[bar[0]] || bar[0]) + (bar[3] ? ": " + bar[3] : ""),
-          (lane.module ? "Module " + lane.module + ": " : "") + lane.name + ". From our September 30 schedule. The dots on the same row are the days this module's work was actually merged.");
+          (lane.module ? "Module " + lane.module + ": " : "") + lane.name + ". From our September 30 schedule. The dots on the same row are the weeks this module's work was actually merged.");
       });
       track.appendChild(btn);
     });
-    var seen = {};
-    mergesFor(lane).forEach(function (m) {
-      seen[m.date] = (seen[m.date] || 0) + 1;
+    weeksFor(lane).forEach(function (w) {
       var dot = el("button", "tl-dot");
       dot.type = "button";
-      dot.style.left = (xf(day(m.date) + 0.5) + (seen[m.date] - 1) * 0.6) + "%";
-      var t = short(m.date) + ": pull request #" + m.pr + " merged";
+      dot.style.left = xf(day(w.week) + 3.5) + "%";
+      var t = "Week of " + short(w.week) + ": work merged";
       dot.dataset.tip = t;
-      dot.setAttribute("aria-label", t + ". " + m.title);
+      dot.setAttribute("aria-label", t + ". " + lane.name);
       dot.addEventListener("click", function () {
-        panel("Code merged", long(m.date) + " · pull request #" + m.pr, m.title,
-          (lane.tools ? "Tooling, demos or documentation." : "Module " + lane.module + ": " + lane.name + ".") + " The code itself is in Sandisk's private repository.");
+        panel("Code merged", "Week of " + long(w.week), lane.name,
+          lane.tools ? "Work on tooling, demos or documentation was merged into the project this week." : "Work on this module was merged into the project this week.");
       });
       track.appendChild(dot);
     });
@@ -119,7 +116,7 @@
   root.appendChild(detail);
   root.appendChild(tipEl);
 
-  function panel(kind, when, title, body, extra) {
+  function panel(kind, when, title, body) {
     detail.innerHTML = "";
     var head = el("p", "tl-d-head");
     if (kind) head.appendChild(el("span", "tl-d-kind", kind));
@@ -127,11 +124,10 @@
     detail.appendChild(head);
     detail.appendChild(el("h3", "tl-d-title", title));
     if (body) detail.appendChild(el("p", "tl-d-body", body));
-    if (extra) detail.appendChild(extra);
   }
   function showDefault() {
     panel("", "", "Select a bar, a dot or a module's name",
-      "Outlined bars are what our September 30 schedule planned for each module. Dots are the days that module's work was actually merged into the project.");
+      "Outlined bars are what our September 30 schedule planned for each module. Dots are the weeks that module's work was actually merged into the project.");
   }
   function focusLane(li) {
     var lane = D.lanes[li];
@@ -140,11 +136,10 @@
     if (already) { root.classList.remove("lane-focus"); showDefault(); return; }
     root.classList.add("lane-focus");
     rows[li].classList.add("is-focus");
-    var ms = mergesFor(lane), ul = el("ul", "tl-d-list");
-    ms.forEach(function (m) { ul.appendChild(el("li", null, short(m.date) + ": #" + m.pr + " " + m.title)); });
+    var ws = weeksFor(lane).map(function (w) { return short(w.week); });
     var plan = lane.bars.map(function (b) { return (D.kinds[b[0]] || b[0]).toLowerCase() + (b[3] ? " (" + b[3] + ")" : "") + " " + short(b[1]) + "–" + short(b[2]); }).join("; ");
     panel(lane.module ? "Module " + lane.module : "Other work", "", lane.name,
-      (plan ? "Planned: " + plan + ". " : "") + ms.length + " pull request" + (ms.length === 1 ? "" : "s") + " merged this fall" + (ms.length ? ":" : "."), ms.length ? ul : null);
+      (plan ? "Planned: " + plan + ". " : "") + (ws.length ? "Work merged in the week" + (ws.length === 1 ? "" : "s") + " of " + ws.join(", ") + "." : ""));
   }
   showDefault();
 

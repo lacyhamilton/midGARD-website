@@ -28,10 +28,9 @@ assets/fonts/             Space Grotesk and IBM Plex Sans, with their licenses
 assets/img/               team logo, headshots, video cover
 assets/video/             the overview video
 tools/                    scripts that generate data used by the pages
-planning/                 content drafts, audit, real run captures, design mockups
 ```
 
-`tools/` and `planning/` aren't linked from the site. They're kept so the site can be updated later and so every number on it can be traced back to a real run.
+`tools/` isn't linked from the site. It's kept so the Timeline and the Home page demo can be updated later, and it doesn't need to be uploaded.
 
 ## Rules the site follows
 

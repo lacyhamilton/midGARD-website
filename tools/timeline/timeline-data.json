@@ -1,5 +1,5 @@
 {
- "about": "Data for the interactive Timeline tab. Sources: SDD implementation Gantt (Sep 30), Fall schedule Gantt (revised), document cover dates, MidGARD repository merge history (gh pr list), Oct 21 client agenda. 'approx' marks dates read off a chart or not yet confirmed.",
+ "about": "Data for the interactive Timeline tab. Sources: SDD implementation Gantt (Sep 30), Fall schedule Gantt (revised), document cover dates, weekly totals of merged work. 'approx' marks dates read off a chart or not yet confirmed.",
  "range": {
   "start": "2026-01-12",
   "end": "2026-12-12"
@@ -413,240 +413,101 @@
    }
   ]
  },
- "merges_fields": [
-  "date (UTC)",
-  "pull request",
-  "module (best guess from the title; null = tooling, docs or several)",
-  "title"
- ],
- "merges": [
-  [
-   "2026-04-19",
-   2,
-   null,
-   "Initializing prototype branch"
-  ],
-  [
-   "2026-05-01",
-   3,
-   3,
-   "Updated parser to support strict digraphs and DOT files containing subgraphs"
-  ],
-  [
-   "2026-05-01",
-   4,
-   3,
-   "Parses and stores TLC-provided starting nodes, fixed CLI short name conflict"
-  ],
-  [
-   "2026-05-02",
-   5,
-   null,
-   "Merge updated prototype into master prototype branch"
-  ],
-  [
-   "2026-09-23",
-   6,
-   3,
-   "Added in-progress work defining data types related to Graphs and Fields"
-  ],
-  [
-   "2026-10-06",
-   7,
-   1,
-   "Added basic CLI for Module 1 (CLI & Orchestrator)"
-  ],
-  [
-   "2026-10-07",
-   8,
-   4,
-   "Start reduction engine with strong bisimulation core"
-  ],
-  [
-   "2026-10-14",
-   9,
-   6,
-   "Add graph index and heuristics field (Module 6 core)"
-  ],
-  [
-   "2026-10-20",
-   10,
-   4,
-   "Add branching bisimulation to reduction engine"
-  ],
-  [
-   "2026-10-20",
-   11,
-   2,
-   "Add the TLC adapter (Module 2) and run it from the CLI"
-  ],
-  [
-   "2026-10-21",
-   12,
-   1,
-   "Run graph ingestion and reduction after the TLC stage, with --modulo"
-  ],
-  [
-   "2026-10-21",
-   13,
-   3,
-   "Fix TLC DOT parsing for record arrows in state labels"
-  ],
-  [
-   "2026-10-21",
-   14,
-   5,
-   "Add SCC decomposition, HeuristicState and composite partitioned graphs (Modules 5–6)"
-  ],
-  [
-   "2026-10-21",
-   16,
-   null,
-   "Add an interactive demo of the heuristics and test generation"
-  ],
-  [
-   "2026-10-22",
-   17,
-   8,
-   "Write a run summary to midgard-out after reduction (Module 8)"
-  ],
-  [
-   "2026-10-23",
-   18,
-   7,
-   "Implement alpha test generation pipeline"
-  ],
-  [
-   "2026-10-23",
-   19,
-   6,
-   "Add reversible visibility filtering for coverage phases"
-  ],
-  [
-   "2026-10-23",
-   20,
-   1,
-   "Run the generate pipeline end to end: tests, export and coverage summary"
-  ],
-  [
-   "2026-10-28",
-   21,
-   null,
-   "Add Generate Module"
-  ],
-  [
-   "2026-10-28",
-   22,
-   5,
-   "Add a viz module, decomposition assembly and seam-aware heuristics"
-  ],
-  [
-   "2026-10-29",
-   23,
-   4,
-   "Refactor reduction to use shared StateGraph directly"
-  ],
-  [
-   "2026-10-30",
-   24,
-   7,
-   "Improve coverage-driven generation stopping"
-  ],
-  [
-   "2026-11-01",
-   25,
-   6,
-   "Add loop and general coverage phases, tie-breaking, assembly merging and midgard-bench"
-  ],
-  [
-   "2026-11-03",
-   26,
-   5,
-   "Louvain secondary partitioning, generator playground, and a decomposition/generate/viz/heuristics cleanup pass"
-  ],
-  [
-   "2026-11-04",
-   27,
-   1,
-   "Add CSV export, a config file and coverage targets to the CLI"
-  ],
-  [
-   "2026-11-06",
-   28,
-   7,
-   "Implement test suite extension"
-  ],
-  [
-   "2026-11-08",
-   30,
-   null,
-   "Add a navigable multi-phase viz pipeline demo, with decomposition, reduction, and solve/assemble views"
-  ],
-  [
-   "2026-11-11",
-   31,
-   null,
-   "Add generator realism features, coverage walk improvements, and decomposition/centrality performance work"
-  ],
-  [
-   "2026-11-11",
-   32,
-   1,
-   "Check the --extend suite before TLC, and tidy docs and cargo quick"
-  ],
-  [
-   "2026-11-11",
-   33,
-   2,
-   "Log TLC's output, sum up failures, check Java and show progress (Module 2)"
-  ],
-  [
-   "2026-11-11",
-   34,
-   1,
-   "Add --clean, branching bisimulation flags and a --max-tests warning (Module 1)"
-  ],
-  [
-   "2026-11-12",
-   35,
-   8,
-   "Checkpoint every run, resume with --resume, and stop safely on Ctrl-C"
-  ],
-  [
-   "2026-11-15",
-   36,
-   7,
-   "Integrate reduced test deabstraction"
-  ],
-  [
-   "2026-11-15",
-   37,
-   5,
-   "Cut decomposed-pipeline memory and merge time; add rounds merge, work counters and bench progress"
-  ],
-  [
-   "2026-11-15",
-   38,
-   8,
-   "Keep an extended suite's tests through --resume, and print the extend summary again (Modules 1 and 8)"
-  ],
-  [
-   "2026-11-15",
-   41,
-   1,
-   "Make Ctrl-C during TLC stop the run instead of reporting a TLC failure"
-  ],
-  [
-   "2026-11-18",
-   42,
-   8,
-   "Add CSV suite import for extension"
-  ],
-  [
-   "2026-11-20",
-   43,
-   null,
-   "Polish the README: banner, badges, clearer sections and a usage reference"
-  ]
+ "activity": [
+  {
+   "week": "2026-04-13",
+   "count": 1,
+   "modules": [],
+   "tools": true
+  },
+  {
+   "week": "2026-04-27",
+   "count": 3,
+   "modules": [
+    3
+   ],
+   "tools": true
+  },
+  {
+   "week": "2026-09-21",
+   "count": 1,
+   "modules": [
+    3
+   ],
+   "tools": false
+  },
+  {
+   "week": "2026-10-05",
+   "count": 2,
+   "modules": [
+    1,
+    4
+   ],
+   "tools": false
+  },
+  {
+   "week": "2026-10-12",
+   "count": 1,
+   "modules": [
+    6
+   ],
+   "tools": false
+  },
+  {
+   "week": "2026-10-19",
+   "count": 10,
+   "modules": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "tools": true
+  },
+  {
+   "week": "2026-10-26",
+   "count": 5,
+   "modules": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "tools": true
+  },
+  {
+   "week": "2026-11-02",
+   "count": 4,
+   "modules": [
+    1,
+    5,
+    7
+   ],
+   "tools": true
+  },
+  {
+   "week": "2026-11-09",
+   "count": 9,
+   "modules": [
+    1,
+    2,
+    5,
+    7,
+    8
+   ],
+   "tools": true
+  },
+  {
+   "week": "2026-11-16",
+   "count": 2,
+   "modules": [
+    8
+   ],
+   "tools": true
+  }
  ]
 }

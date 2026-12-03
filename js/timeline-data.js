@@ -416,234 +416,101 @@ window.MIDGARD_TIMELINE = {
    "tools": true
   }
  ],
- "merges": [
+ "activity": [
   {
-   "date": "2026-04-19",
-   "pr": 2,
-   "module": null,
-   "title": "Initializing prototype branch"
+   "week": "2026-04-13",
+   "count": 1,
+   "modules": [],
+   "tools": true
   },
   {
-   "date": "2026-05-01",
-   "pr": 3,
-   "module": 3,
-   "title": "Updated parser to support strict digraphs and DOT files containing subgraphs"
+   "week": "2026-04-27",
+   "count": 3,
+   "modules": [
+    3
+   ],
+   "tools": true
   },
   {
-   "date": "2026-05-01",
-   "pr": 4,
-   "module": 3,
-   "title": "Parses and stores TLC-provided starting nodes, fixed CLI short name conflict"
+   "week": "2026-09-21",
+   "count": 1,
+   "modules": [
+    3
+   ],
+   "tools": false
   },
   {
-   "date": "2026-05-02",
-   "pr": 5,
-   "module": null,
-   "title": "Merge updated prototype into master prototype branch"
+   "week": "2026-10-05",
+   "count": 2,
+   "modules": [
+    1,
+    4
+   ],
+   "tools": false
   },
   {
-   "date": "2026-09-23",
-   "pr": 6,
-   "module": 3,
-   "title": "Added in-progress work defining data types related to Graphs and Fields"
+   "week": "2026-10-12",
+   "count": 1,
+   "modules": [
+    6
+   ],
+   "tools": false
   },
   {
-   "date": "2026-10-06",
-   "pr": 7,
-   "module": 1,
-   "title": "Added basic CLI for Module 1 (CLI & Orchestrator)"
+   "week": "2026-10-19",
+   "count": 10,
+   "modules": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "tools": true
   },
   {
-   "date": "2026-10-07",
-   "pr": 8,
-   "module": 4,
-   "title": "Start reduction engine with strong bisimulation core"
+   "week": "2026-10-26",
+   "count": 5,
+   "modules": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "tools": true
   },
   {
-   "date": "2026-10-14",
-   "pr": 9,
-   "module": 6,
-   "title": "Add graph index and heuristics field (Module 6 core)"
+   "week": "2026-11-02",
+   "count": 4,
+   "modules": [
+    1,
+    5,
+    7
+   ],
+   "tools": true
   },
   {
-   "date": "2026-10-20",
-   "pr": 10,
-   "module": 4,
-   "title": "Add branching bisimulation to reduction engine"
+   "week": "2026-11-09",
+   "count": 9,
+   "modules": [
+    1,
+    2,
+    5,
+    7,
+    8
+   ],
+   "tools": true
   },
   {
-   "date": "2026-10-20",
-   "pr": 11,
-   "module": 2,
-   "title": "Add the TLC adapter (Module 2) and run it from the CLI"
-  },
-  {
-   "date": "2026-10-21",
-   "pr": 12,
-   "module": 1,
-   "title": "Run graph ingestion and reduction after the TLC stage, with --modulo"
-  },
-  {
-   "date": "2026-10-21",
-   "pr": 13,
-   "module": 3,
-   "title": "Fix TLC DOT parsing for record arrows in state labels"
-  },
-  {
-   "date": "2026-10-21",
-   "pr": 14,
-   "module": 5,
-   "title": "Add SCC decomposition, HeuristicState and composite partitioned graphs (Modules 5–6)"
-  },
-  {
-   "date": "2026-10-21",
-   "pr": 16,
-   "module": null,
-   "title": "Add an interactive demo of the heuristics and test generation"
-  },
-  {
-   "date": "2026-10-22",
-   "pr": 17,
-   "module": 8,
-   "title": "Write a run summary to midgard-out after reduction (Module 8)"
-  },
-  {
-   "date": "2026-10-23",
-   "pr": 18,
-   "module": 7,
-   "title": "Implement alpha test generation pipeline"
-  },
-  {
-   "date": "2026-10-23",
-   "pr": 19,
-   "module": 6,
-   "title": "Add reversible visibility filtering for coverage phases"
-  },
-  {
-   "date": "2026-10-23",
-   "pr": 20,
-   "module": 1,
-   "title": "Run the generate pipeline end to end: tests, export and coverage summary"
-  },
-  {
-   "date": "2026-10-28",
-   "pr": 21,
-   "module": null,
-   "title": "Add Generate Module"
-  },
-  {
-   "date": "2026-10-28",
-   "pr": 22,
-   "module": 5,
-   "title": "Add a viz module, decomposition assembly and seam-aware heuristics"
-  },
-  {
-   "date": "2026-10-29",
-   "pr": 23,
-   "module": 4,
-   "title": "Refactor reduction to use shared StateGraph directly"
-  },
-  {
-   "date": "2026-10-30",
-   "pr": 24,
-   "module": 7,
-   "title": "Improve coverage-driven generation stopping"
-  },
-  {
-   "date": "2026-11-01",
-   "pr": 25,
-   "module": 6,
-   "title": "Add loop and general coverage phases, tie-breaking, assembly merging and midgard-bench"
-  },
-  {
-   "date": "2026-11-03",
-   "pr": 26,
-   "module": 5,
-   "title": "Louvain secondary partitioning, generator playground, and a decomposition/generate/viz/heuristics cleanup pass"
-  },
-  {
-   "date": "2026-11-04",
-   "pr": 27,
-   "module": 1,
-   "title": "Add CSV export, a config file and coverage targets to the CLI"
-  },
-  {
-   "date": "2026-11-06",
-   "pr": 28,
-   "module": 7,
-   "title": "Implement test suite extension"
-  },
-  {
-   "date": "2026-11-08",
-   "pr": 30,
-   "module": null,
-   "title": "Add a navigable multi-phase viz pipeline demo, with decomposition, reduction, and solve/assemble views"
-  },
-  {
-   "date": "2026-11-11",
-   "pr": 31,
-   "module": null,
-   "title": "Add generator realism features, coverage walk improvements, and decomposition/centrality performance work"
-  },
-  {
-   "date": "2026-11-11",
-   "pr": 32,
-   "module": 1,
-   "title": "Check the --extend suite before TLC, and tidy docs and cargo quick"
-  },
-  {
-   "date": "2026-11-11",
-   "pr": 33,
-   "module": 2,
-   "title": "Log TLC's output, sum up failures, check Java and show progress (Module 2)"
-  },
-  {
-   "date": "2026-11-11",
-   "pr": 34,
-   "module": 1,
-   "title": "Add --clean, branching bisimulation flags and a --max-tests warning (Module 1)"
-  },
-  {
-   "date": "2026-11-12",
-   "pr": 35,
-   "module": 8,
-   "title": "Checkpoint every run, resume with --resume, and stop safely on Ctrl-C"
-  },
-  {
-   "date": "2026-11-15",
-   "pr": 36,
-   "module": 7,
-   "title": "Integrate reduced test deabstraction"
-  },
-  {
-   "date": "2026-11-15",
-   "pr": 37,
-   "module": 5,
-   "title": "Cut decomposed-pipeline memory and merge time; add rounds merge, work counters and bench progress"
-  },
-  {
-   "date": "2026-11-15",
-   "pr": 38,
-   "module": 8,
-   "title": "Keep an extended suite's tests through --resume, and print the extend summary again (Modules 1 and 8)"
-  },
-  {
-   "date": "2026-11-15",
-   "pr": 41,
-   "module": 1,
-   "title": "Make Ctrl-C during TLC stop the run instead of reporting a TLC failure"
-  },
-  {
-   "date": "2026-11-18",
-   "pr": 42,
-   "module": 8,
-   "title": "Add CSV suite import for extension"
-  },
-  {
-   "date": "2026-11-20",
-   "pr": 43,
-   "module": null,
-   "title": "Polish the README: banner, badges, clearer sections and a usage reference"
+   "week": "2026-11-16",
+   "count": 2,
+   "modules": [
+    8
+   ],
+   "tools": true
   }
  ]
 };

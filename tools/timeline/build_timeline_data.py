@@ -24,11 +24,11 @@ data = {
     "milestones": d["milestones"],
     "kinds": d["plan"]["kinds"],
     "lanes": lanes,
-    "merges": [{"date": a, "pr": b, "module": c, "title": t} for a, b, c, t in d["merges"]],
+    "activity": d["activity"],
 }
 js = ("/* Generated from tools/timeline/timeline-data.json by tools/timeline/build_timeline_data.py. Do not edit by hand. */\n"
       "window.MIDGARD_TIMELINE = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
 open(out, "w", encoding="utf-8", newline="\n").write(js)
 pending = [m["title"] for m in data["milestones"] if m.get("doc_pending")]
-print(f"{len(data['milestones'])} milestones, {len(lanes)} lanes, {len(data['merges'])} merges; "
+print(f"{len(data['milestones'])} milestones, {len(lanes)} lanes, {sum(w['count'] for w in data['activity'])} merged in {len(data['activity'])} weeks; "
       f"docs to add: {pending}")

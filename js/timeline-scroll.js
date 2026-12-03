@@ -12,7 +12,7 @@
   var list = document.getElementById("milestones");
   var gauge = document.getElementById("gauge");
   if (!list || !gauge) return;
-  var D = window.MIDGARD_TIMELINE || { merges: [] };
+  var D = window.MIDGARD_TIMELINE || { activity: [] };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -76,19 +76,16 @@
   cards.forEach(function (card) {
     if (!card.dataset.from) return;
     var a = day(card.dataset.from), b = day(card.dataset.to);
-    var ms = D.merges.filter(function (m) { var d = day(m.date); return d >= a && d <= b; });
-    if (!ms.length) return;
+    var total = 0;
+    D.activity.forEach(function (w) { var s = day(w.week); if (s + 6 >= a && s <= b) total += w.count; });
+    if (!total) return;
     var strip = document.createElement("div");
     strip.className = "ms-code";
     var label = document.createElement("p");
-    label.innerHTML = "<b>" + ms.length + " pull request" + (ms.length === 1 ? "" : "s") + "</b> merged " + short(card.dataset.from) + " – " + short(card.dataset.to);
+    label.innerHTML = "<b>" + total + " pull request" + (total === 1 ? "" : "s") + "</b> merged " + short(card.dataset.from) + " – " + short(card.dataset.to);
     var dots = document.createElement("span");
     dots.className = "dots";
-    ms.forEach(function (m) {
-      var i = document.createElement("i");
-      i.title = "#" + m.pr + " · " + short(m.date) + ": " + m.title;
-      dots.appendChild(i);
-    });
+    for (var n = 0; n < total; n++) dots.appendChild(document.createElement("i"));
     strip.appendChild(label);
     strip.appendChild(dots);
     card.appendChild(strip);
