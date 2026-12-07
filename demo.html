@@ -42,7 +42,7 @@
             <div class="wrap">
                 <div class="card status" style="margin-bottom:40px">
                     <p class="eyebrow">How to read these</p>
-                    <p>In each terminal window, the line starting with <code>$</code> is the command that was typed, and everything after it is MidGARD's reply. Every output is real, captured from the final version of MidGARD (November 2026). We trimmed a few lines where noted, and removed TLC's speed figures, which vary from computer to computer.</p>
+                    <p>In each terminal window, the line starting with <code>$</code> is the command that was typed, and everything after it is MidGARD's reply. Every output is real, captured from the final version of MidGARD (December 2026). We trimmed a few lines where noted, and removed TLC's speed figures, which vary from computer to computer.</p>
                 </div>
 
                 <article class="walk" id="generate">
@@ -134,7 +134,7 @@ reduced to 1688 states, 8857 transitions
 coverage: 1688 states and 8856 transitions to cover
 <span class="hl">generated 1152 tests, covering 1688 of 1688 states and 8856 of 8856 transitions</span></pre>
                     </div>
-                    <p class="meaning"><b>What it means:</b> TLC finds <b>1,688 states and 9,787 transitions</b>, already far too many to plan tests from by eye. MidGARD removes 930 transitions that TLC had recorded twice, then generates <b>1,152 tests that visit every state and every transition</b>. The whole run, including TLC, took <b>3.3 seconds</b> on an ordinary computer, and planning the tests themselves took about a quarter of a second. The tests come out in order, each one built to reach what the tests before it missed.</p>
+                    <p class="meaning"><b>What it means:</b> TLC finds <b>1,688 states and 9,787 transitions</b>, already far too many to plan tests from by eye. MidGARD removes 930 transitions that TLC had written down more than once, leaving 8,857. The coverage line says 8,856 because one pair of states is joined by two different actions, and MidGARD counts each step from one state to another once. It then generates <b>1,152 tests that visit every state and every transition</b>. The whole run, including TLC, took <b>3.3 seconds</b> on an ordinary computer, and planning the tests themselves took about a quarter of a second. The tests come out in order, each one built to reach what the tests before it missed.</p>
                 </article>
 
                 <article class="walk" id="repeat">
@@ -159,7 +159,7 @@ coverage: 1688 states and 8856 transitions to cover
                         <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
 <pre><span class="p">$</span> midgard specs/MinuteClock.tla --extend old.tests.json --tests 2
 midgard: Extend
-seed: 2422689530678557653
+seed: 6822557588002094264
 <span class="dim">…</span>
 <span class="hl">extended 2 existing tests with 2 new tests, covering 72 of 72 states and 132 of 132 transitions</span></pre>
                     </div>

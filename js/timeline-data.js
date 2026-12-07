@@ -53,8 +53,7 @@ window.MIDGARD_TIMELINE = {
    "text": "Who we are: each member's background and skills."
   },
   {
-   "date": "2026-02-27",
-   "approx": true,
+   "date": "2026-02-20",
    "type": "document",
    "title": "Team Standards",
    "doc": "assets/docs/team-standards.pdf",
@@ -137,7 +136,7 @@ window.MIDGARD_TIMELINE = {
    "type": "review",
    "title": "Design Review 3 · poster · feature freeze",
    "doc": "assets/docs/design-review-3.pdf",
-   "text": "Our last design review: what we built and how we tested it. After this point, no new features, only fixes and polish."
+   "text": "Our last design review: what we built and how we tested it. After this point we mostly fixed and polished, rather than adding features."
   },
   {
    "date": "2026-11-13",
@@ -162,7 +161,8 @@ window.MIDGARD_TIMELINE = {
    "date": "2026-12-04",
    "type": "client",
    "title": "Acceptance demo and presentation",
-   "text": "We demonstrate the finished MidGARD to Sandisk."
+   "text": "We demonstrated the finished MidGARD to Sandisk, and gave our final presentation: the whole year's story, from the problem to what Sandisk gets.",
+   "doc": "assets/docs/final-presentation.pdf"
   },
   {
    "date": "2026-12-07",
@@ -509,6 +509,16 @@ window.MIDGARD_TIMELINE = {
    "count": 2,
    "modules": [
     8
+   ],
+   "tools": true
+  },
+  {
+   "week": "2026-11-30",
+   "count": 5,
+   "modules": [
+    4,
+    5,
+    7
    ],
    "tools": true
   }
