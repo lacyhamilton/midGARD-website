@@ -120,9 +120,9 @@ window.MIDGARD_TIMELINE = {
   },
   {
    "date": "2026-10-21",
-   "type": "client",
-   "title": "First demo to Sandisk",
-   "text": "The first half of the pipeline ran end to end for our sponsors, from a specification to a simplified graph, with live demos of the simplification and the coverage scoring."
+   "type": "course",
+   "title": "Alpha demo",
+   "text": "We showed our faculty mentor the first half of the pipeline running end to end, from a specification to a simplified graph, and walked Sandisk through it at our weekly meeting on October 21."
   },
   {
    "date": "2026-11-05",
@@ -159,16 +159,16 @@ window.MIDGARD_TIMELINE = {
   },
   {
    "date": "2026-12-04",
-   "type": "client",
+   "type": "course",
    "title": "Acceptance demo and presentation",
-   "text": "We demonstrated the finished MidGARD to Sandisk, and gave our final presentation: the whole year's story, from the problem to what Sandisk gets.",
+   "text": "We demonstrated the finished MidGARD to our faculty mentor, Jeevana Swaroop Kalapala, and gave our final presentation: the whole year's story, from the problem to what Sandisk gets.",
    "doc": "assets/docs/final-presentation.pdf"
   },
   {
    "date": "2026-12-07",
-   "type": "document",
-   "title": "Final report and user manual",
-   "text": "The final report, and the user manual signed off by Sandisk."
+   "type": "client",
+   "title": "Product hand-off",
+   "text": "We handed the finished MidGARD over to Sandisk, with the user manual and our final report."
   }
  ],
  "kinds": {

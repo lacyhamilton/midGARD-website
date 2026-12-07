@@ -16,18 +16,19 @@ Open `index.html` in any web browser. There is no build step, server or internet
 | Demo | `demo.html` | Four real runs, with every line of output explained |
 | Timeline | `timeline.html` | The year's milestones with every document, and the detailed build schedule |
 | Team | `team.html` | Headshots, roles, what each member built, bios and contact links |
+| Documents | `documents.html` | Every delivered document, with a sentence on what each one is for |
 
 ## Folder layout
 
 ```
-index.html … team.html   the six pages
-css/site.css              the one stylesheet
-js/                       hero demo (Home) and timeline scripts (Timeline)
-assets/docs/              every project document, as PDFs
-assets/fonts/             Space Grotesk and IBM Plex Sans, with their licenses
-assets/img/               team logo, headshots, video cover
-assets/video/             the overview video
-tools/                    scripts that generate data used by the pages
+index.html … documents.html   the seven pages
+css/site.css                  the one stylesheet
+js/                           hero demo (Home) and timeline scripts (Timeline)
+assets/docs/                  every project document, as PDFs
+assets/fonts/                 Space Grotesk and IBM Plex Sans, with their licenses
+assets/img/                   team logo, headshots, video cover
+assets/video/                 the overview video
+tools/                        scripts that generate data used by the pages
 ```
 
 `tools/` isn't linked from the site. It's kept so the Timeline and the Home page demo can be updated later, and it doesn't need to be uploaded.
@@ -48,7 +49,7 @@ These come from the Capstone archive requirements, since the site is kept on the
 - **Timeline data:** the merge strips and build schedule read `js/timeline-data.js`, which is generated. Edit `tools/timeline/timeline-data.json`, then run
   `python tools/timeline/build_timeline_data.py tools/timeline/timeline-data.json . js/timeline-data.js`
 - **Home page demo:** see `tools/hero-demo/README.md`.
-- **Adding a document:** put the PDF in `assets/docs/` with a lowercase, hyphenated name, then link it from its milestone card in `timeline.html`.
+- **Adding a document:** put the PDF in `assets/docs/` with a lowercase, hyphenated name, then link it from its milestone card in `timeline.html` and add a row for it in `documents.html`.
 
 ## Credits
 
