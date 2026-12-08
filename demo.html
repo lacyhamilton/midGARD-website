@@ -134,9 +134,10 @@ TLC: 9,788 states generated, 1,688 distinct states found, 0 states left on queue
 loaded 1688 states, 9787 transitions
 reduced to 1688 states, 8857 transitions
 coverage: 1688 states and 8856 transitions to cover
-<span class="hl">generated 1152 tests, covering 1688 of 1688 states and 8856 of 8856 transitions</span></pre>
+<span class="hl">generated 1152 tests, covering 1688 of 1688 states and 8856 of 8856 transitions</span>
+counting each action between the same two states: 8857 of 8857 transitions</pre>
                     </div>
-                    <p class="meaning"><b>What it means:</b> TLC finds <b>1,688 states and 9,787 transitions</b>, already far too many to plan tests from by eye. MidGARD removes 930 transitions that TLC had written down more than once, leaving 8,857. The coverage line says 8,856 because one pair of states is joined by two different actions, and MidGARD counts each step from one state to another once. It then generates <b>1,152 tests that visit every state and every transition</b>. The whole run, including TLC, took <b>3.3 seconds</b> on an ordinary computer, and planning the tests themselves took about a quarter of a second. The tests come out in order, each one built to reach what the tests before it missed.</p>
+                    <p class="meaning"><b>What it means:</b> TLC finds <b>1,688 states and 9,787 transitions</b>, already far too many to plan tests from by eye. MidGARD removes 930 transitions that TLC had written down more than once, leaving 8,857. The coverage line says 8,856 because one pair of states is joined by two different actions, and MidGARD counts each step from one state to another once. It then generates <b>1,152 tests that visit every state and every transition</b>. The last line counts those two actions separately, and shows that the tests cover all 8,857. The whole run, including TLC, took <b>3.3 seconds</b> on an ordinary computer, and planning the tests themselves took about a quarter of a second. The tests come out in order, each one built to reach what the tests before it missed.</p>
                 </article>
 
                 <article class="walk" id="repeat">
@@ -161,7 +162,7 @@ coverage: 1688 states and 8856 transitions to cover
                         <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
 <pre><span class="p">$</span> midgard specs/MinuteClock.tla --extend old.tests.json --tests 2
 midgard: Extend
-seed: 6822557588002094264
+seed: 2296704195495365093
 <span class="dim">…</span>
 <span class="hl">extended 2 existing tests with 2 new tests, covering 72 of 72 states and 132 of 132 transitions</span></pre>
                     </div>
@@ -172,7 +173,7 @@ seed: 6822557588002094264
                     <p class="eyebrow">Pipeline visualizer</p>
                     <h2>Watching each stage</h2>
                     <div class="card status">
-                        <p>Alongside MidGARD we built a visualizer that draws each stage in a web browser as it works: the original graph, the simplified graph, the pieces, the tests being planned, and the finished suite. Screenshots and a recorded walkthrough will be added here.</p>
+                        <p>Alongside MidGARD, Skyler Guard built a pipeline visualizer, one of the development tools the team used to explain and check MidGARD's work. Started from the terminal, it opens a browser window and draws a state graph, then shows each stage in turn: the simplified graph after reduction, the pieces it is split into, and the tests as they are built. It comes with the code Sandisk received, and the final report's Future Work section describes how it could grow into a coverage explorer that shows engineers exactly what each test covers.</p>
                     </div>
                 </article>
             </div>

@@ -36,11 +36,9 @@
     s.style.left = x(segs[k][0]) + "%";
     s.style.width = (x(segs[k][1]) - x(segs[k][0])) + "%";
   });
-  var now = new Date();
-  var TODAY = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5;
   var fill = document.createElement("span");
   fill.className = "g-fill";
-  fill.style.width = (TODAY >= Y1 ? 100 : x(TODAY)) + "%";
+  fill.style.width = "100%"; // the project is finished, so the whole year is filled in
   gauge.appendChild(fill);
   var marker = document.createElement("span");
   marker.className = "g-marker";
@@ -57,7 +55,7 @@
     var pos = x(day(card.dataset.date));
     marker.style.left = pos + "%";
     tip.style.left = pos + "%";
-    tip.textContent = card.querySelector(".ms-date").textContent.replace(" · to come", "") + " · " + card.querySelector(".ms-title").textContent;
+    tip.textContent = card.querySelector(".ms-date").textContent + " · " + card.querySelector(".ms-title").textContent;
     tip.classList.toggle("edge-r", pos > 78);
     tip.classList.toggle("edge-l", pos < 14);
     [].forEach.call(gauge.querySelectorAll(".g-seg"), function (s) {

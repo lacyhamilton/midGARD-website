@@ -302,7 +302,6 @@ html:not(.js-tl) .gauge-wrap { display: none; } /* the script sizes the bar; wit
 .chip span { font-size: 11px; letter-spacing: .06em; opacity: .75; }
 a.chip:hover, a.chip:focus-visible { background: var(--red); color: #fff; }
 a.chip:active { transform: translateY(1px); }
-.chip.pending { border: 1px dashed #cfc6bc; background: transparent; color: var(--muted); font-weight: 500; }
 
 /* code merged in the card's window: shown for the card you're reading or pointing at */
 .ms-code { max-height: 0; overflow: hidden; opacity: 0; transition: max-height .35s var(--ease), opacity .25s var(--ease), margin-top .35s var(--ease); }
@@ -360,8 +359,6 @@ a.chip:active { transform: translateY(1px); }
 .k-refine .tl-bar-label { color: var(--text-2); }
 .tl-dot { position: absolute; top: 23px; width: 11px; height: 11px; margin-left: -5.5px; padding: 0; border: 2px solid var(--bg); border-radius: 50%; background: var(--ink); cursor: pointer; transition: transform .35s var(--ease), opacity .3s var(--ease); }
 .tl-dot:hover, .tl-dot:focus-visible { transform: scale(1.4); }
-.tl-today { position: absolute; top: 24px; bottom: 0; width: 0; border-left: 2px solid var(--red); z-index: 2; pointer-events: none; }
-.tl-today-label { position: absolute; bottom: -18px; left: 5px; font: 700 11px var(--sans); color: var(--red); }
 .tl.lane-focus .tl-row:not(.is-focus) > * { opacity: .2; }
 .tl.pre .tl-bar { transform: scaleX(0); }
 .tl.pre .tl-dot { transform: scale(0); }

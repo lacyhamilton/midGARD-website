@@ -168,7 +168,8 @@ window.MIDGARD_TIMELINE = {
    "date": "2026-12-07",
    "type": "client",
    "title": "Product hand-off",
-   "text": "We handed the finished MidGARD over to Sandisk, with the user manual and our final report."
+   "text": "We handed the finished MidGARD over to Sandisk, with the user manual and our final report.",
+   "doc": "assets/docs/final-report.pdf"
   }
  ],
  "kinds": {
@@ -519,6 +520,19 @@ window.MIDGARD_TIMELINE = {
     4,
     5,
     7
+   ],
+   "tools": true
+  },
+  {
+   "week": "2026-12-07",
+   "count": 4,
+   "modules": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
    ],
    "tools": true
   }

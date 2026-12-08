@@ -16,8 +16,6 @@
   function day(s) { var p = s.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5; }
   function short(s) { var p = s.split("-"); return MONTHS[+p[1] - 1] + " " + (+p[2]); }
   function long(s) { return short(s) + ", " + s.slice(0, 4); }
-  var now = new Date();
-  var TODAY = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5;
   var F0 = day("2026-09-21"), F1 = day("2026-12-12") + 1;
   function xf(d) { return (d - F0) / (F1 - F0) * 100; }
   function el(tag, cls, text) {
@@ -91,12 +89,6 @@
     grid.appendChild(row);
   });
 
-  if (TODAY >= F0 && TODAY < F1) {
-    var tf = el("span", "tl-today");
-    tf.style.left = xf(TODAY + 0.5) + "%";
-    tf.appendChild(el("span", "tl-today-label", "Today"));
-    weeks.appendChild(tf);
-  }
   chart.appendChild(grid);
 
   var legend = el("div", "tl-legend");
